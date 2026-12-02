@@ -14,6 +14,11 @@ from hdm.package import build_package, verify_package, write_manifest
 DESTINATION = Path(__file__).resolve().parent / "model-graphs"
 CARRIER = "relief study.zip"
 BASE = "https://example.org/study/"
+TEACHING_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+TEACHING_CREDIT = (
+    "Original teaching materials by Dominik Ukolov, Digital Humanities, "
+    "Friedrich-Schiller-University Jena."
+)
 SUBJECT = BASE + "relief"
 CRM = "http://www.cidoc-crm.org/cidoc-crm/"
 EDM = "http://www.europeana.eu/schemas/edm/"
@@ -145,10 +150,10 @@ def build(stage):
         }
     }
     terms = {
-        "@id": "#terms",
+        "@id": TEACHING_LICENSE,
         "@type": "CreativeWork",
-        "name": "Reuse terms pending",
-        "description": "Original synthetic demonstration material. No reuse licence has been selected.",
+        "name": "Creative Commons Attribution 4.0 International",
+        "description": "Applies to the original synthetic graphs and geometry in this teaching deposit.",
     }
     entities = [
         terms,
@@ -284,8 +289,11 @@ def build(stage):
         name="Relief tile geometry and catalogue graphs",
         description="Two levels of mesh detail for a synthetic tile and three RDF descriptions of the same subject.",
         date_published="2026-12-02",
-        license_id="#terms",
-        metadata={"root": {"mainEntity": ref("#fine-surface")}, "entities": entities},
+        license_id=TEACHING_LICENSE,
+        metadata={
+            "root": {"mainEntity": ref("#fine-surface"), "creditText": TEACHING_CREDIT},
+            "entities": entities,
+        },
     )
     write_manifest(stage, doc)
     verify_package(stage)

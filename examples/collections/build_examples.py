@@ -17,6 +17,11 @@ from pathlib import Path
 from hdm.graph import physical_id
 from hdm.package import build_package, verify_package, write_manifest
 
+TEACHING_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+TEACHING_CREDIT = (
+    "Original teaching materials by Dominik Ukolov, Digital Humanities, "
+    "Friedrich-Schiller-University Jena."
+)
 PROFILE = "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/"
 ROOT = Path(__file__).resolve().parent
 
@@ -98,10 +103,10 @@ def finish(
         view["mainEntityOfPage"] = ref(pages[0]["@id"])
     entities = [
         {
-            "@id": "#terms",
+            "@id": TEACHING_LICENSE,
             "@type": "CreativeWork",
-            "name": "Reuse terms pending",
-            "description": "Original synthetic demonstration material. No reuse licence has been selected.",
+            "name": "Creative Commons Attribution 4.0 International",
+            "description": "Applies to the original synthetic records and images in this teaching deposit.",
         },
         {"@id": "#collection", "@type": "CreativeWork", "name": title},
         {
@@ -118,8 +123,11 @@ def finish(
         name=title,
         description=description,
         date_published="2026-12-02",
-        license_id="#terms",
-        metadata={"root": {"mainEntity": ref(view_id)}, "entities": entities},
+        license_id=TEACHING_LICENSE,
+        metadata={
+            "root": {"mainEntity": ref(view_id), "creditText": TEACHING_CREDIT},
+            "entities": entities,
+        },
     )
     write_manifest(stage, doc)
     verify_package(stage)

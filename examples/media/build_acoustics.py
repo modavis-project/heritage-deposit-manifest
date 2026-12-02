@@ -24,6 +24,12 @@ SSML = """<speak xmlns="http://www.w3.org/2001/10/synthesis" version="1.1" xml:l
 """
 LABEL = b"Teaching disc, side A. Two reference tones.\r\n"
 WEBVTT = "https://www.w3.org/TR/webvtt1/"
+TEACHING_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+TEACHING_CREDIT = (
+    "Original teaching materials by Dominik Ukolov, Digital Humanities, "
+    "Friedrich-Schiller-University Jena."
+)
+SOURCE_LICENSE = "https://www.apache.org/licenses/LICENSE-2.0"
 SSML_PROFILE = "https://www.w3.org/TR/speech-synthesis11/"
 
 
@@ -175,7 +181,11 @@ def build(directory):
             "requires": ["response-axes.json"],
         },
         "response-axes.json": {"roles": ["calibration", "metadata"]},
-        "vowel_renderer.py": {"mediaType": "text/plain", "roles": ["software-source"]},
+        "vowel_renderer.py": {
+            "mediaType": "text/plain",
+            "roles": ["software-source"],
+            "annotations": {"license": ref(SOURCE_LICENSE)},
+        },
         "vowels.ssml": {
             "mediaType": "application/ssml+xml",
             "roles": ["synthesis-input"],
@@ -221,7 +231,11 @@ def build(directory):
         node("#disk", "IndividualProduct", "Teaching digital storage disk"),
         node("#room", "Place", "Simulated room for a two-receiver experiment"),
         node("#utterance", "CreativeWork", "Three sustained vowel sounds"),
-        node("#terms", "CreativeWork", "Reuse terms pending"),
+        node(
+            TEACHING_LICENSE, "CreativeWork", "Creative Commons Attribution 4.0 International",
+            description="Applies to the original synthetic media and data in this teaching deposit.",
+        ),
+        node(SOURCE_LICENSE, "CreativeWork", "Apache License 2.0"),
         node(
             "#rate",
             "PropertyValue",
@@ -244,6 +258,7 @@ def build(directory):
             "Fixture harmonic vowel renderer",
             version="1",
             url=ref("vowel_renderer.py"),
+            license=ref(SOURCE_LICENSE),
         ),
         node(
             "#synthesis",
@@ -329,8 +344,11 @@ def build(directory):
         description="Synthetic examples of disc transfer, acoustic response, phonetic transcription, "
         "speech synthesis and digital storage media.",
         date_published="2026-12-02",
-        license_id="#terms",
-        metadata={"root": {"mainEntity": ref("#side")}, "entities": entities},
+        license_id=TEACHING_LICENSE,
+        metadata={
+            "root": {"mainEntity": ref("#side"), "creditText": TEACHING_CREDIT},
+            "entities": entities,
+        },
     )
     write_manifest(directory, doc)
     verify_package(directory)

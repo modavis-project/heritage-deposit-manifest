@@ -2,7 +2,7 @@
   "name": "Survey reference grid",
   "description": "A teaching point cloud with local coordinates. Its capture package is preserved as an opaque original.",
   "datePublished": "2026-12-02",
-  "license": "#example-terms",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
   "files": {
     "sample.ply": {
       "name": "Three survey points",
@@ -30,6 +30,7 @@
   },
   "metadata": {
     "root": {
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena.",
       "mainEntity": [
         {
           "@id": "#points"
@@ -66,10 +67,10 @@
         "hdm:representationType": "survey"
       },
       {
-        "@id": "#example-terms",
+        "@id": "https://creativecommons.org/licenses/by/4.0/",
         "@type": "CreativeWork",
-        "name": "Reuse terms pending",
-        "description": "No license has been selected for the original teaching materials in this candidate."
+        "name": "Creative Commons Attribution 4.0 International",
+        "description": "Applies to the original teaching materials in this deposit."
       }
     ]
   }

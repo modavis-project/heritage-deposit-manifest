@@ -7,6 +7,8 @@
 
 <https://modavis-project.github.io/heritage-deposit-manifest/vocab/> a owl:Ontology ;
     dct:title "Heritage Deposit Manifest vocabulary"@en ;
+    dct:creator <https://modavis-project.github.io/heritage-deposit-manifest/1.0/ro-crate-metadata.json#dominik-ukolov> ;
+    dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "1.0.0" ;
     dct:description "Vocabulary for Heritage Deposit Manifest 1.0.0, an application profile of RO-Crate 1.3."@en .
 

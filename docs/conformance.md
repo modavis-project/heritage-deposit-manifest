@@ -49,7 +49,7 @@ The separately supplied openMusiXplora corpus exercises 221,004 native members. 
 
 ## Independent base-profile checks
 
-The CRS4 RO-Crate Validator 0.14.0 passed all 63 applicable required checks on each teaching deposit and on the specification's own Profile Crate. Three upstream checks were skipped per package, including remote availability. Recommended-level runs produced advisory findings, including singleton arrays, local path recommendations for archive members, and a preference for a public rights URL on crates that carry locally described pending terms. The record-by-record table, counterexamples and exact reproduction command are available in the [independent validation report](upstream-validation.md).
+The CRS4 RO-Crate Validator 0.14.0 passed all 63 applicable required checks on each teaching deposit and on the specification's own Profile Crate. Three upstream checks were skipped per package, including remote availability. Recommended-level runs produced advisory findings, including singleton arrays, local path recommendations for archive members, and a preference for a public rights URL on crates that use a local rights statement. The record-by-record table, counterexamples and exact reproduction command are available in the [independent validation report](upstream-validation.md).
 
 ## Adverse cases
 

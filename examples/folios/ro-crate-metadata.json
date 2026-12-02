@@ -21,7 +21,7 @@
       "description": "A single catalogue record with two separately identified teaching subjects and transcriptions credited to one editorial activity.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#example-terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -34,6 +34,7 @@
           "@id": "south.txt"
         }
       ],
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena.",
       "mainEntity": [
         {
           "@id": "#north-reading"
@@ -79,12 +80,6 @@
       "@id": "#editor",
       "@type": "Organization",
       "name": "Teaching collection editorial group"
-    },
-    {
-      "@id": "#example-terms",
-      "@type": "CreativeWork",
-      "name": "Reuse terms pending",
-      "description": "No license has been selected for the original teaching materials in this candidate."
     },
     {
       "@id": "#north",
@@ -151,6 +146,12 @@
           "@id": "south.txt"
         }
       ]
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original teaching materials in this deposit."
     }
   ]
 }

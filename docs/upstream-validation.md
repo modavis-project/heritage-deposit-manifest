@@ -4,17 +4,17 @@ On 2 December 2026 the CRS4 RO-Crate Validator 0.14.0 checked the ten HDM deposi
 
 | Package | Required checks passed | Required findings | Recommended findings |
 |---|---:|---:|---:|
-| Catalogue record, empty inventory | 63 | 0 | 2 |
-| Architectural folios | 63 | 0 | 11 |
-| Two recorded takes | 63 | 0 | 12 |
-| Survey reference grid | 63 | 0 | 8 |
-| Terracotta vessel | 63 | 0 | 19 |
-| Music catalogue and evidence blocks | 63 | 0 | 6 |
-| Consortium survey calibration tiles | 63 | 0 | 13 |
-| Piano roll and mechanical disc | 63 | 0 | 22 |
-| Sound, speech and disk images | 63 | 0 | 27 |
-| Relief tile and linked data | 63 | 0 | 41 |
-| Specification's Profile Crate | 63 | 0 | 15 |
+| Catalogue record, empty inventory | 63 | 0 | 1 |
+| Architectural folios | 63 | 0 | 10 |
+| Two recorded takes | 63 | 0 | 11 |
+| Survey reference grid | 63 | 0 | 7 |
+| Terracotta vessel | 63 | 0 | 18 |
+| Music catalogue and evidence blocks | 63 | 0 | 5 |
+| Consortium survey calibration tiles | 63 | 0 | 12 |
+| Piano roll and mechanical disc | 63 | 0 | 20 |
+| Sound, speech and disk images | 63 | 0 | 26 |
+| Relief tile and linked data | 63 | 0 | 40 |
+| Specification's Profile Crate | 63 | 0 | 21 |
 
 Each required run listed 66 checks. The upstream report marked three checks skipped, concerning downloadable `cite-as` targets, detached-crate entities and remote data availability. The examples are attached packages and remote availability checking was explicitly disabled. No named base requirement was excluded with a custom skip list. The recommended column counts issue instances, so a separate occurrence on each file or organization contributes to the total. The stricter recommended-level run returns a nonzero result for each package.
 
@@ -23,7 +23,7 @@ Each required run listed 66 checks. The upstream report marked three checks skip
 - The base checker recommends a scalar for singleton arrays. HDM's writer uses arrays for file roles, membership and dependencies even when they have one value. A generic JSON-LD reader sees the corresponding RDF relationships. A plain JSON reader can expect the array shapes defined by the HDM schema.
 - The base checker recommends a possible `localPath` for fragment-identified files. An HDM member is a contextual file with a carrier and an exact member path. Adding a bare loose path could point to a different file or collide across carriers. A consumer that presents individual members must interpret both fields.
 - Additional advisory findings concern publisher details, per-file or license descriptions, organizational identifiers/contacts and contextual typing. Publishers should include evidenced information when available. The Profile Crate also receives recommendations about artifact sizes, identifiers and prior web-access dates. It describes a private release. The tests supply no observation that a public host has already served its artifacts.
-- Each of the eleven packages triggers the rights-URL recommendation (`ro-crate-1.3_85.0`). The vessel, both collection examples and Profile Crate describe pending reuse terms with local entities. The current project notice records pending reuse terms. The local statement records that decision accurately and passes the required validation.
+- The checker can recommend an absolute license URL for the root (`ro-crate-1.3_85.0`). The Profile Crate uses a described local rights statement to explain the two license scopes and supplies a canonical license URL on each artifact. The teaching deposits declare CC BY 4.0 at the root and retain any separate terms at file scope. [Project rights and credits](credits.html)
 - The upstream validator checks the base. On a disposable copy we changed the descriptor's root reference to a nonexistent node. Both tools rejected it. In another disposable copy we replaced the image's SHA-256 with 64 zeros, preserving all files. The base checker passed it. The HDM byte verifier rejected the changed digest and named the affected PNG. Applications that promise verified bytes need the HDM package check.
 
 ## Reproduce

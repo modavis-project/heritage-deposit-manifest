@@ -40,8 +40,9 @@ def test_bound_snapshot_reconstructs_from_folios_without_network():
     assert json.loads(data) == doc
     nodes = {entry["@id"]: entry for entry in doc["@graph"]}
     assert nodes["./"]["conformsTo"]["@id"] == "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
-    assert nodes["./"]["license"] == {"@id": "#example-terms"}
-    assert nodes["#example-terms"]["name"] == "Reuse terms pending"
+    license_iri = "https://creativecommons.org/licenses/by/4.0/"
+    assert nodes["./"]["license"] == {"@id": license_iri}
+    assert nodes[license_iri]["name"] == "Creative Commons Attribution 4.0 International"
     assert package.verify_package(directory)["files"] == 2
     page = load("files.json")
     for entry in page["entries"]:

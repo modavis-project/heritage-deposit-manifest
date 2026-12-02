@@ -9,7 +9,7 @@ Producers, readers, collection custodians, repository operators, translators and
 - **Translation or terminology.** Give the source edition and section, language tag and source wording. For a disputed rendering, explain which distinction the proposed wording preserves. Keep source record identifiers and canonical JSON keys unchanged.
 - **Rights or disclosure concern.** Contact the responsible collection custodian or maintainer through an agreed private channel. Supply a public summary only after clearance. Use synthetic paths for sensitive locations, people or titles. Omit private links, credentials and access tokens.
 
-Institutional attribution is optional. Identify third-party sources and the reuse terms accompanying any files included in a contribution. Original-material licensing for the release remains pending.
+Institutional attribution is optional. Identify third-party sources and the reuse terms accompanying any files included in a contribution. The project notice gives the license scope for original material and records third-party attribution. [Rights and credits](NOTICE.md)
 
 ## Validate a change
 

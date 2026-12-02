@@ -89,12 +89,62 @@ def test_pinned_upstream_context_and_profile_artifacts():
     root = next(n for n in definition["@graph"] if n["@id"] == PROFILE)
     assert root["isProfileOf"] == ref("https://w3id.org/ro/crate/1.3")
     assert ref("index.html") in root["hasPart"]
-    assert root["license"] == ref("#project-terms")
-    terms = next(node for node in definition["@graph"] if node["@id"] == "#project-terms")
-    assert "pending reuse terms" in terms["description"]
     vocab = Graph().parse(data=resources.joinpath("vocab.ttl").read_text(), format="turtle")
     ns = Namespace("https://modavis-project.github.io/heritage-deposit-manifest/vocab/#")
     assert (ns.memberPath, RDF.type, RDF.Property) in vocab
+
+
+def test_profile_license_scopes_and_attribution():
+    from importlib.resources import files
+    from rdflib import Graph, Literal, Namespace, URIRef
+    from rdflib.namespace import DCTERMS
+
+    resources = files("hdm").joinpath("resources")
+    root = Path(__file__).resolve().parents[1]
+    profile = json.loads((root / "docs/1.0/ro-crate-metadata.json").read_text())
+    profile["@context"] = json.loads(resources.joinpath("ro-crate-1.3-context.jsonld").read_text())["@context"]
+    descriptor = PROFILE + "ro-crate-metadata.json"
+    graph = Graph().parse(data=json.dumps(profile), format="json-ld", publicID=descriptor)
+    graph.parse(data=resources.joinpath("collection-index-profile.jsonld").read_text(), format="json-ld")
+    graph.parse(data=resources.joinpath("vocab.ttl").read_text(), format="turtle")
+    schema = Namespace("http://schema.org/")
+    site = PROFILE.removesuffix("1.0/")
+    collection = site + "collection-index/1.0/"
+    apache = URIRef("https://www.apache.org/licenses/LICENSE-2.0")
+    cc_by = URIRef("https://creativecommons.org/licenses/by/4.0/")
+
+    profile_terms = URIRef(descriptor + "#project-terms")
+    assert set(graph.objects(URIRef(PROFILE), schema.license)) == {profile_terms}
+    assert (URIRef(collection), DCTERMS.rights, profile_terms) in graph
+    assert set(graph.objects(profile_terms, schema.mentions)) == {apache, cc_by}
+    assert (apache, schema.identifier, Literal("Apache-2.0")) in graph
+    assert (cc_by, schema.identifier, Literal("CC-BY-4.0")) in graph
+    for path, license_url in {
+        descriptor: apache,
+        PROFILE + "index.html": cc_by,
+        PROFILE + "SPECIFICATION.md": cc_by,
+        PROFILE + "schema.json": apache,
+        PROFILE + "shapes.ttl": apache,
+        PROFILE + "context.jsonld": apache,
+        site + "vocab/vocab.ttl": apache,
+    }.items():
+        assert set(graph.objects(URIRef(path), schema.license)) == {license_url}
+    for path, license_url in {
+        collection + "SPECIFICATION.md": cc_by,
+        collection + "collection-index.schema.json": apache,
+        collection + "profile.jsonld": apache,
+        site + "vocab/": apache,
+    }.items():
+        assert set(graph.objects(URIRef(path), DCTERMS.license)) == {license_url}
+
+    author = graph.value(URIRef(PROFILE), schema.creator, any=False)
+    assert author == URIRef(descriptor + "#dominik-ukolov")
+    assert (author, schema.name, Literal("Dominik Ukolov")) in graph
+    affiliation = graph.value(author, schema.affiliation, any=False)
+    assert affiliation is not None
+    assert (affiliation, schema.name, Literal("Digital Humanities, Friedrich-Schiller-University Jena")) in graph
+    for resource in [collection, site + "vocab/"]:
+        assert (URIRef(resource), DCTERMS.creator, author) in graph
 
 
 def test_presentation_page_is_distinct_from_the_deposited_entry():

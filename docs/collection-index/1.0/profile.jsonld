@@ -10,18 +10,31 @@
   "dct:title": {"@value": "HDM Collection Index", "@language": "en"},
   "dct:description": {"@value": "Optional NDJSON file convention for selecting exact bytes in a Heritage Deposit Manifest deposit.", "@language": "en"},
   "schema:version": "1.0.0",
+  "dct:creator": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/ro-crate-metadata.json#dominik-ukolov"},
+  "dct:rights": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/ro-crate-metadata.json#project-terms"},
+  "schema:subjectOf": {
+    "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/profile.jsonld",
+    "@type": "schema:DigitalDocument",
+    "dct:license": {"@id": "https://www.apache.org/licenses/LICENSE-2.0"}
+  },
   "dct:requires": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"},
   "prof:hasResource": [
     {
       "@type": "prof:ResourceDescriptor",
       "prof:hasRole": {"@id": "role:specification"},
-      "prof:hasArtifact": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/SPECIFICATION.md"},
+      "prof:hasArtifact": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/SPECIFICATION.md",
+        "dct:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}
+      },
       "dct:format": "text/markdown"
     },
     {
       "@type": "prof:ResourceDescriptor",
       "prof:hasRole": {"@id": "role:validation"},
-      "prof:hasArtifact": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/collection-index.schema.json"},
+      "prof:hasArtifact": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/collection-index.schema.json",
+        "dct:license": {"@id": "https://www.apache.org/licenses/LICENSE-2.0"}
+      },
       "dct:format": "application/schema+json"
     }
   ]

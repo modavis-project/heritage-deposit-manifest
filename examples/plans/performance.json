@@ -2,7 +2,7 @@
   "name": "Two recorded takes",
   "description": "Two synthetic tones illustrate time alignment, captions and repeated filenames across carriers.",
   "datePublished": "2026-12-02",
-  "license": "#example-terms",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
   "files": {
     "take-A.zip": {
       "roles": [
@@ -55,6 +55,7 @@
   },
   "metadata": {
     "root": {
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena.",
       "mainEntity": [
         {
           "@id": "#take-A"
@@ -123,10 +124,10 @@
         "hdm:representationType": "audio-access"
       },
       {
-        "@id": "#example-terms",
+        "@id": "https://creativecommons.org/licenses/by/4.0/",
         "@type": "CreativeWork",
-        "name": "Reuse terms pending",
-        "description": "No license has been selected for the original teaching materials in this candidate."
+        "name": "Creative Commons Attribution 4.0 International",
+        "description": "Applies to the original teaching materials in this deposit."
       }
     ]
   }

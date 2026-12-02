@@ -1,6 +1,6 @@
 # A partner pilot for cultural heritage deposits
 
-A collecting institution can adopt HDM for one deposit on an existing repository. Its partner can use an independently written reader to discover a representation and recover the same bytes. This guide describes a pilot a museum, community archive, data aggregator or preservation network can run with a local directory, a static delivery service or a supported repository. Record the base profile and any optional index edition in the pilot report. Hosting and reuse terms for original HDM material remain open during private review.
+A collecting institution can adopt HDM for one deposit on an existing repository. Its partner can use an independently written reader to discover a representation and recover the same bytes. This guide describes a pilot a museum, community archive, data aggregator or preservation network can run with a local directory, a static delivery service or a supported repository. Record the base profile and any optional index edition in the pilot report. The project notice describes reuse of original materials. Public hosting is a separate publication decision. [Rights and credits](credits.html)
 
 ## Agree on a small exchange
 

@@ -21,7 +21,7 @@
       "description": "A synthetic piano roll with a two-note reading and a perforated disc with an unobserved sector.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -38,7 +38,8 @@
         {
           "@id": "#disc-surface"
         }
-      ]
+      ],
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena."
     },
     {
       "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
@@ -303,9 +304,10 @@
       ]
     },
     {
-      "@id": "#terms",
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
-      "name": "Original teaching materials, reuse terms pending"
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original synthetic images, documentation and MIDI in this teaching deposit."
     }
   ]
 }

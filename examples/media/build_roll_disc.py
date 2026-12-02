@@ -15,6 +15,11 @@ from zipfile import ZipFile, ZipInfo
 from hdm.package import build_package, extract_asset, verify_package, write_manifest
 
 EXAMPLE = Path(__file__).resolve().parent / "roll-disc"
+TEACHING_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+TEACHING_CREDIT = (
+    "Original teaching materials by Dominik Ukolov, Digital Humanities, "
+    "Friedrich-Schiller-University Jena."
+)
 MMIC = "https://w3id.org/modavis/vao/mmic#"
 
 
@@ -180,9 +185,10 @@ def build(stage):
     }
     entities = [
         {
-            "@id": "#terms",
+            "@id": TEACHING_LICENSE,
             "@type": "CreativeWork",
-            "name": "Original teaching materials, reuse terms pending",
+            "name": "Creative Commons Attribution 4.0 International",
+            "description": "Applies to the original synthetic images, documentation and MIDI in this teaching deposit.",
         },
         {
             "@id": "#roll",
@@ -237,10 +243,13 @@ def build(stage):
         },
         name="Mechanical music surfaces and readings",
         description="A synthetic piano roll with a two-note reading and a perforated disc with an unobserved sector.",
-        license_id="#terms",
+        license_id=TEACHING_LICENSE,
         date_published="2026-12-02",
         metadata={
-            "root": {"mainEntity": [ref("#roll-surface"), ref("#disc-surface")]},
+            "root": {
+                "mainEntity": [ref("#roll-surface"), ref("#disc-surface")],
+                "creditText": TEACHING_CREDIT,
+            },
             "entities": entities,
         },
     )

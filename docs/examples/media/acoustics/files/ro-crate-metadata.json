@@ -21,7 +21,7 @@
       "description": "Synthetic examples of disc transfer, acoustic response, phonetic transcription, speech synthesis and digital storage media.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -63,7 +63,8 @@
       ],
       "mainEntity": {
         "@id": "#side"
-      }
+      },
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena."
     },
     {
       "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
@@ -179,7 +180,10 @@
       "hdm:roles": [
         "software-source"
       ],
-      "sha256": "ffaf4f6637479055ec6dad368ea284b783bd4a9cec747ce6fa5c5740a191c494"
+      "sha256": "ffaf4f6637479055ec6dad368ea284b783bd4a9cec747ce6fa5c5740a191c494",
+      "license": {
+        "@id": "https://www.apache.org/licenses/LICENSE-2.0"
+      }
     },
     {
       "@id": "vowels.ssml",
@@ -414,12 +418,10 @@
       "version": "1",
       "url": {
         "@id": "vowel_renderer.py"
+      },
+      "license": {
+        "@id": "https://www.apache.org/licenses/LICENSE-2.0"
       }
-    },
-    {
-      "@id": "#terms",
-      "@type": "CreativeWork",
-      "name": "Reuse terms pending"
     },
     {
       "@id": "#transcription",
@@ -471,6 +473,17 @@
       "@type": "hdm:RightsStatement",
       "name": "Artificial vocal source",
       "description": "This fixture uses three mathematically generated vowels. It contains no recording of a person."
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original synthetic media and data in this teaching deposit."
+    },
+    {
+      "@id": "https://www.apache.org/licenses/LICENSE-2.0",
+      "@type": "CreativeWork",
+      "name": "Apache License 2.0"
     },
     {
       "@id": "https://www.w3.org/TR/speech-synthesis11/",

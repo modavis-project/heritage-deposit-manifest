@@ -21,7 +21,7 @@
       "description": "A teaching point cloud with local coordinates. Its capture package is preserved as an opaque original.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#example-terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -37,6 +37,7 @@
           "@id": "sample.ply"
         }
       ],
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena.",
       "mainEntity": [
         {
           "@id": "#points"
@@ -93,12 +94,6 @@
       ]
     },
     {
-      "@id": "#example-terms",
-      "@type": "CreativeWork",
-      "name": "Reuse terms pending",
-      "description": "No license has been selected for the original teaching materials in this candidate."
-    },
-    {
       "@id": "#grid",
       "@type": "Thing",
       "name": "Local survey grid"
@@ -125,6 +120,12 @@
         }
       ],
       "hdm:representationType": "survey"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original teaching materials in this deposit."
     }
   ]
 }

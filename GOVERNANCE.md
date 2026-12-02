@@ -1,6 +1,6 @@
 # Stewardship and publication
 
-Heritage Deposit Manifest gives producers and readers a common contract for locating and checking deposited cultural heritage data. The MODAVIS project maintains the 1.0.0 private release. Institutions, repositories and community authorities make their own adoption and data-release decisions. Reuse terms for original project material are pending.
+Heritage Deposit Manifest gives producers and readers a common contract for locating and checking deposited cultural heritage data. The MODAVIS project maintains the 1.0.0 private release. Institutions, repositories and community authorities make their own adoption and data-release decisions. Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena, is the named author and licensor for original project material. [Rights and credits](NOTICE.md)
 
 ## Participation and responsibility
 
@@ -37,11 +37,11 @@ The base deposit profile is **1.0.0**. The optional collection index has its own
 
 | Work | Current position and next action |
 | --- | --- |
-| Stewardship and rights | Confirm long-term stewardship and choose reuse terms for original specification text, tools and teaching material. Update the project notice, package metadata and Profile Crate with the adopted terms. Imported resources keep their own licenses. |
+| Stewardship and rights | Confirm long-term stewardship and the public contact route. The project notice defines the Apache-2.0 and CC BY 4.0 scopes and records the applicable terms for imported resources. |
 | Persistent identity | The project release records versioned IRIs under `https://modavis-project.github.io/heritage-deposit-manifest/`. The private repository and downloadable site supply the artifacts. Activate public resolution only with a publication decision and verify the paths and media types at the live origin. |
 | Interoperability evidence | Use the partner pilot in the adoption guide to collect reports from independently maintained implementations and different custody or hosting arrangements. Clearly identify local tests, external trials and real repository observations. Publish each partner's permitted scope and known failures with the release. |
 | Publication | After authorization, publish the repository and static site, tag the exact commit, archive the approved edition and record its version DOI when assigned. Fetch the profile, Profile Crate, context, schemas and examples anonymously from the chosen host. Check the descriptor's discovery link, HTTP media types and working download paths. GitHub Pages can serve the checked-in `docs/` directory. |
-| Discovery and registration | Add the public Profile Crate URL to the RO-Crate Profile Portal's `scripts/profile_urls.txt` via pull request and await the portal's checks and review. Search FAIRsharing for a prior record, then create or update a Standard record under Model/format with the actual steward, readiness, specification and implementation evidence. Record assigned catalog identifiers and distinguish a registry record DOI from the specification's edition DOI. |
+| Discovery and registration | Serve the issued profile, context, vocabulary and Collection Index IRIs. An HTTPS redirect service such as w3id can supply long-lived discovery aliases. Add the public Profile Crate URL to the RO-Crate Profile Portal's `scripts/profile_urls.txt` via pull request and await the portal's checks and review. Search FAIRsharing for a prior record, then create or update a Standard record under Model/format with the actual steward, readiness, specification and implementation evidence. Record assigned catalog identifiers and distinguish a registry record DOI from the specification's edition DOI. |
 
 RO-Crate's conventions require a publicly resolvable profile IRI. The RO-Crate portal and FAIRsharing each control their listings. A repository community may cite a published profile in its deposition or curation guidance once it adopts it. [Profile Crate](docs/1.0/ro-crate-metadata.json) · [RO-Crate publication requirements](https://www.researchobject.org/ro-crate/specification/1.3/profiles.html) · [Portal submission procedure](https://github.com/eScienceLab/RO-Crate-Profile-Portal#submitting-a-profile-to-the-portal) · [FAIRsharing submission and maintenance](https://fairsharing.gitbook.io/fairsharing)
 
@@ -55,4 +55,4 @@ RO-Crate's conventions require a publicly resolvable profile IRI. The RO-Crate p
 | Base and resources | RO-Crate 1.3, JSON-LD 1.1, JSON Schema 2020-12 and SHACL |
 | Maturity | Private 1.0.0 project release and reference implementations |
 | Evidence to provide | Normative artifacts, conformance fixtures, producer and reader reports, package verification results and observed repository capabilities |
-| Decisions pending | Public contact, reuse terms for original material, publication authorization and any registry identifiers |
+| Decisions pending | Public contact, publication authorization and registry identifiers |

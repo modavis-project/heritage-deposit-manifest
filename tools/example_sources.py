@@ -10,11 +10,15 @@ import zipfile
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 VESSEL_LICENSE = "https://creativecommons.org/publicdomain/zero/1.0/"
+TEACHING_CREDIT = (
+    "Original teaching materials by Dominik Ukolov, Digital Humanities, "
+    "Friedrich-Schiller-University Jena."
+)
 EXAMPLE_TERMS = {
-    "@id": "#example-terms",
+    "@id": "https://creativecommons.org/licenses/by/4.0/",
     "@type": "CreativeWork",
-    "name": "Reuse terms pending",
-    "description": "No license has been selected for the original teaching materials in this candidate.",
+    "name": "Creative Commons Attribution 4.0 International",
+    "description": "Applies to the original teaching materials in this deposit.",
 }
 
 
@@ -45,7 +49,9 @@ def subject(key, name, kind="Thing"):
 
 
 def plan(slug, title, description, files, entities, entries):
-    root = {"mainEntity": list(map(ref, entries))} if entries else {}
+    root = {"creditText": TEACHING_CREDIT}
+    if entries:
+        root["mainEntity"] = list(map(ref, entries))
     save(
         EXAMPLES / "plans" / (slug + ".json"),
         {
@@ -133,7 +139,9 @@ def vessel():
     d = json.loads(path.read_text())
     d["metadata"]["root"]["creator"] = ref("#dh-jena")
     d["metadata"]["root"]["creditText"] = (
-        "Geometry, texture and preview by Digital Humanities Jena. WebHDP v0.1.0-alpha.5 teaching collection."
+        "Geometry, texture and preview by Digital Humanities Jena. "
+        "WebHDP v0.1.0-alpha.5 teaching collection. "
+        f"{TEACHING_CREDIT}"
     )
     save(path, d)
 

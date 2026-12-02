@@ -21,7 +21,7 @@
       "description": "Two fictional partner surveys publish independently keyed colour reference tiles.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -39,7 +39,8 @@
       ],
       "mainEntity": {
         "@id": "#scan-view"
-      }
+      },
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena."
     },
     {
       "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
@@ -175,10 +176,10 @@
       }
     },
     {
-      "@id": "#terms",
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
-      "name": "Reuse terms pending",
-      "description": "Original synthetic demonstration material. No reuse licence has been selected."
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original synthetic records and images in this teaching deposit."
     },
     {
       "@id": "https://example.org/museum/scan-series/ar",

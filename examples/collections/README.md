@@ -1,6 +1,6 @@
 # Collection index examples
 
-Each subdirectory is a complete, offline deposit with a root `ro-crate-metadata.json`, a collection index and its referenced ZIPs. All records, images, identifiers and partner names used here are synthetic. The examples describe their reuse terms as pending. The profile identifier and language-specific page URLs use reserved example domains. No remote service or museum account is needed.
+Each subdirectory is a complete, offline deposit with a root `ro-crate-metadata.json`, a collection index and its referenced ZIPs. All records, images, identifiers and partner names used here are synthetic. The original examples use Creative Commons Attribution 4.0 International. The illustrative language-specific page URLs use reserved example domains. No remote service or museum account is needed.
 
 | Deposit | Representation | Index | What to retrieve |
 | --- | --- | --- | --- |

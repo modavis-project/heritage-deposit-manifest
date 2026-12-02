@@ -4,7 +4,7 @@
 *.zip binary
 /examples/** -text
 /docs/examples/**/files/** -text
-/src/chrfm/resources/ro-crate-1.3-context.jsonld -text
+/src/hdm/resources/ro-crate-1.3-context.jsonld -text
 # The final TSV column may be empty; retain upstream license text verbatim.
 /readers/go/ucd/path-equivalence.tsv whitespace=-blank-at-eol
 /LICENSES/*-OFL.txt -text whitespace=-trailing-space

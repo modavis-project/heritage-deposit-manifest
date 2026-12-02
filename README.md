@@ -58,6 +58,8 @@ python tools/build_pages.py --check
 
 The source distribution includes the examples, both readers, tests, documentation and exchange kit. The wheel contains the installable library, command and machine-readable resources. For a pinned environment, use `uv sync --frozen --extra dev` and run Python commands through `uv run`.
 
-## Cite this edition
+## Citation and reuse
 
-Cite *Heritage Deposit Manifest, version 1.0.0* using the release permalink. Cite the exact version of each deposit separately. The repository also contains machine-readable citation metadata. [Version 1.0.0 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0) · [CITATION.cff](CITATION.cff)
+Cite *Heritage Deposit Manifest 1.0.0* as **Dominik Ukolov**, Digital Humanities, Friedrich-Schiller-University Jena. Cite the same release for Collection Index 1.0.0 and give the index edition when it affects the result. [Citation metadata](CITATION.cff) · [Version 1.0.0 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0)
+
+Original software and machine-readable specification resources are licensed under **Apache-2.0**. Original specification prose, documentation and synthetic example data are licensed under **CC BY 4.0**. These grants cover original materials in the tagged 1.0.0 release. The project notice lists third-party terms by source. [Rights and credits](NOTICE.md)

@@ -21,7 +21,7 @@
       "description": "Five synthetic catalogue records and one evidence row in two shared JSONL blocks.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -36,7 +36,8 @@
       ],
       "mainEntity": {
         "@id": "#catalogue-view"
-      }
+      },
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena."
     },
     {
       "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
@@ -107,10 +108,10 @@
       "name": "Teaching collection of music catalogue entries"
     },
     {
-      "@id": "#terms",
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
       "@type": "CreativeWork",
-      "name": "Reuse terms pending",
-      "description": "Original synthetic demonstration material. No reuse licence has been selected."
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original synthetic records and images in this teaching deposit."
     },
     {
       "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/",

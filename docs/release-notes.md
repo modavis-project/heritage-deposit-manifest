@@ -14,4 +14,9 @@ The accompanying **Collection Index 1.0.0** is an optional convention for select
 
 ## Release artifacts and citation
 
-The private release supplies the source distribution, Python wheel, offline documentation site, exchange kit and checksums. Cite *Heritage Deposit Manifest, version 1.0.0* with the release permalink. For a derived result, also cite the deposit’s exact version and record the representation or item used. [Version 1.0.0 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0)
+The private release supplies the source distribution, Python wheel, offline documentation site, exchange kit and checksums. Cite **Dominik Ukolov**, Digital Humanities, Friedrich-Schiller-University Jena, *Heritage Deposit Manifest*, version 1.0.0, with the release permalink. For a derived result, also cite the deposit’s exact version and record the representation or item used. [Version 1.0.0 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0)
+
+
+## Licensing
+
+Apache-2.0 covers original software and machine-readable specification resources. CC BY 4.0 covers original specification prose, documentation and synthetic example data. The grant applies to the original material in the tagged 1.0.0 downloads. Those downloads retain their original bytes for reproducible citation. [Current rights and credits](credits.html)

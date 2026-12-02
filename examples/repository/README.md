@@ -1,6 +1,6 @@
 # Offline Zenodo record simulation
 
-This fixture adds one deliberately simulated edition identifier to a copy of the folios package. Its local rights statement records that reuse terms for the teaching material are pending. The public and restricted API inputs below are synthetic. No Zenodo record, DOI or reservation exists for the fixture. The test ID exceeds the signed 64-bit integer range. Run only the saved-response commands below.
+This fixture adds one deliberately simulated edition identifier to a copy of the folios package. Its root declares Creative Commons Attribution 4.0 International for the original teaching material. The public and restricted API inputs below are synthetic. No Zenodo record, DOI or reservation exists for the fixture. The test ID exceeds the signed 64-bit integer range. Run only the saved-response commands below.
 
 ```sh
 hdm verify examples/repository/package

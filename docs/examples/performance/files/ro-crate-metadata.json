@@ -21,7 +21,7 @@
       "description": "Two synthetic tones illustrate time alignment, captions and repeated filenames across carriers.",
       "datePublished": "2026-12-02",
       "license": {
-        "@id": "#example-terms"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "conformsTo": {
         "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
@@ -40,6 +40,7 @@
           "@id": "take-B.zip"
         }
       ],
+      "creditText": "Original teaching materials by Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena.",
       "mainEntity": [
         {
           "@id": "#take-A"
@@ -154,12 +155,6 @@
       }
     },
     {
-      "@id": "#example-terms",
-      "@type": "CreativeWork",
-      "name": "Reuse terms pending",
-      "description": "No license has been selected for the original teaching materials in this candidate."
-    },
-    {
       "@id": "#session",
       "@type": "Event",
       "name": "Demonstration recording session"
@@ -215,6 +210,12 @@
         }
       ],
       "hdm:representationType": "audio-access"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Applies to the original teaching materials in this deposit."
     }
   ]
 }

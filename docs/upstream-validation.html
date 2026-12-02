@@ -19,67 +19,67 @@
 <td>Catalogue record, empty inventory</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Architectural folios</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>Two recorded takes</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
 </tr>
 <tr>
 <td>Survey reference grid</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr>
 <td>Terracotta vessel</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">19</td>
+<td style="text-align: right;">18</td>
 </tr>
 <tr>
 <td>Music catalogue and evidence blocks</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Consortium survey calibration tiles</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr>
 <td>Piano roll and mechanical disc</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">20</td>
 </tr>
 <tr>
 <td>Sound, speech and disk images</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">27</td>
+<td style="text-align: right;">26</td>
 </tr>
 <tr>
 <td>Relief tile and linked data</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">41</td>
+<td style="text-align: right;">40</td>
 </tr>
 <tr>
 <td>Specification's Profile Crate</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">21</td>
 </tr>
 </tbody>
 </table>
@@ -89,7 +89,7 @@
 <li>The base checker recommends a scalar for singleton arrays. HDM's writer uses arrays for file roles, membership and dependencies even when they have one value. A generic JSON-LD reader sees the corresponding RDF relationships. A plain JSON reader can expect the array shapes defined by the HDM schema.</li>
 <li>The base checker recommends a possible <code>localPath</code> for fragment-identified files. An HDM member is a contextual file with a carrier and an exact member path. Adding a bare loose path could point to a different file or collide across carriers. A consumer that presents individual members must interpret both fields.</li>
 <li>Additional advisory findings concern publisher details, per-file or license descriptions, organizational identifiers/contacts and contextual typing. Publishers should include evidenced information when available. The Profile Crate also receives recommendations about artifact sizes, identifiers and prior web-access dates. It describes a private release. The tests supply no observation that a public host has already served its artifacts.</li>
-<li>Each of the eleven packages triggers the rights-URL recommendation (<code>ro-crate-1.3_85.0</code>). The vessel, both collection examples and Profile Crate describe pending reuse terms with local entities. The current project notice records pending reuse terms. The local statement records that decision accurately and passes the required validation.</li>
+<li>The checker can recommend an absolute license URL for the root (<code>ro-crate-1.3_85.0</code>). The Profile Crate uses a described local rights statement to explain the two license scopes and supplies a canonical license URL on each artifact. The teaching deposits declare CC BY 4.0 at the root and retain any separate terms at file scope. <a href="credits.html">Project rights and credits</a></li>
 <li>The upstream validator checks the base. On a disposable copy we changed the descriptor's root reference to a nonexistent node. Both tools rejected it. In another disposable copy we replaced the image's SHA-256 with 64 zeros, preserving all files. The base checker passed it. The HDM byte verifier rejected the changed digest and named the affected PNG. Applications that promise verified bytes need the HDM package check.</li>
 </ul>
 <h2 id="reproduce">Reproduce</h2>

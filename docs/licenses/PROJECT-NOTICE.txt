@@ -1,8 +1,0 @@
-Licensing decision pending
-
-The Heritage Deposit Manifest release includes original specification text, vocabulary,
-schemas, software, documentation and teaching examples. A license for those
-original materials has not been selected. This notice grants no license.
-
-Third-party materials retain their own licenses. See NOTICE.md and the license
-files accompanying those materials.

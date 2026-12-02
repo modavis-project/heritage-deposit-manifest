@@ -2,9 +2,14 @@ cff-version: 1.2.0
 message: "Please cite the edition of the Heritage Deposit Manifest used."
 title: "Heritage Deposit Manifest"
 authors:
-  - name: "MODAVIS Project"
+  - given-names: "Dominik"
+    family-names: "Ukolov"
+    affiliation: "Digital Humanities, Friedrich-Schiller-University Jena"
 version: "1.0.0"
 date-released: "2026-12-02"
 repository-code: "https://github.com/modavis-project/heritage-deposit-manifest"
 url: "https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0"
 type: software
+license:
+  - Apache-2.0
+  - CC-BY-4.0

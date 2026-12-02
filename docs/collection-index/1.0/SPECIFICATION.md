@@ -2,7 +2,7 @@
 
 A collection can deposit millions of item descriptions, tile images or sound segments under a single edition identifier. This optional HDM convention lets a reader start at the edition's root descriptor, discover a secondary index, supply an exact local identifier and recover the corresponding bytes. It supports a regular file in a top-level ZIP and a particular JSONL record inside such a file. Existing applications can keep their scholarly catalogue, retrieval formats and subject identifiers.
 
-The file convention identifier is `https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/`. The private release bundles the schema and documentation for offline conformance. The project rights notice covers original material. The convention extends the **file** that serves as an index. The deposit root declares its base HDM profile as usual. The requirement words MUST, SHOULD and MAY have their BCP 14 meanings. [Row schema](collection-index.schema.json) · [Requirements language](https://www.rfc-editor.org/rfc/rfc8174)
+The file convention identifier is `https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/`. The private release bundles the schema and documentation for offline conformance. The project rights notice covers the specification prose and row schema. The convention extends the **file** that serves as an index. The deposit root declares its base HDM profile as usual. The requirement words MUST, SHOULD and MAY have their BCP 14 meanings. [Row schema](collection-index.schema.json) · [Requirements language](https://www.rfc-editor.org/rfc/rfc8174)
 
 ## Discover the index
 

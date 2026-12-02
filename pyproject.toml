@@ -8,7 +8,9 @@ version = "1.0.0"
 description = "Heritage Deposit Manifest producer, reader and deposit verifier"
 readme = "README.md"
 requires-python = ">=3.11"
-license-files = ["LICENSE", "NOTICE.md", "LICENSES/*"]
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE", "NOTICE.md", "LICENSES/*"]
+authors = [{name = "Dominik Ukolov"}]
 dependencies = ["jsonschema[format-nongpl]>=4.23,<5"]
 
 [project.urls]

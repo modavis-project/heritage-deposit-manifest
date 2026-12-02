@@ -114,7 +114,9 @@ def write_site(out):
         source = (
             source.replace("](docs/1.0/", "](1.0/")
             .replace("](LICENSES/", "](licenses/")
-            .replace("](LICENSE)", "](licenses/PROJECT-NOTICE.txt)")
+            .replace("](LICENSE)", "](licenses/Apache-2.0.txt)")
+            .replace("](CITATION.cff)", "](sources/CITATION.cff)")
+            .replace("](NOTICE.md)", "](credits.html)")
         )
         source = source.replace("](../examples/plans/", "](examples/plans/").replace(
             "](../examples/vessel/)", "](examples/vessel/index.html)"
@@ -253,7 +255,7 @@ def write_site(out):
             (f.relative_to(ROOT).as_posix(), f)
             for f in (ROOT / "examples/collections" / slug).iterdir()
         )
-    kit_files.extend([(name, ROOT / name) for name in ("LICENSE", "NOTICE.md")])
+    kit_files.extend([(name, ROOT / name) for name in ("LICENSE", "NOTICE", "NOTICE.md", "CITATION.cff", "LICENSES/CC-BY-4.0.txt")])
     kit_files.extend(
         (name, ROOT / name)
         for name in (
@@ -293,10 +295,11 @@ def write_site(out):
         [*kit_files, ("SHA256SUMS", out / "conformance/SHA256SUMS")],
     )
     shutil.copytree(ROOT / "LICENSES", out / "licenses")
-    shutil.copyfile(ROOT / "LICENSE", out / "licenses/PROJECT-NOTICE.txt")
+    shutil.copyfile(ROOT / "LICENSE", out / "licenses/Apache-2.0.txt")
     shutil.copyfile(RES / "RO-Crate-LICENSE.txt", out / "licenses/RO-Crate-LICENSE.txt")
     shutil.copytree(ROOT / "examples/plans", out / "examples/plans")
     (out / "sources").mkdir()
+    shutil.copyfile(ROOT / "CITATION.cff", out / "sources/CITATION.cff")
     for test in ("test_legacy.py", "test_zenodo_fixture.py"):
         shutil.copyfile(ROOT / "tests" / test, out / "sources" / test)
     shutil.copyfile(
