@@ -4,7 +4,7 @@
 <body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
 <nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
 <main class="article"><h1 id="migrating-chrfm-11-packages">Migrating CHRFM 1.1 packages</h1>
-<p>A nested <code>chrfm.jsonld</code> and the paired record/files CSV templates are intake formats. The CHRFM 2.0 RC1 output is a separately validated RO-Crate 1.3 descriptor named <code>ro-crate-metadata.json</code>. Keep the old source, the private review plan, and a complete copy of the input payloads. Original file and directory names can reveal restricted subjects. Keep all review artifacts outside the staged deposit.</p>
+<p>A nested <code>chrfm.jsonld</code> and the paired record/files CSV templates are intake formats. The migration tool writes and validates a separate Heritage Deposit Manifest 1.0.0 descriptor named <code>ro-crate-metadata.json</code> using RO-Crate 1.3. Keep the old source, the private review plan, and a complete copy of the input payloads. Original file and directory names can reveal restricted subjects. Keep all review artifacts outside the staged deposit.</p>
 <h2 id="run-the-migration-offline">Run the migration offline</h2>
 <ol>
 <li>Put the intended top-level payloads in a new staging directory. Record who approved the material and how rights or consent were checked according to your institution’s practices.</li>

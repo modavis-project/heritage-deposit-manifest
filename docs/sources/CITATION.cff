@@ -1,14 +1,15 @@
 cff-version: 1.2.0
-message: "Please cite the edition of the Heritage Deposit Manifest used."
+message: "Cite this software distribution by its release version. It includes version 1.0.0 of the Heritage Deposit Manifest profile and version 1.0.0 of the Collection Index."
 title: "Heritage Deposit Manifest"
 authors:
   - given-names: "Dominik"
     family-names: "Ukolov"
     affiliation: "Digital Humanities, Friedrich-Schiller-University Jena"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24748248"
 repository-code: "https://github.com/modavis-project/heritage-deposit-manifest"
-url: "https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0"
+url: "https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.1"
 type: software
 license:
   - Apache-2.0

@@ -22,7 +22,7 @@
       ],
       "identifier": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
       "name": "Heritage Deposit Manifest",
-      "description": "Application profile for discovering, locating and verifying digital representations of cultural heritage in versioned deposits. The initial release is available to repository collaborators.",
+      "description": "RO-Crate 1.3 application profile for discovering, locating and verifying digital representations of cultural heritage in versioned deposits.",
       "version": "1.0.0",
       "datePublished": "2026-12-02",
       "license": {
@@ -79,7 +79,7 @@
       "@id": "#project-terms",
       "@type": "CreativeWork",
       "name": "Terms for original project material",
-      "description": "For the original material in the v1.0.0 distribution and this repository, Apache-2.0 applies to software and machine-readable resources. CC-BY-4.0 applies to specification prose, documentation and synthetic example content. Third-party material retains its applicable notices and terms.",
+      "description": "For original material in this repository and the v1.0.0 and v1.0.1 distributions, Apache-2.0 applies to software and machine-readable resources. CC-BY-4.0 applies to specification prose, documentation and synthetic example content. Third-party material retains its applicable notices and terms.",
       "mentions": [
         {
           "@id": "https://www.apache.org/licenses/LICENSE-2.0"

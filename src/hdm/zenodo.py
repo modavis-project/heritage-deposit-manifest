@@ -11,9 +11,11 @@ from urllib.error import URLError
 from urllib.parse import parse_qsl, quote, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from . import __version__
 from ._package_io import Limits, regular_file, stream_hash
 
 HOSTS = {"zenodo.org", "sandbox.zenodo.org"}
+USER_AGENT = f"Heritage-Deposit-Manifest/{__version__}"
 DESCRIPTOR = "ro-crate-metadata.json"
 MAX_JSON_BYTES = 8 * 1024 * 1024
 MAX_PAGES = 100
@@ -293,7 +295,7 @@ class _NoRedirect(HTTPRedirectHandler):
 def _get_json(url):
     # Deliberately no cookies, credentials, or redirect follow-up.
     req = Request(
-        url, headers={"Accept": "application/json", "User-Agent": "Heritage-Deposit-Manifest/1.0"}
+        url, headers={"Accept": "application/json", "User-Agent": USER_AGENT}
     )
     try:
         with build_opener(_NoRedirect()).open(req, timeout=12) as response:
@@ -617,7 +619,7 @@ def _download_bytes(url, size, *, media_types=()):
     request = Request(
         url,
         headers={
-            "User-Agent": "Heritage-Deposit-Manifest/1.0",
+            "User-Agent": USER_AGENT,
             "Accept": ", ".join(media_types) if media_types else "*/*",
             "Accept-Encoding": "identity",
         },

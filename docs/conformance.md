@@ -1,6 +1,6 @@
 # Conformance evidence
 
-The 1.0.0 release includes executable writer, graph, RDF, byte-validation, resolver and reader checks. The archived and loose files in the ten teaching deposits are actual fixture bytes. Use this evidence to reproduce a result and distinguish the scope of each claim.
+The reference release includes executable writer, graph, RDF, byte-validation, resolver and reader checks. The archived and loose files in the ten teaching deposits are actual fixture bytes. Use this evidence to reproduce a result and distinguish the scope of each claim.
 
 ## Reproduce the checks
 

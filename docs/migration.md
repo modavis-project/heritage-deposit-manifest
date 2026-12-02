@@ -1,6 +1,6 @@
 # Migrating CHRFM 1.1 packages
 
-A nested `chrfm.jsonld` and the paired record/files CSV templates are intake formats. The CHRFM 2.0 RC1 output is a separately validated RO-Crate 1.3 descriptor named `ro-crate-metadata.json`. Keep the old source, the private review plan, and a complete copy of the input payloads. Original file and directory names can reveal restricted subjects. Keep all review artifacts outside the staged deposit.
+A nested `chrfm.jsonld` and the paired record/files CSV templates are intake formats. The migration tool writes and validates a separate Heritage Deposit Manifest 1.0.0 descriptor named `ro-crate-metadata.json` using RO-Crate 1.3. Keep the old source, the private review plan, and a complete copy of the input payloads. Original file and directory names can reveal restricted subjects. Keep all review artifacts outside the staged deposit.
 
 ## Run the migration offline
 

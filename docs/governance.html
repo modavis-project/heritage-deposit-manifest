@@ -4,7 +4,7 @@
 <body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
 <nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
 <main class="article"><h1 id="stewardship-and-publication">Stewardship and publication</h1>
-<p>Heritage Deposit Manifest gives producers and readers a common contract for locating and checking deposited cultural heritage data. The MODAVIS project maintains the 1.0.0 private release. Institutions, repositories and community authorities make their own adoption and data-release decisions. Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena, is the named author and licensor for original project material. <a href="credits.html">Rights and credits</a></p>
+<p>Heritage Deposit Manifest gives producers and readers a common contract for locating and checking deposited cultural heritage data. The MODAVIS project maintains the profile, reference tools and public documentation. The 1.0.0 project tag records the initial collaborator snapshot. Release 1.0.1 is the first public release of the reference software and documentation for the 1.0.0 deposit profile and Collection Index. Institutions, repositories and community authorities make their own adoption and data-release decisions. Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena, is the named author and licensor for original project material. <a href="credits.html">Rights and credits</a></p>
 <h2 id="participation-and-responsibility">Participation and responsibility</h2>
 <p>A museum can contribute a failure case, a repository can test retrieval, and a community or rights holder can identify a disclosure problem. A proposal can arrive as a repository issue or as an account-free written report passed to a maintainer. Record the submitter's preferred language, attribution and permission to publish their report. Partners may submit a redacted or synthetic case when their material requires controlled access.</p>
 <table>
@@ -33,7 +33,7 @@
 </tr>
 </tbody>
 </table>
-<p>These are roles for shared work. The private repository records release decisions and receives collaborator feedback. For public access, document the responsible parties, public feedback route and stewardship transfer arrangements here. Technical conformance concerns a version and declared feature set. Consortium membership, use of a logo and institutional endorsement each require their own authorization.</p>
+<p>These are roles for shared work. The repository records release decisions. Send implementation feedback, proposed changes and non-sensitive errata through the public issue tracker. For stewardship transfer, maintain the issued URLs, release archives, domain access and public feedback channel, and record the handover in this guide. Technical conformance concerns a version and declared feature set. Consortium membership, use of a logo and institutional endorsement each require their own authorization. <a href="https://github.com/modavis-project/heritage-deposit-manifest/issues">Public issue tracker</a></p>
 <h2 id="changes-objections-and-errata">Changes, objections and errata</h2>
 <ol>
 <li><strong>Propose.</strong> Identify the affected normative section or vocabulary IRI, the observed interoperability problem and the expected behavior. Supply a minimal example and counterexample. Record the impact on existing deposits, readers, translations, access conditions and migration.</li>
@@ -50,22 +50,22 @@
 <li>Use a new major edition for incompatible meanings, wire formats or required fields. An additive compatible feature can receive a minor edition. A clarification that changes an interpretation requires a new edition. An editorial erratum identifies the affected section, date and correction.</li>
 <li>Record a deposit version PID and a manifest revision independently. Repackaging a carrier can change its digest, offsets and locator index while preserving the original member bytes. Preserve independently pinned evidence for each released snapshot.</li>
 </ul>
-<h2 id="preparing-the-first-public-edition">Preparing the first public edition</h2>
+<h2 id="publishing-and-registering-an-edition">Publishing and registering an edition</h2>
 <table>
 <thead>
 <tr>
 <th>Work</th>
-<th>Current position and next action</th>
+<th>Practice</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Stewardship and rights</td>
-<td>Confirm long-term stewardship and the public contact route. The project notice defines the Apache-2.0 and CC BY 4.0 scopes and records the applicable terms for imported resources.</td>
+<td>The MODAVIS project maintains the specification and its releases. The issue tracker is the public contact route for technical feedback. The project notice defines the Apache-2.0 and CC BY 4.0 scopes and records the applicable terms for imported resources.</td>
 </tr>
 <tr>
 <td>Persistent identity</td>
-<td>The project release records versioned IRIs under <code>https://modavis-project.github.io/heritage-deposit-manifest/</code>. The private repository and downloadable site supply the artifacts. Activate public resolution only with a publication decision and verify the paths and media types at the live origin.</td>
+<td>The canonical 1.0 profile and artifact IRIs use <code>https://modavis-project.github.io/heritage-deposit-manifest/</code>. Keep versioned profile and context paths working across hosting changes. Verify the served content types and the digests of released resources.</td>
 </tr>
 <tr>
 <td>Interoperability evidence</td>
@@ -73,7 +73,7 @@
 </tr>
 <tr>
 <td>Publication</td>
-<td>After authorization, publish the repository and static site, tag the exact commit, archive the approved edition and record its version DOI when assigned. Fetch the profile, Profile Crate, context, schemas and examples anonymously from the chosen host. Check the descriptor's discovery link, HTTP media types and working download paths. GitHub Pages can serve the checked-in <code>docs/</code> directory.</td>
+<td>For a public release, tag the exact source commit, archive the release artifacts, publish the static site and record the version DOI when assigned. Fetch the profile, Profile Crate, context, schemas and examples anonymously from the chosen host. Check the descriptor's discovery link, HTTP media types and working download paths. GitHub Pages can serve the checked-in <code>docs/</code> directory.</td>
 </tr>
 <tr>
 <td>Discovery and registration</td>
@@ -87,7 +87,7 @@
 <thead>
 <tr>
 <th>Field</th>
-<th>Candidate value</th>
+<th>Submission value</th>
 </tr>
 </thead>
 <tbody>
@@ -109,15 +109,15 @@
 </tr>
 <tr>
 <td>Maturity</td>
-<td>Private 1.0.0 project release and reference implementations</td>
+<td>First public reference release 1.0.1 implementing deposit profile 1.0.0 and Collection Index 1.0.0</td>
 </tr>
 <tr>
 <td>Evidence to provide</td>
 <td>Normative artifacts, conformance fixtures, producer and reader reports, package verification results and observed repository capabilities</td>
 </tr>
 <tr>
-<td>Decisions pending</td>
-<td>Public contact, publication authorization and registry identifiers</td>
+<td>Maintainer and contact</td>
+<td>MODAVIS Project. Use the public issue tracker for feedback.</td>
 </tr>
 </tbody>
 </table></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>

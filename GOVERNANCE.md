@@ -1,6 +1,6 @@
 # Stewardship and publication
 
-Heritage Deposit Manifest gives producers and readers a common contract for locating and checking deposited cultural heritage data. The MODAVIS project maintains the 1.0.0 private release. Institutions, repositories and community authorities make their own adoption and data-release decisions. Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena, is the named author and licensor for original project material. [Rights and credits](NOTICE.md)
+Heritage Deposit Manifest gives producers and readers a common contract for locating and checking deposited cultural heritage data. The MODAVIS project maintains the profile, reference tools and public documentation. The 1.0.0 project tag records the initial collaborator snapshot. Release 1.0.1 is the first public release of the reference software and documentation for the 1.0.0 deposit profile and Collection Index. Institutions, repositories and community authorities make their own adoption and data-release decisions. Dominik Ukolov, Digital Humanities, Friedrich-Schiller-University Jena, is the named author and licensor for original project material. [Rights and credits](NOTICE.md)
 
 ## Participation and responsibility
 
@@ -13,7 +13,7 @@ A museum can contribute a failure case, a repository can test retrieval, and a c
 | Specification editors | Maintain versioned text, machine resources, fixtures and errata together. Invite review from a domain representative and an independent implementer for changes to semantics. Publish decisions and their rationale. |
 | Publishing steward | Maintain resolvable identifiers, contact routes, archives and redirects, appoint release maintainers and arrange continuity when responsibility moves. Record who controls the domain, archive and repository and who can recover them. |
 
-These are roles for shared work. The private repository records release decisions and receives collaborator feedback. For public access, document the responsible parties, public feedback route and stewardship transfer arrangements here. Technical conformance concerns a version and declared feature set. Consortium membership, use of a logo and institutional endorsement each require their own authorization.
+These are roles for shared work. The repository records release decisions. Send implementation feedback, proposed changes and non-sensitive errata through the public issue tracker. For stewardship transfer, maintain the issued URLs, release archives, domain access and public feedback channel, and record the handover in this guide. Technical conformance concerns a version and declared feature set. Consortium membership, use of a logo and institutional endorsement each require their own authorization. [Public issue tracker](https://github.com/modavis-project/heritage-deposit-manifest/issues)
 
 ## Changes, objections and errata
 
@@ -33,26 +33,26 @@ The base deposit profile is **1.0.0**. The optional collection index has its own
 - Use a new major edition for incompatible meanings, wire formats or required fields. An additive compatible feature can receive a minor edition. A clarification that changes an interpretation requires a new edition. An editorial erratum identifies the affected section, date and correction.
 - Record a deposit version PID and a manifest revision independently. Repackaging a carrier can change its digest, offsets and locator index while preserving the original member bytes. Preserve independently pinned evidence for each released snapshot.
 
-## Preparing the first public edition
+## Publishing and registering an edition
 
-| Work | Current position and next action |
+| Work | Practice |
 | --- | --- |
-| Stewardship and rights | Confirm long-term stewardship and the public contact route. The project notice defines the Apache-2.0 and CC BY 4.0 scopes and records the applicable terms for imported resources. |
-| Persistent identity | The project release records versioned IRIs under `https://modavis-project.github.io/heritage-deposit-manifest/`. The private repository and downloadable site supply the artifacts. Activate public resolution only with a publication decision and verify the paths and media types at the live origin. |
+| Stewardship and rights | The MODAVIS project maintains the specification and its releases. The issue tracker is the public contact route for technical feedback. The project notice defines the Apache-2.0 and CC BY 4.0 scopes and records the applicable terms for imported resources. |
+| Persistent identity | The canonical 1.0 profile and artifact IRIs use `https://modavis-project.github.io/heritage-deposit-manifest/`. Keep versioned profile and context paths working across hosting changes. Verify the served content types and the digests of released resources. |
 | Interoperability evidence | Use the partner pilot in the adoption guide to collect reports from independently maintained implementations and different custody or hosting arrangements. Clearly identify local tests, external trials and real repository observations. Publish each partner's permitted scope and known failures with the release. |
-| Publication | After authorization, publish the repository and static site, tag the exact commit, archive the approved edition and record its version DOI when assigned. Fetch the profile, Profile Crate, context, schemas and examples anonymously from the chosen host. Check the descriptor's discovery link, HTTP media types and working download paths. GitHub Pages can serve the checked-in `docs/` directory. |
+| Publication | For a public release, tag the exact source commit, archive the release artifacts, publish the static site and record the version DOI when assigned. Fetch the profile, Profile Crate, context, schemas and examples anonymously from the chosen host. Check the descriptor's discovery link, HTTP media types and working download paths. GitHub Pages can serve the checked-in `docs/` directory. |
 | Discovery and registration | Serve the issued profile, context, vocabulary and Collection Index IRIs. An HTTPS redirect service such as w3id can supply long-lived discovery aliases. Add the public Profile Crate URL to the RO-Crate Profile Portal's `scripts/profile_urls.txt` via pull request and await the portal's checks and review. Search FAIRsharing for a prior record, then create or update a Standard record under Model/format with the actual steward, readiness, specification and implementation evidence. Record assigned catalog identifiers and distinguish a registry record DOI from the specification's edition DOI. |
 
 RO-Crate's conventions require a publicly resolvable profile IRI. The RO-Crate portal and FAIRsharing each control their listings. A repository community may cite a published profile in its deposition or curation guidance once it adopts it. [Profile Crate](docs/1.0/ro-crate-metadata.json) · [RO-Crate publication requirements](https://www.researchobject.org/ro-crate/specification/1.3/profiles.html) · [Portal submission procedure](https://github.com/eScienceLab/RO-Crate-Profile-Portal#submitting-a-profile-to-the-portal) · [FAIRsharing submission and maintenance](https://fairsharing.gitbook.io/fairsharing)
 
 ## Registry submission metadata
 
-| Field | Candidate value |
+| Field | Submission value |
 | --- | --- |
 | Title | Heritage Deposit Manifest (HDM) |
 | Resource type | Cultural heritage metadata application profile and exchange format |
 | Scope | Digital representations, entry files, dependencies, physical locations, edition-bound fixity, optional indexed collection access |
 | Base and resources | RO-Crate 1.3, JSON-LD 1.1, JSON Schema 2020-12 and SHACL |
-| Maturity | Private 1.0.0 project release and reference implementations |
+| Maturity | First public reference release 1.0.1 implementing deposit profile 1.0.0 and Collection Index 1.0.0 |
 | Evidence to provide | Normative artifacts, conformance fixtures, producer and reader reports, package verification results and observed repository capabilities |
-| Decisions pending | Public contact, publication authorization and registry identifiers |
+| Maintainer and contact | MODAVIS Project. Use the public issue tracker for feedback. |

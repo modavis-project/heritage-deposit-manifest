@@ -1,6 +1,6 @@
 # Can the manifest distinguish a physical carrier, a signal and its interpretation?
 
-**Yes, when the producer describes what each rendition represents.** Three offline deposits exercise fourteen renditions. They include mechanical music carriers, a sound-disc transfer, a filesystem image, acoustic measurements, transcriptions, synthesized speech, multiple RDF graphs and two mesh resolutions. The original deposit profile already had distinct entities for a subject, a rendition, its entry file and its dependencies. The release-candidate reader now exposes and searches the declarations needed to choose between files with identical media types.
+**Yes, when the producer describes what each rendition represents.** Three offline deposits exercise fourteen renditions. They include mechanical music carriers, a sound-disc transfer, a filesystem image, acoustic measurements, transcriptions, synthesized speech, multiple RDF graphs and two mesh resolutions. The original deposit profile already had distinct entities for a subject, a rendition, its entry file and its dependencies. The reference reader exposes and searches the declarations needed to choose between files with identical media types.
 
 ## What was recovered and checked
 
