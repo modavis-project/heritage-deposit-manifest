@@ -79,7 +79,7 @@
       "@id": "#project-terms",
       "@type": "CreativeWork",
       "name": "Terms for original project material",
-      "description": "For original material in this repository and the v1.0.0 and v1.0.1 distributions, Apache-2.0 applies to software and machine-readable resources. CC-BY-4.0 applies to specification prose, documentation and synthetic example content. Third-party material retains its applicable notices and terms.",
+      "description": "For original material in this repository and its release distributions, Apache-2.0 applies to software and machine-readable resources. CC-BY-4.0 applies to specification prose, documentation and synthetic example content. Third-party material retains its applicable notices and terms.",
       "mentions": [
         {
           "@id": "https://www.apache.org/licenses/LICENSE-2.0"

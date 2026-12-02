@@ -1,6 +1,6 @@
 # Heritage Deposit Manifest
 
-**Profile 1.0.0 · RO-Crate 1.3 · Reference software 1.0.1**
+**Profile 1.0.0 · RO-Crate 1.3 · Reference software 1.0.2**
 
 The Heritage Deposit Manifest gives a versioned cultural heritage deposit a machine-readable landing point. A reader can identify the heritage subject, select a digital rendition and locate the exact files it needs. Each file has a declared media type, byte length and SHA-256 digest. The same discovery process works when payload files are loose or stored as members of a ZIP.
 
@@ -8,7 +8,7 @@ The manifest lives at the deposit root as `ro-crate-metadata.json`. Its JSON-LD 
 
 ## Documentation
 
-The documentation site describes the data model, authoring and retrieval workflow, and complete example deposits. For offline use, download the documentation ZIP from the release and open `index.html`. To preview the site from a checkout, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. The reference tools use bundled JSON-LD contexts for offline validation. [Documentation site](https://modavis-project.github.io/heritage-deposit-manifest/) · [Release 1.0.1](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.1)
+The documentation site describes the data model, authoring and retrieval workflow, and complete example deposits. For offline use, download the documentation ZIP from the release and open `index.html`. To preview the site from a checkout, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. The reference tools use bundled JSON-LD contexts for offline validation. [Documentation site](https://modavis-project.github.io/heritage-deposit-manifest/) · [Release 1.0.2](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.2)
 
 - [Authoring a deposit](docs/authoring.md) and [command-line walkthrough](docs/tutorial.md)
 - [Zenodo workflow and WebHDP integration](docs/zenodo.md)
@@ -60,6 +60,6 @@ The source distribution includes the examples, both readers, tests, documentatio
 
 ## Citation and reuse
 
-Cite **Dominik Ukolov**, Digital Humanities, Friedrich-Schiller-University Jena, *Heritage Deposit Manifest*, public release 1.0.1. Identify profile 1.0.0 and, where used, Collection Index 1.0.0. Include the deposit’s own version identifier when citing its contents. [Citation metadata](CITATION.cff) · [Version 1.0.1 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.1) · [Zenodo archive](https://doi.org/10.5281/zenodo.24748248)
+Cite **Dominik Ukolov**, Digital Humanities, Friedrich-Schiller-University Jena, *Heritage Deposit Manifest*, public release 1.0.2. Identify profile 1.0.0 and, where used, Collection Index 1.0.0. Include the deposit’s own version identifier when citing its contents. [Citation metadata](CITATION.cff) · [Version 1.0.2 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.2) · [Zenodo archive](https://doi.org/10.5281/zenodo.24748435)
 
 Original software and machine-readable specification resources are licensed under **Apache-2.0**. Original specification prose, documentation and synthetic example data are licensed under **CC BY 4.0**. These grants cover original materials in the public release and the earlier tagged 1.0.0 snapshot. The project notice lists third-party terms by source. [Rights and credits](NOTICE.md)

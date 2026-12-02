@@ -53,6 +53,6 @@ RO-Crate's conventions require a publicly resolvable profile IRI. The RO-Crate p
 | Resource type | Cultural heritage metadata application profile and exchange format |
 | Scope | Digital representations, entry files, dependencies, physical locations, edition-bound fixity, optional indexed collection access |
 | Base and resources | RO-Crate 1.3, JSON-LD 1.1, JSON Schema 2020-12 and SHACL |
-| Maturity | First public reference release 1.0.1 implementing deposit profile 1.0.0 and Collection Index 1.0.0 |
+| Maturity | Public reference releases implementing deposit profile 1.0.0 and Collection Index 1.0.0 |
 | Evidence to provide | Normative artifacts, conformance fixtures, producer and reader reports, package verification results and observed repository capabilities |
 | Maintainer and contact | MODAVIS Project. Use the public issue tracker for feedback. |

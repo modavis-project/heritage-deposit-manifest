@@ -1,10 +1,14 @@
-# Heritage Deposit Manifest 1.0.1
+# Heritage Deposit Manifest 1.0.2
 
-Reference software and documentation release 1.0.1 is the first public release. The initial 1.0.0 project snapshot was issued to collaborators. Both releases use Heritage Deposit Manifest profile 1.0.0 and Collection Index 1.0.0.
+The Zenodo adapter recognizes `text/plain` responses for the exact root descriptor. A production Zenodo download used that media type for the deposited JSON-LD. The reader still checks the exact file key, public access, response length and repository digest before validating the descriptor as UTF-8 JSON-LD and binding it to the record edition. [Zenodo discovery](zenodo.md)
+
+The 1.0.0 project snapshot was issued to collaborators. Reference software and documentation 1.0.1 was the first public release. The deposits and validators in reference release 1.0.2 use Heritage Deposit Manifest profile 1.0.0 and Collection Index 1.0.0. [First public release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.1) · [Zenodo archive of 1.0.1](https://doi.org/10.5281/zenodo.24748248)
 
 Heritage Deposit Manifest 1.0.0 defines how a depositor describes the digital representations, files and ZIP members of a versioned cultural heritage deposit. It uses a RO-Crate 1.3 root descriptor and supplies a JSON Schema, a JSON-LD context, SHACL constraints and executable reference checks.
 
 The accompanying **Collection Index 1.0.0** is an optional convention for selecting an entire ZIP member or an exact JSONL line using a namespace and item identifier. The reader checks the index bytes and verifies the selected content against the deposit. [Deposit profile](1.0/index.html) · [Collection Index specification](collection-index.md)
+
+Zenodo also supplies both specification texts as standalone files. They match the corresponding members of the verified documentation ZIP, so readers can retrieve the texts even when the repository’s direct ZIP-member route is unavailable.
 
 ## Included in this edition
 
@@ -16,8 +20,7 @@ The accompanying **Collection Index 1.0.0** is an optional convention for select
 
 ## Release artifacts and citation
 
-The public release supplies the source distribution, Python wheel, offline documentation site, exchange kit and checksums. Cite **Dominik Ukolov**, Digital Humanities, Friedrich-Schiller-University Jena, *Heritage Deposit Manifest*, public release 1.0.1. For a derived result, also cite the deposit’s exact version and record the representation or item used. [Version 1.0.1 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.1) · [Zenodo archive](https://doi.org/10.5281/zenodo.24748248)
-
+The public release supplies the source distribution, Python wheel, offline documentation site, exchange kit and checksums. Cite **Dominik Ukolov**, Digital Humanities, Friedrich-Schiller-University Jena, *Heritage Deposit Manifest*, public release 1.0.2. For a derived result, also cite the deposit’s exact version and record the representation or item used. [Version 1.0.2 release](https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.2) · [Zenodo archive](https://doi.org/10.5281/zenodo.24748435)
 
 ## Licensing
 

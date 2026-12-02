@@ -154,7 +154,12 @@ class Response(io.BytesIO):
         return self.url
 
 
-def test_live_discovery_fetches_only_the_trusted_exact_content_endpoint(monkeypatch):
+@pytest.mark.parametrize("content_types", [
+    ["application/octet-stream"],
+    ["text/plain"],
+    ["text/plain; charset=utf-8", "text/plain; charset=utf-8"],
+])
+def test_live_discovery_fetches_only_the_trusted_exact_content_endpoint(monkeypatch, content_types):
     record = load("record.json")
     page = load("files.json")
     page["entries"][1]["links"] = {"content": "https://untrusted.invalid/no"}
@@ -172,7 +177,10 @@ def test_live_discovery_fetches_only_the_trusted_exact_content_endpoint(monkeypa
             )
             assert timeout > 0
             calls.append(request.full_url)
-            return Response(RAW, request.full_url)
+            response = Response(RAW, request.full_url, mime=content_types[0])
+            for value in content_types[1:]:
+                response.headers["Content-Type"] = value
+            return response
 
     def opener(handler):
         assert isinstance(handler, zenodo._NoRedirect)
@@ -189,7 +197,8 @@ def test_live_discovery_fetches_only_the_trusted_exact_content_endpoint(monkeypa
 
 @pytest.mark.parametrize(
     "bad_response",
-    ["redirect", "forbidden", "html", "length", "compressed", "partial", "overflow"],
+    ["redirect", "forbidden", "html", "missing-type", "invalid-type", "duplicate-type", "combined-type",
+     "length", "compressed", "partial", "overflow"],
 )
 def test_transport_rejects_bad_responses_without_echoing_urls(
     monkeypatch, bad_response
@@ -207,6 +216,14 @@ def test_transport_rejects_bad_responses_without_echoing_urls(
             result = Response(RAW, request.full_url)
             if bad_response == "html":
                 result.headers.replace_header("Content-Type", "text/html")
+            elif bad_response == "missing-type":
+                del result.headers["Content-Type"]
+            elif bad_response == "invalid-type":
+                result.headers.replace_header("Content-Type", "invalid")
+            elif bad_response == "duplicate-type":
+                result.headers["Content-Type"] = "text/plain"
+            elif bad_response == "combined-type":
+                result.headers.replace_header("Content-Type", "text/plain; charset=utf-8, text/html")
             elif bad_response == "length":
                 result.headers.replace_header("Content-Length", "1")
             elif bad_response == "compressed":
@@ -222,3 +239,14 @@ def test_transport_rejects_bad_responses_without_echoing_urls(
     with pytest.raises(ValueError) as err:
         zenodo.discover(snapshot())
     assert "token=" not in str(err.value)
+
+
+@pytest.mark.parametrize("raw", [b"<html>Unrelated page</html>", b"\xff", b"{}"])
+def test_text_plain_requires_valid_utf8_descriptor_even_with_matching_hashes(monkeypatch, raw):
+    class Opener:
+        def open(self, request, timeout):
+            return Response(raw, request.full_url, mime="text/plain; charset=utf-8")
+
+    monkeypatch.setattr(zenodo, "build_opener", lambda *args: Opener())
+    with pytest.raises(ValueError, match="valid, unambiguous UTF-8 HDM descriptor"):
+        zenodo.discover(snapshot(raw))

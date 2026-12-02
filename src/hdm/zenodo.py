@@ -611,6 +611,7 @@ _DESCRIPTOR_MEDIA = (
     "application/json",
     "application/octet-stream",
     "binary/octet-stream",
+    "text/plain",
 )
 
 
@@ -638,10 +639,17 @@ def _download_bytes(url, size, *, media_types=()):
             encodings = response.headers.get_all("Content-Encoding")
             if encodings and [v.strip().lower() for v in encodings] != ["identity"]:
                 raise ValueError("Unexpected content encoding for deposited bytes.")
-            if media_types and response.headers.get_content_type() not in media_types:
-                raise ValueError(
-                    "Repository returned an unexpected descriptor media type."
-                )
+            if media_types:
+                # Zenodo can repeat the same field. Its value must be explicit:
+                # get_content_type() defaults missing or malformed fields to text/plain.
+                types = {v.strip() for v in response.headers.get_all("Content-Type", [])}
+                content_type = next(iter(types), "")
+                if (
+                    len(types) != 1
+                    or "," in content_type
+                    or content_type.partition(";")[0].strip().lower() not in media_types
+                ):
+                    raise ValueError("Repository returned an unexpected descriptor media type.")
             lengths = response.headers.get_all("Content-Length")
             if lengths and lengths != [str(size)]:
                 raise ValueError("Response length differs from the expected size.")
