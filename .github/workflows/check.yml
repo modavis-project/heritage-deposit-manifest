@@ -1,0 +1,64 @@
+name: Conformance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: go test ./...
+      - run: go build -o "$RUNNER_TEMP/hdm-read" ./readers/go
+      - run: python tools/check_partner_vectors.py --go-reader "$RUNNER_TEMP/hdm-read"
+      - run: python examples/collections/build_examples.py --check
+      - run: python examples/media/build_roll_disc.py --check
+      - run: python examples/media/build_acoustics.py --check
+      - run: python examples/media/build_model_graphs.py --check
+      - run: python tools/build_pages.py --check
+      - run: python -m build
+      - name: Check packaged source
+        run: |
+          tar -xzf dist/heritage_deposit_manifest-*.tar.gz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"/heritage_deposit_manifest-*/
+          python tools/build_pages.py --check
+          python tools/check_partner_vectors.py
+  windows-exchange:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: python -m pip install -e '.[dev]'
+      - run: go build -o "$env:RUNNER_TEMP/hdm-read.exe" ./readers/go
+      - run: python tools/check_partner_vectors.py --go-reader "$env:RUNNER_TEMP/hdm-read.exe"
+      - run: python examples/media/build_roll_disc.py --check
+      - run: python examples/media/build_acoustics.py --check
+      - run: python examples/media/build_model_graphs.py --check
+      - run: python tools/build_pages.py --check
+      - run: python -m pytest -q tests/test_acoustic_media.py tests/test_model_graphs.py tests/test_media_discovery.py
+  upstream-media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install roc-validator==0.14.0
+      - run: python tools/check_upstream_profile.py examples/media/acoustics examples/media/model-graphs examples/media/roll-disc

@@ -1,0 +1,158 @@
+{
+  "name": "Terracotta vessel",
+  "description": "A synthetic training vessel with a textured mesh, a preservation ZIP and a loose preview image.",
+  "datePublished": "2026-12-02",
+  "license": "#example-terms",
+  "files": {
+    "terracotta-vessel.zip": {
+      "roles": [
+        "source-package",
+        "preservation-master"
+      ],
+      "inventory": "complete",
+      "memberMetadata": {
+        "vessel/export/geometry/vessel.obj": {
+          "id": "#mesh",
+          "name": "Vessel mesh",
+          "roles": [
+            "geometry"
+          ],
+          "mediaType": "model/obj",
+          "requires": [
+            "#material"
+          ],
+          "annotations": {
+            "license": {
+              "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          }
+        },
+        "vessel/export/geometry/vessel.mtl": {
+          "id": "#material",
+          "name": "Material library",
+          "roles": [
+            "material"
+          ],
+          "mediaType": "model/mtl",
+          "requires": [
+            "#clay"
+          ],
+          "annotations": {
+            "license": {
+              "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          }
+        },
+        "vessel/export/geometry/images/clay.png": {
+          "id": "#clay",
+          "name": "Painted clay texture",
+          "roles": [
+            "texture"
+          ],
+          "annotations": {
+            "license": {
+              "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          }
+        },
+        "metadata.csv": {
+          "id": "#catalogue",
+          "roles": [
+            "metadata"
+          ],
+          "annotations": {
+            "license": {
+              "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          }
+        }
+      },
+      "annotations": {
+        "license": {
+          "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      }
+    },
+    "terracotta-vessel.png": {
+      "name": "Vessel preview",
+      "roles": [
+        "thumbnail",
+        "delivery",
+        "derivative"
+      ],
+      "annotations": {
+        "license": {
+          "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "root": {
+      "mainEntity": [
+        {
+          "@id": "#source-view"
+        }
+      ],
+      "creator": {
+        "@id": "#dh-jena"
+      },
+      "creditText": "Geometry, texture and preview by Digital Humanities Jena. WebHDP v0.1.0-alpha.5 teaching collection."
+    },
+    "entities": [
+      {
+        "@id": "#vessel",
+        "@type": "Thing",
+        "name": "Terracotta vessel (training object)"
+      },
+      {
+        "@id": "#source-view",
+        "@type": [
+          "CreativeWork",
+          "hdm:Representation"
+        ],
+        "name": "Textured OBJ",
+        "about": {
+          "@id": "#vessel"
+        },
+        "mainEntity": {
+          "@id": "#mesh"
+        },
+        "hasPart": [
+          {
+            "@id": "#mesh"
+          },
+          {
+            "@id": "#material"
+          },
+          {
+            "@id": "#clay"
+          },
+          {
+            "@id": "terracotta-vessel.png"
+          }
+        ],
+        "hdm:representationType": "3d-master",
+        "thumbnail": {
+          "@id": "terracotta-vessel.png"
+        }
+      },
+      {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "@type": "CreativeWork",
+        "name": "CC0 1.0 Universal"
+      },
+      {
+        "@id": "#dh-jena",
+        "@type": "Organization",
+        "name": "Digital Humanities Jena"
+      },
+      {
+        "@id": "#example-terms",
+        "@type": "CreativeWork",
+        "name": "Reuse terms pending",
+        "description": "No license has been selected for the original teaching materials in this candidate."
+      }
+    ]
+  }
+}

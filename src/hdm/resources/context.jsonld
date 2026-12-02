@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "hdm": {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/vocab/#",
+      "@prefix": true,
+      "@protected": true
+    }
+  }
+}

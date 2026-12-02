@@ -1,0 +1,10 @@
+{
+  "units": "metre",
+  "axes": [
+    "local east",
+    "local north",
+    "up"
+  ],
+  "origin": "training grid, coordinate (0,0,0)",
+  "georeferenced": false
+}

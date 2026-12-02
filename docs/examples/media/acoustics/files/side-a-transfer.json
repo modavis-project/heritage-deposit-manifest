@@ -1,0 +1,13 @@
+{
+  "subject": "Teaching grooved disc, side A",
+  "capture": "simulated transfer",
+  "sourceSignal": "250 Hz and 500 Hz tones with intervening silence",
+  "sampleRateHz": 8000,
+  "channels": 1,
+  "pcmBits": 16,
+  "durationFrames": 3200,
+  "replaySpeedRpm": null,
+  "stylus": null,
+  "equalization": null,
+  "note": "The signal is generated directly. This fixture has no physical playback chain."
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple RDF descriptions and levels of 3D detail · Heritage Deposit Manifest</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="multiple-rdf-descriptions-and-levels-of-3d-detail">Multiple RDF descriptions and levels of 3D detail</h1>
+<p>A curator can select the EDM description of a tile even when its archive also contains a CIDOC CRM description with the same filename and media type. A researcher can select a geometric rendition by an explicitly declared level and triangle count even when both meshes have the same OBJ media type. The synthetic relief study exercises both selections in a single ZIP. Its root identifies one subject and five renditions. The complete inventory covers all eight regular members.</p>
+<h2 id="three-semantic-descriptions-in-one-archive">Three semantic descriptions in one archive</h2>
+<p>All three descriptions use the subject IRI <code>https://example.org/study/relief</code>. The two CRM serializations describe the object, its identifier and production. The EDM rendition describes the supplied heritage object, its web resource, and the aggregation that relates them. Its example web-resource IRI is the identifier of the fine-mesh rendition. The example.org IRIs identify synthetic entities. Local retrieval starts from the actual member in the manifest. <a href="https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html">CIDOC CRM 7.1.3 classes and properties</a> · <a href="https://europeana.atlassian.net/wiki/spaces/EF/pages/987758622/EDM+Core+classes">Europeana core classes</a></p>
+<table>
+<thead>
+<tr>
+<th>Selection</th>
+<th>Exact member in <code>relief study.zip</code></th>
+<th>Serialization</th>
+<th>Retrieved result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#crm-turtle</code></td>
+<td><code>graphs/crm/record.ttl</code></td>
+<td><code>text/turtle</code></td>
+<td>613 bytes, 7 triples</td>
+</tr>
+<tr>
+<td><code>#crm-jsonld</code></td>
+<td><code>graphs/crm/record.jsonld</code></td>
+<td><code>application/ld+json</code></td>
+<td>698 bytes, 7 triples</td>
+</tr>
+<tr>
+<td><code>#edm-turtle</code></td>
+<td><code>graphs/edm/record.ttl</code></td>
+<td><code>text/turtle</code></td>
+<td>593 bytes, 8 triples</td>
+</tr>
+</tbody>
+</table>
+<p>Each graph rendition links to <code>PropertyValue</code> nodes through <code>additionalProperty</code>. A <code>propertyID</code> of <code>http://rdfs.org/ns/void#vocabulary</code> identifies the meaning of the field. Its <code>value</code> points to the vocabulary IRI through <code>@id</code>. This arrangement uses terms already mapped by the profile’s pinned RO-Crate contexts. Writing the raw VoID predicate as a JSON key passed local JSON-LD/SHACL checks but failed the upstream RO-Crate compact-key requirement. The shipped PropertyValue form passed all applicable upstream required checks. A domain export can emit the direct VoID relationship. The entry File's <code>conformsTo</code> points to the specific local application profile asserted for that serialization. Each profile is a described entity with a version and a <code>hasPart</code> link to its deposited SHACL constraints. A client can therefore select by vocabulary, profile and MIME type independently. DCAT 3 likewise distinguishes a distribution’s conformance target and its media type. These profiles test small, stated constraints for this particular study. An actual Europeana ingest or CIDOC CRM application profile needs its own validation and rights evidence. <a href="https://www.w3.org/TR/void/#vocabularies">VoID vocabulary declarations</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_conforms_to">DCAT distribution conformance</a> · <a href="https://www.w3.org/TR/shacl/">SHACL</a></p>
+<p>The package test extracted the three members by ID and parsed their bytes with RDFLib. The CRM graphs were isomorphic despite their different serializations and SHA-256 values. The EDM graph described the same subject through different statements. Each graph passed its declared shapes. Applying the CRM shapes to the EDM graph, or the EDM shapes to the CRM graph, failed. Both shape sets explicitly target the fixture's subject IRI, so an unrelated graph cannot pass simply by omitting the target class. The byte verifier also checked the exact deposited shape bytes. A Turtle suffix, declared prefix or verified SHA-256 alone establishes no model-level validation. <a href="https://www.w3.org/TR/rdf11-concepts/#graph-isomorphism">RDF graph comparison</a></p>
+<p>For another deposit, publish the applicable profile version or a stable vocabulary IRI at the scope of each rendition or file. Multiple vocabularies may occur in one graph. The JSON-LD example embeds its context, so parsing needs no network. If another rendition relies on an external context or imported shapes, preserve the authorized context or shapes as a verified asset when possible, declare that dependency, and configure the domain parser to resolve the original IRI to those exact bytes. For a dataset with named graphs, preserve its dataset-capable syntax and graph names. A named graph within a TriG file shares the file's physical locator. Selecting it requires an RDF dataset reader and its graph identifier. The Collection Index convention supports whole members and declared JSONL records. Arbitrary RDF query results require separate interpretation. <a href="https://www.w3.org/TR/rdf11-concepts/#section-dataset">RDF datasets</a></p>
+<h2 id="two-meshes-with-the-same-mime-type">Two meshes with the same MIME type</h2>
+<p>Both <code>#fine-surface</code> and <code>#coarse-surface</code> use <code>hdm:representationType</code> equal to <code>3d-surface</code> and <code>encodingFormat</code> equal to <code>model/obj</code> on their entry files. Each rendition references two <code>PropertyValue</code> nodes through <code>additionalProperty</code>. Their <code>propertyID</code> values define a producer-scoped mesh level and triangle count. The identifiers in this example are <code>https://example.org/survey/properties/mesh-level</code> and <code>https://example.org/survey/properties/triangle-count</code>. Consumers comparing counts must know what is counted and how. Both meshes contain a single triangular surface primitive set. <a href="https://schema.org/PropertyValue">PropertyValue and property identifiers</a></p>
+<table>
+<thead>
+<tr>
+<th>Selected level</th>
+<th>Exact member</th>
+<th style="text-align: right;">Retrieved size</th>
+<th style="text-align: right;">Vertices / triangles</th>
+<th style="text-align: right;">Local Z extent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fine</code></td>
+<td><code>geometry/fine/model.obj</code></td>
+<td style="text-align: right;">195 bytes</td>
+<td style="text-align: right;">9 / 8</td>
+<td style="text-align: right;">0–20 mm</td>
+</tr>
+<tr>
+<td><code>coarse</code></td>
+<td><code>geometry/coarse/model.obj</code></td>
+<td style="text-align: right;">96 bytes</td>
+<td style="text-align: right;">4 / 2</td>
+<td style="text-align: right;">0–0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>The fine surface has a raised central vertex. The coarse surface retains the four base corners, which removes this rise. Both meshes depend on <code>geometry/frame.json</code> for metric interpretation. It records millimetres, a right-handed local frame, axis directions and the origin. Both cover 100 × 100 mm in the local XY plane. The coarse mesh and its rendition link to their fine sources through <code>prov:wasDerivedFrom</code>. An independent import into trimesh 5.2.1 confirmed both sets of vertices, triangles and bounds. The Go reader verified all five selected renditions and the meshes’ frame dependency. Its fine mesh had SHA-256 <code>d8a009f89f89285c76d569cd2d724880ada471c4af1b5a504900cfbe1a98cab4</code>. The frame sidecar contained 224 bytes. In a negative control a descriptor declared eight triangles for the unchanged coarse file. Package verification still passed, while parsing the file returned two triangles. <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000507.shtml">Wavefront OBJ</a></p>
+<p>A level label needs its scheme. The same level number can denote different geometric or semantic criteria across projects. For CityGML, cite the applicable CityGML edition and preserve its domain model. For hierarchical 3D Tiles, use the tileset as the representation's entry point, preserve the tile relationships, refinement mode and geometric-error values in the source files, and inventory the tiles actually deposited. For several levels embedded in one container, identify the container as the physical file. Use a documented format-specific selector where a reader needs an internal level. A polygon count, file size or detail label by itself gives no measured reconstruction accuracy. Record quantitative accuracy with its units, reference surface and method when available. <a href="https://www.ogc.org/standards/citygml/">OGC CityGML</a> · <a href="https://www.ogc.org/standards/3DTiles/">OGC 3D Tiles</a></p>
+<h2 id="native-refinement-inside-one-glb">Native refinement inside one GLB</h2>
+<p>A separate smoke test combines the same two relief surfaces into a self-contained glTF 2.0 binary, converting local millimetres and Z-up axes to glTF metres and Y-up. Both meshes live inside one <code>model/gltf-binary</code> entry. The default scene points to the fine node. Its <code>MSFT_lod.ids</code> array refers to the coarse node. HDM recovered the exact 1,208-byte entry with SHA-256 <code>b6068bed408e739f598265b3832efea44bc10ebff67d1315438f941e20656503</code>. The package receipt covered one file and zero ZIP members. Both levels share that file locator and digest. <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0 binary and coordinate conventions</a> · <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/MSFT_lod/README.md">MSFT_lod node semantics</a></p>
+<p>The native rendering test gave Babylon.js 8.0.0 the same recovered bytes twice. With its extension loader limited to one stage, the scene contained the coarse mesh with four vertices and two triangles. With two stages, the loader reported stages zero and one and the final scene contained the fine mesh with nine vertices and eight triangles. Both imports used the headless NullEngine. Khronos glTF Validator 2.0.0-dev.3.10 reported zero errors and zero warnings. Its two informational findings identified the unsupported vendor extension and the apparently unused lower-detail node. The Babylon.js test supplies independent evidence for the actual refinement behavior. An application can only promise native level selection for a format and extension its loader implements. <a href="https://doc.babylonjs.com/typedoc/classes/BABYLON.GLTFFileLoader">Babylon.js glTF loader</a> · <a href="https://github.com/KhronosGroup/glTF-Validator">Khronos glTF Validator</a></p>
+<h2 id="reproduce-the-local-checks">Reproduce the local checks</h2>
+<p>Run from the repository root with the development dependencies installed. The fixture generator and tests work offline.</p>
+<pre><code class="language-sh">python examples/media/build_model_graphs.py --check
+hdm verify examples/media/model-graphs --shacl
+hdm show examples/media/model-graphs --vocabulary http://www.europeana.eu/schemas/edm/ --media-type text/turtle
+hdm show examples/media/model-graphs --media-type model/obj --property https://example.org/survey/properties/triangle-count 2
+go run ./readers/go examples/media/model-graphs '#fine-surface'
+python -m pytest -q tests/test_model_graphs.py
+</code></pre>
+<p>To repeat the GLB trial, install the pinned JavaScript packages in a scratch directory once. The two check commands use local input and run offline after setup. The first takes a fresh output filename. The second requires Node.js and the directory containing the installed packages.</p>
+<pre><code class="language-sh">trial=$(mktemp -d)
+npm install --prefix &quot;$trial&quot; --no-audit --no-fund --ignore-scripts babylonjs@8.0.0 babylonjs-loaders@8.0.0 gltf-validator@2.0.0-dev.3.10
+python tools/check_embedded_mesh_levels.py &quot;$trial/relief.glb&quot;
+node tools/check_glb_refinement.cjs &quot;$trial&quot; &quot;$trial/relief.glb&quot;
+</code></pre></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="governance.html">Governance</a> <a href="credits.html">Licenses and credits</a></div></div></footer></body></html>

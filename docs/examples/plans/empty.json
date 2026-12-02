@@ -1,0 +1,18 @@
+{
+  "name": "Catalogue record awaiting digitisation",
+  "description": "A descriptor-only teaching record with an explicitly empty deposited payload.",
+  "datePublished": "2026-12-02",
+  "license": "#example-terms",
+  "files": {},
+  "metadata": {
+    "root": {},
+    "entities": [
+      {
+        "@id": "#example-terms",
+        "@type": "CreativeWork",
+        "name": "Reuse terms pending",
+        "description": "No license has been selected for the original teaching materials in this candidate."
+      }
+    ]
+  }
+}

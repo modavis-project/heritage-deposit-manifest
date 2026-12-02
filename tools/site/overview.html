@@ -1,0 +1,80 @@
+<section class="hero" aria-labelledby="title">
+  <div class="intro">
+    <p class="edition">RO-Crate 1.3 application profile <span aria-hidden="true">·</span> v1.0.0</p>
+    <h1 id="title">Heritage Deposit<br>Manifest</h1>
+    <p class="lead">Describe the digital representations in a cultural heritage deposit so people and software can find the right files, retrieve them from an archive and verify their bytes.</p>
+    <div class="links"><a class="action" href="1.0/index.html">Read the specification</a><a href="#workflow">Try a working deposit</a></div>
+  </div>
+  <figure class="specimen">
+    <a href="examples/vessel/index.html"><img src="examples/vessel/files/terracotta-vessel.png" width="640" height="360" alt="Terracotta vessel rendered from the deposited 3D mesh"></a>
+    <figcaption><div><strong>Terracotta vessel</strong><small>One OBJ mesh, its material library and the clay texture</small></div><a href="examples/vessel/index.html">View deposit</a></figcaption>
+  </figure>
+</section>
+<nav class="contents" aria-label="On this page">
+  <a href="#model">Data model</a>
+  <a href="#workflow">Workflow</a>
+  <a href="#scope">Use cases</a>
+  <a href="#collection-index">Collection Index</a>
+  <a href="#examples">Example deposits</a>
+  <a href="#evidence">Validation and citation</a>
+</nav>
+<section class="shelf exposition" id="model" aria-labelledby="model-title">
+  <div class="section-title"><h2 id="model-title">What the manifest describes</h2><p>One root <code>ro-crate-metadata.json</code> describes one deposit version, from a single object to a collection distributed across archives.</p></div>
+  <div class="concepts">
+    <div><h3>Heritage subject</h3><p>Identify the object, performance, recording session or collection using the identifiers and context supplied by its custodians.</p></div>
+    <div><h3>Digital rendition</h3><p>Give each view, transfer, transcription or semantic description an entry file. Record dependencies, original sources and applicable reuse terms.</p></div>
+    <div><h3>Physical location and fixity</h3><p>Identify the deposited file or its exact ZIP member path. Record its media type, byte count and SHA-256 digest so a receiving institution can check what it retrieves.</p></div>
+  </div>
+  <p class="reading-note">The root is a JSON-LD graph using RO-Crate 1.3 conventions. JSON Schema validates the written form and SHACL checks graph constraints. The byte verifier checks declared names, sizes and digests against the deposit. <a href="https://www.researchobject.org/ro-crate/specification/1.3/profiles.html">RO-Crate profiles</a> · <a href="conformance.html">Verification claims and evidence</a></p>
+</section>
+<section class="shelf" id="workflow" aria-labelledby="workflow-title">
+  <div class="section-title"><h2 id="workflow-title">From files to a verified deposit</h2><p>The authoring and retrieval workflow works locally and with suitable repository routes, including Zenodo.</p></div>
+  <div class="process">
+    <div><h3>Prepare a deposit</h3><p>Stage the files approved for one version. Describe each rendition and its entry file. Mark each ZIP as completely inventoried or opaque.</p><a href="authoring.html">Authoring and package layout</a></div>
+    <div><h3>Build and validate</h3><p>Generate the root manifest from the final bytes. Verify all deposited files and each declared member of a complete ZIP.</p><a href="1.0/index.html">Normative specification</a></div>
+    <div><h3>Distribute and retrieve</h3><p>Keep the root manifest with the payload. Resolve a rendition to its precise file and verify the selected bytes before use.</p><a href="zenodo.html">Zenodo workflow and WebHDP integration</a></div>
+  </div>
+  <div class="sample">
+    <div><h3>Inspect the vessel example</h3><p>Run these commands from a checkout or unpacked source distribution with Python 3.11 or newer. The checkout install includes the optional SHACL validator.</p><a href="tutorial.html">Command-line walkthrough</a></div>
+    <pre aria-label="Commands to install the tool, inspect and verify the vessel deposit"><code>python -m pip install '.[rdf]'
+hdm show examples/vessel '#source-view'
+hdm verify examples/vessel --shacl</code></pre>
+  </div>
+</section>
+<section class="shelf" id="scope" aria-labelledby="scope-title">
+  <div class="section-title"><h2 id="scope-title">Use cases and scope</h2><p>Separate the identity, format and purpose of each digital rendition so users can make a choice suited to their research.</p></div>
+  <dl class="cases">
+    <div><dt>3D models and spatial surveys</dt><dd>A textured OBJ lists the files it needs for rendering. Independent meshes can declare levels of detail, units and coordinate references. A native viewer interprets levels encoded within a single GLB. <a href="model-graphs.html">Geometry and 3D detail</a></dd></div>
+    <div><dt>Mechanical carriers and recorded sound</dt><dd>Give a piano-roll scan, MIDI interpretation, disc transfer and impulse response separate identities. Preserve timing, measurement conditions and acquisition gaps as evidence. <a href="mechanical-media.html">Piano rolls and mechanical discs</a> · <a href="acoustic-media.html">Acoustic and storage media</a></dd></div>
+    <div><dt>Transcriptions and synthesized speech</dt><dd>Link timed text to the exact recording or synthesized waveform it describes. Retain the script, software, derivation and review status where available. <a href="acoustic-media.html#connected-speech-and-a-lexical-transcript">Connected-speech trial</a></dd></div>
+    <div><dt>Linked data and multilingual presentations</dt><dd>Distinguish CIDOC CRM and Europeana Data Model graphs by their vocabulary and profile, even when both use Turtle. Keep each translated presentation and its language discoverable. <a href="model-graphs.html">RDF examples</a> · <a href="examples/collections/scan-series/index.html">Multilingual survey example</a></dd></div>
+  </dl>
+</section>
+<section class="shelf collection" id="collection-index" aria-labelledby="index-title">
+  <div>
+    <h2 id="index-title">Collection Index</h2>
+    <p>An optional versioned convention for item lookup within a deposit. An index maps an exact <em>namespace and item ID</em> to a ZIP member or to a specific JSONL line inside that member.</p>
+    <p>The root stays compact. The reader checks the saved index, the relevant carrier and the selected bytes. It preserves Unicode spelling, case and whitespace in source identifiers.</p>
+    <p class="links"><a class="action" href="collection-index/1.0/index.html">Read the Collection Index specification</a><a href="conformance/partner-kit.zip" download>Download the exchange kit</a></p>
+  </div>
+  <aside class="example-note" aria-labelledby="index-case">
+    <h3 id="index-case">Catalogue and evidence</h3>
+    <p>In the teaching deposit, the catalogue record <code>A</code>, the catalogue record <code>A&nbsp;</code> with a trailing space and the evidence item <code>A</code> are three distinct selections. Each JSONL selection includes its final line feed in the recorded hash.</p>
+    <pre aria-label="Look up a catalogue ID that ends in a space"><code>hdm collection lookup \
+  examples/collections/catalogue records.jsonl.gz \
+  urn:example:catalogue:records 'A '</code></pre>
+    <a href="examples/collections/catalogue/index.html">Inspect the example</a>
+  </aside>
+</section>
+<section class="shelf" id="examples" aria-labelledby="examples-title">
+  <div class="section-title"><h2 id="examples-title">Example deposits</h2><p>Explore a rendered landing page, inspect the JSON-LD or download the complete deposit for local validation.</p></div>
+  <div class="records">{{records}}</div>
+</section>
+<section class="shelf" id="evidence" aria-labelledby="evidence-title">
+  <div class="section-title"><h2 id="evidence-title">Validation and citation</h2><p>A digest records the identity of retrieved bytes. Domain interpretation, redistribution rights and live repository access require their own evidence.</p></div>
+  <div class="guides">
+    <div><h3>Evaluation</h3><p>The openMusiXplora trial verified 221,004 native members across 31 ZIPs. The media trials cover mechanical music, acoustic and spoken data, RDF and multiresolution geometry.</p><a href="collection-deposits.html">Collection-scale trial</a><a href="media-evaluation.html">Multimodal evaluation</a><a href="upstream-validation.html">Independent RO-Crate checks</a></div>
+    <div><h3>Machine resources</h3><a href="1.0/ro-crate-metadata.json">RO-Crate profile description</a><a href="1.0/schema.json">JSON Schema 2020-12</a><a href="1.0/context.jsonld">JSON-LD context</a><a href="1.0/shapes.ttl">SHACL constraints</a><a href="vocab/index.html">RDF vocabulary</a><a href="collection-index/1.0/collection-index.schema.json">Collection Index row schema</a></div>
+    <div><h3>Citation and adoption</h3><p>Cite <cite>Heritage Deposit Manifest, version 1.0.0</cite> and the tagged GitHub release. When citing data, record the deposit’s own version identifier and the exact rendition or item used.</p><a href="https://github.com/modavis-project/heritage-deposit-manifest/releases/tag/v1.0.0">Version 1.0.0 release</a><a href="partner-adoption.html">Partner pilot and acceptance criteria</a><a href="interop.html">Heritage workflows and crosswalks</a></div>
+  </div>
+</section>

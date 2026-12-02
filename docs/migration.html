@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrating CHRFM 1.1 packages · Heritage Deposit Manifest</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="migrating-chrfm-11-packages">Migrating CHRFM 1.1 packages</h1>
+<p>A nested <code>chrfm.jsonld</code> and the paired record/files CSV templates are intake formats. The CHRFM 2.0 RC1 output is a separately validated RO-Crate 1.3 descriptor named <code>ro-crate-metadata.json</code>. Keep the old source, the private review plan, and a complete copy of the input payloads. Original file and directory names can reveal restricted subjects. Keep all review artifacts outside the staged deposit.</p>
+<h2 id="run-the-migration-offline">Run the migration offline</h2>
+<ol>
+<li>Put the intended top-level payloads in a new staging directory. Record who approved the material and how rights or consent were checked according to your institution’s practices.</li>
+<li>Run <code>hdm intake old/chrfm.jsonld --output private/review.json</code>. For CSV use <code>hdm intake old/record.csv --files-csv old/files.csv --output private/review.json</code>. Keep both CSV tables unchanged, including any locally added columns.</li>
+<li>Review the <code>plan</code> object in that file. Supply the record name, description, publication date and license from reliable sources. The record URL can identify a package without identifying a cultural object. Supply a separate <code>about</code> subject when documenting a rendition. Review roles, MIME, rights, contribution and version claims. Use the source’s license URI when its terms are known. Where the rights holder has deferred a decision, the reviewed plan may identify a described local rights statement that accurately records that status. Keep a package with undecided permissions within its authorized scope.</li>
+<li>For every legacy ID in <code>legacyMap</code>, identify either a real uploaded root key or a container and its exact internal path. Express new archive layout in the plan's <code>files</code>. A path such as <code>views/model.glb</code> alone cannot distinguish which of two ZIP files contains it. For each transport ZIP explicitly choose <code>complete</code> or <code>opaque</code>; member placements require <code>complete</code>. Verify that the plan matches the full staging directory, including nonlegacy preservation companions deliberately added to the new edition.</li>
+<li>Run <code>hdm migrate old/chrfm.jsonld staging --plan private/review.json</code> then <code>hdm verify staging</code>. With CSV, pass the same <code>--files-csv</code> used for intake. The writer streams actual bytes, computes SHA-256, checks supported imported digest and size claims, and writes the new descriptor only after validation. Run <code>hdm verify staging --shacl</code> when the RDF extra is installed.</li>
+</ol>
+<p>For example, a formerly loose file might now have this review mapping:</p>
+<pre><code class="language-json">{
+  &quot;legacyMap&quot;: {&quot;#f/photo&quot;: {&quot;key&quot;: &quot;release.zip&quot;, &quot;memberPath&quot;: &quot;data/tone.txt&quot;}},
+  &quot;files&quot;: {
+    &quot;release.zip&quot;: {
+      &quot;mediaType&quot;: &quot;application/zip&quot;, &quot;roles&quot;: [&quot;delivery&quot;], &quot;inventory&quot;: &quot;complete&quot;,
+      &quot;memberMetadata&quot;: {&quot;data/tone.txt&quot;: {&quot;mediaType&quot;: &quot;text/plain&quot;, &quot;roles&quot;: [&quot;metadata&quot;, &quot;delivery&quot;]}}
+    }
+  }
+}
+</code></pre>
+<p>This excerpt replaces the two named fields in the complete plan. Migration rewrites the representation's entry point and any imported provenance reference to the resulting member ID. It preserves empty files with <code>contentSize</code> equal to <code>"0"</code>. A missing path, conflicting digest, incomplete rights decision, reused source ID or unresolved member placement stops the conversion. The synthetic regression exercises both the loose-file and ZIP-member routes from original bytes. <a href="sources/test_legacy.py">Migration regression</a></p>
+<h2 id="what-survives-and-where">What survives and where</h2>
+<table>
+<thead>
+<tr>
+<th>Legacy information</th>
+<th>Treatment during migration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chrfm:record</code>, concept family, succession</td>
+<td>The root describes the edition. Source record identifier, creator, version label, sequence/status, change reason and links to family and predecessors are projected where supplied. The family has a separate node. The source fingerprint and audit retain the original edition and descriptor version. A historical “latest” flag needs a dated repository observation.</td>
+</tr>
+<tr>
+<td>Files, fixity and roles</td>
+<td>The reviewed plan maps each legacy stable ID to its new physical identity. Roles and MIME start with the supplied claims. Exact size and standard digest claims must agree with staged bytes. Unknown digest algorithms stay in the audit. The original source holds legacy locators, including URLs that no longer resolve.</td>
+</tr>
+<tr>
+<td>Objects and representations</td>
+<td>Each identified subject remains distinct. <code>aboutObject</code> maps to <code>about</code>, <code>entryFile</code> to <code>mainEntity</code>, and <code>memberFiles</code> to <code>hasPart</code>. The legacy plain-METS token projects to <code>mets</code>, leaving the distinct <code>mets-mods</code> token for packages that include MODS. Membership can include an optional thumbnail. Dependency links such as <code>dct:requires</code> need separate evidence.</td>
+</tr>
+<tr>
+<td>Rights, provenance and service derivatives</td>
+<td>The graph preserves referenced rights statements, attribution, selected usage/access observations, agents and activities using mapped terms. <code>used</code> and <code>generated</code> map to PROV. A service-generated external resource can remain an activity output. It does not become an uploaded file. A historical rights observation never grants repository access.</td>
+</tr>
+<tr>
+<td>Unrecognized fields, formatting, signatures, custom namespace details, other profile-specific claims</td>
+<td>Preserve the untouched source as evidence. The private audit indexes every JSON pointer and hashes its parsed value, including extensions. The producer projects a defined subset into the new graph. A reviewer can add other known facts through <code>metadata</code>, with explicit terms and source evidence. A prior signature does not verify the new descriptor.</td>
+</tr>
+</tbody>
+</table>
+<p>The semantic source fingerprint is SHA-256 of sorted-key compact UTF-8 JSON. For CSV it covers the normalized intake, including nonempty extra columns. Keep original input bytes separately when signatures, exact whitespace or table formatting matter. The intake audit never uploads files, fetches context URLs or turns descriptive claims into successful conformance checks. The <code>plan</code> contains proposed descriptive content and identifiers and is private. Session URLs and nested context definitions are excluded from projected graph metadata.</p>
+<h2 id="evaluation-on-four-historical-snapshots">Evaluation on four historical snapshots</h2>
+<p>The intake was run against four independently maintained CHRFM 1.1 examples. Counts refer to their source documents. Synthetic inputs, empty cases and the new record format can be tested without access to those examples.</p>
+<table>
+<thead>
+<tr>
+<th>Snapshot</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Objects</th>
+<th style="text-align: right;">Representations</th>
+<th style="text-align: right;">Activities</th>
+<th style="text-align: right;">Agents</th>
+<th style="text-align: right;">Rights nodes</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum inventory</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>Intake succeeded. Both subdirectory paths need physical placement and the edition needs publication metadata.</td>
+</tr>
+<tr>
+<td>Extended first edition</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td>Intake succeeded. Its 11 relative paths need explicit binding to the target deposit layout.</td>
+</tr>
+<tr>
+<td>Versioned extended edition</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td>Intake succeeded. Retained version 2, sequence 2, metadata-correction reason and predecessor. Nine paths need binding.</td>
+</tr>
+<tr>
+<td>Świeciechów flint</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>Ten actual root keys allowed a complete offline migration after acquiring the public payload bytes.</td>
+</tr>
+</tbody>
+</table>
+<p>The source record identifies CC BY 4.0 as its license. Migration retains that historical license and its attribution statement alongside the files. For the flint case the source contains GLB and USDZ renditions, five PNG views, and EDM, METS and IIIF files. Ten read-only downloads totaling <strong>77,398,650 bytes</strong> matched the recorded file lengths, SHA-256 and repository MD5 values. The new graph retained 28 file-role assignments and six representations. The five historical tiling activities remained provenance rather than new files. The migrated graph passed the offline SHACL check. Independent package verification read all ten files again. The historical byte-level trial used the previous CHRFM namespace. The shipped synthetic tests exercise migration, original-byte recovery and validation with the issued Heritage Deposit Manifest identifiers. Reconciliation against the existing published record reported exactly one missing key, <code>ro-crate-metadata.json</code>. The new descriptor was generated locally. <a href="https://zenodo.org/records/18966774">Source record</a> · <a href="https://zenodo.org/api/records/18966774/files">Published file inventory</a></p>
+<p>The aggregate evaluation covers source intake for four snapshots and complete byte recovery for one. It does not demonstrate adoption by another producer or reader. The original historical snapshots and museum payloads are outside the distributed test corpus.</p>
+<h2 id="moving-from-the-prior-ro-crate-draft-to-100">Moving from the prior RO-Crate draft to 1.0.0</h2>
+<p>For a deposit produced using an earlier development checkout, rebuild <code>ro-crate-metadata.json</code> from its reviewed plan. In the plan, replace the draft <code>chrfm:</code> property and type names with their <code>hdm:</code> forms and use the versioned 1.0 profile IRI for Collection Index declarations. Recheck custom references and vocabulary terms before rebuilding. Retain the original deposit and any receipts you need for its custody history. Regenerated descriptor bytes require new checksums and repository observations. The <code>intake</code> and <code>migrate</code> commands accept the earlier nested CHRFM 1.1 input format and the companion legacy CSV tables. <a href="authoring.html">Authoring guide</a></p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="governance.html">Governance</a> <a href="credits.html">Licenses and credits</a></div></div></footer></body></html>

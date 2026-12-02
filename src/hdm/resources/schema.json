@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Heritage Deposit Manifest 1.0.0",
+  "$comment": "Compacted JSON-LD writer syntax for Heritage Deposit Manifest 1.0.0. Implementations must assert date and date-time formats and validate graph identity, reference class and membership, path safety, inventory coverage and bytes separately.",
+  "type": "object",
+  "required": ["@context", "@graph"],
+  "properties": {
+    "@context": {
+      "const": [
+        "https://w3id.org/ro/crate/1.3/context",
+        "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+      ]
+    },
+    "@graph": {
+      "type": "array",
+      "allOf": [
+        {"contains": {"$ref": "#/$defs/descriptorId"}, "minContains": 1, "maxContains": 1},
+        {"contains": {"$ref": "#/$defs/rootId"}, "minContains": 1, "maxContains": 1},
+        {"contains": {"$ref": "#/$defs/profileId"}, "minContains": 1, "maxContains": 1}
+      ],
+      "items": {"$ref": "#/$defs/node"}
+    }
+  },
+  "$defs": {
+    "label": {"type": "string", "minLength": 1},
+    "ref": {
+      "type": "object",
+      "properties": {"@id": {"$ref": "#/$defs/label"}},
+      "required": ["@id"],
+      "additionalProperties": false
+    },
+    "refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+    "rootFileId": {
+      "$comment": "A single encoded URI segment, excluding dot paths, reserved descriptor name and encoded slash or backslash. An independent checker must compare its decoded spelling against the actual deposit key.",
+      "type": "string",
+      "pattern": "^(?!\\.{1,2}$)(?!ro-crate-metadata\\.json$)(?!.*%(?:2[fF]|5[cC]))(?:[A-Za-z0-9._~-]|%[0-9A-F]{2})+$"
+    },
+    "rootRef": {"allOf": [{"$ref": "#/$defs/ref"}, {"properties": {"@id": {"$ref": "#/$defs/rootFileId"}}}]},
+    "memberId": {"type": "string", "pattern": "^#[A-Za-z0-9._~-]+$"},
+    "descriptorId": {"properties": {"@id": {"const": "ro-crate-metadata.json"}}, "required": ["@id"]},
+    "rootId": {"properties": {"@id": {"const": "./"}}, "required": ["@id"]},
+    "profileId": {
+      "properties": {"@id": {"const": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"}},
+      "required": ["@id"]
+    },
+    "node": {
+      "type": "object",
+      "required": ["@id", "@type"],
+      "properties": {
+        "@id": {"$ref": "#/$defs/label"},
+        "@type": {
+          "oneOf": [
+            {"$ref": "#/$defs/label"},
+            {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/label"}}
+          ]
+        },
+        "dct:requires": {"$ref": "#/$defs/refs"},
+        "dct:isVersionOf": {"$ref": "#/$defs/ref"},
+        "prov:wasRevisionOf": {"$ref": "#/$defs/ref"},
+        "prov:specializationOf": {"$ref": "#/$defs/ref"},
+        "dct:replaces": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]},
+        "dct:isReplacedBy": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]},
+        "dct:hasVersion": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]},
+        "prov:used": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]},
+        "prov:generated": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]},
+        "prov:wasAssociatedWith": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]},
+        "hdm:manifestRevision": {"type": "integer", "minimum": 1},
+        "hdm:versionSequence": {"type": "integer", "minimum": 1},
+        "hdm:versionStatus": {"enum": ["draft", "published", "superseded", "withdrawn", "corrected"]},
+        "hdm:isLatestVersion": {"type": "boolean"},
+        "hdm:observedAt": {"format": "date-time", "type": "string"},
+        "hdm:changeType": {"$ref": "#/$defs/role"},
+        "hdm:changeSummary": {"$ref": "#/$defs/label"},
+        "hdm:humanReviewStatus": {"enum": ["not-reviewed", "pending", "accepted", "rejected", "mixed"]},
+        "hdm:confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "hdm:reviewer": {"$ref": "#/$defs/ref"},
+        "hdm:rightsStatement": {"$ref": "#/$defs/ref"},
+        "hdm:signatureType": {"$ref": "#/$defs/label"},
+        "hdm:verificationStatus": {"enum": ["verified", "unverified", "failed", "not-checked"]},
+        "hdm:appliesTo": {"$ref": "#/$defs/ref"}
+      },
+      "allOf": [
+        {"if": {"properties": {"@type": {"anyOf": [{"const": "hdm:RightsStatement"}, {"type": "array", "contains": {"const": "hdm:RightsStatement"}}]}}}, "then": {"anyOf": [{"required": ["license"]}, {"required": ["dct:accessRights"]}, {"required": ["usageInfo"]}, {"required": ["copyrightNotice"]}, {"required": ["creditText"]}, {"required": ["description"]}]}},
+        {"if": {"properties": {"@type": {"anyOf": [{"const": "hdm:SignatureObservation"}, {"type": "array", "contains": {"const": "hdm:SignatureObservation"}}]}}}, "then": {"required": ["hdm:signatureType", "hdm:appliesTo", "hdm:verificationStatus", "hdm:observedAt", "creator"], "properties": {"creator": {"$ref": "#/$defs/ref"}}}},
+        {"if": {"$ref": "#/$defs/descriptorId"}, "then": {"$ref": "#/$defs/descriptor"}},
+        {"if": {"$ref": "#/$defs/rootId"}, "then": {"$ref": "#/$defs/root"}},
+        {"if": {"$ref": "#/$defs/profileId"}, "then": {"$ref": "#/$defs/profile"}},
+        {
+          "if": {
+            "anyOf": [
+              {"properties": {"@type": {"enum": ["File", "hdm:ArchiveMember"]}}},
+              {
+                "properties": {"@type": {"type": "array", "contains": {"enum": ["File", "hdm:ArchiveMember"]}}}
+              },
+              {"required": ["hdm:memberPath"]},
+              {"required": ["hdm:inventory"]}
+            ]
+          },
+          "then": {
+            "allOf": [
+              {"$ref": "#/$defs/fileFields"},
+              {"oneOf": [{"$ref": "#/$defs/physicalFile"}, {"$ref": "#/$defs/member"}]}
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {"properties": {"@type": {"const": "hdm:Representation"}}},
+              {"properties": {"@type": {"type": "array", "contains": {"const": "hdm:Representation"}}}},
+              {"required": ["hdm:representationType"]}
+            ]
+          },
+          "then": {"$ref": "#/$defs/representation"}
+        }
+      ],
+      "dependentRequired": {"hdm:isLatestVersion": ["hdm:observedAt"]}
+    },
+    "descriptor": {
+      "required": ["about", "conformsTo"],
+      "properties": {
+        "@type": {"const": "CreativeWork"},
+        "about": {"const": {"@id": "./"}},
+        "conformsTo": {"const": {"@id": "https://w3id.org/ro/crate/1.3"}}
+      }
+    },
+    "root": {
+      "required": ["name", "description", "datePublished", "license", "conformsTo", "hasPart"],
+      "properties": {
+        "@type": {"const": "Dataset"},
+        "name": {"$ref": "#/$defs/label"},
+        "description": {"$ref": "#/$defs/label"},
+        "datePublished": {"$ref": "#/$defs/dateOrTimestamp"},
+        "license": {"$ref": "#/$defs/ref"},
+        "conformsTo": {"const": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"}},
+        "hasPart": {"type": "array", "items": {"$ref": "#/$defs/rootRef"}},
+        "mainEntity": {"oneOf": [{"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/refs"}]}
+      }
+    },
+    "profile": {
+      "properties": {"@type": {"const": ["CreativeWork", "Profile"]}, "name": {"$ref": "#/$defs/label"}},
+      "required": ["name"]
+    },
+    "fileFields": {
+      "required": ["name", "contentSize", "encodingFormat", "sha256", "hdm:roles"],
+      "properties": {
+        "name": {"$ref": "#/$defs/label"},
+        "contentSize": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+        "encodingFormat": {"type": "string", "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$"},
+        "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+        "hdm:roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/role"}},
+        "hdm:hashes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/hash"}}
+      }
+    },
+    "physicalFile": {
+      "properties": {
+        "@id": {"$ref": "#/$defs/rootFileId"},
+        "@type": {"const": "File"},
+        "hdm:inventory": {"enum": ["complete", "opaque"]},
+        "hasPart": {
+          "type": "array",
+          "items": {"allOf": [{"$ref": "#/$defs/ref"}, {"properties": {"@id": {"$ref": "#/$defs/memberId"}}}]}
+        }
+      },
+      "not": {"required": ["hdm:memberPath"]},
+      "allOf": [
+        {
+          "if": {"properties": {"encodingFormat": {"const": "application/zip"}}, "required": ["encodingFormat"]},
+          "then": {"required": ["hdm:inventory"]}
+        },
+        {
+          "if": {"properties": {"hdm:inventory": {"const": "complete"}}, "required": ["hdm:inventory"]},
+          "then": {"required": ["hasPart"], "properties": {"encodingFormat": {"const": "application/zip"}}},
+          "else": {"not": {"required": ["hasPart"]}}
+        }
+      ]
+    },
+    "member": {
+      "required": ["isPartOf", "hdm:memberPath"],
+      "properties": {
+        "@id": {"$ref": "#/$defs/memberId"},
+        "@type": {"const": ["File", "hdm:ArchiveMember"]},
+        "isPartOf": {"$ref": "#/$defs/rootRef"},
+        "hdm:memberPath": {
+          "$comment": "Exact archive name as decoded from archive metadata, with forward-slash separators. Spaces, percent signs, fragment characters and Unicode are literal filename characters.",
+          "type": "string",
+          "pattern": "^(?![A-Za-z]:)(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[/]$)[^\\\\\\u0000-\\u001F\\u007F]+$"
+        }
+      },
+      "not": {"anyOf": [{"required": ["hdm:inventory"]}, {"required": ["hasPart"]}]}
+    },
+    "dateOrTimestamp": {
+      "type": "string",
+      "oneOf": [
+        {"format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+        }
+      ]
+    },
+    "role": {
+      "type": "string",
+      "oneOf": [
+        {"pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        {"pattern": "^[A-Za-z][A-Za-z0-9._-]*:[A-Za-z0-9._~-]+$"},
+        {"pattern": "^https://[^\\s<>]+$"}
+      ]
+    },
+    "hash": {
+      "type": "object",
+      "required": ["hdm:algorithm", "hdm:value"],
+      "additionalProperties": false,
+      "properties": {
+        "hdm:algorithm": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "hdm:value": {"$ref": "#/$defs/label"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"hdm:algorithm": {"const": "md5"}}},
+          "then": {"properties": {"hdm:value": {"minLength": 32, "maxLength": 32, "pattern": "^[0-9a-f]+$"}}}
+        },
+        {
+          "if": {"properties": {"hdm:algorithm": {"const": "sha1"}}},
+          "then": {"properties": {"hdm:value": {"minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]+$"}}}
+        },
+        {
+          "if": {"properties": {"hdm:algorithm": {"const": "sha256"}}},
+          "then": {"properties": {"hdm:value": {"minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]+$"}}}
+        },
+        {
+          "if": {"properties": {"hdm:algorithm": {"const": "sha512"}}},
+          "then": {"properties": {"hdm:value": {"minLength": 128, "maxLength": 128, "pattern": "^[0-9a-f]+$"}}}
+        }
+      ]
+    },
+    "representation": {
+      "required": ["name", "about", "mainEntity", "hasPart", "hdm:representationType"],
+      "properties": {
+        "@type": {"const": ["CreativeWork", "hdm:Representation"]},
+        "name": {"$ref": "#/$defs/label"},
+        "about": {"$ref": "#/$defs/ref"},
+        "mainEntity": {"$ref": "#/$defs/ref"},
+        "hasPart": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+        "hdm:representationType": {"$ref": "#/$defs/role"},
+        "thumbnail": {"$ref": "#/$defs/ref"},
+        "mainEntityOfPage": {"allOf": [{"$ref": "#/$defs/ref"}, {"properties": {"@id": {"pattern": "^https?://[^/\\s?#]+(?:[/#?][^\\s]*)?$"}}}]}
+      }
+    }
+  },
+  "$id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/schema.json",
+  "additionalProperties": false
+}

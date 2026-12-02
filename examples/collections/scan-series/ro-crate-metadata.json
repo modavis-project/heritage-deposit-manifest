@@ -1,0 +1,219 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Shared survey calibration tiles",
+      "description": "Two fictional partner surveys publish independently keyed colour reference tiles.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "coastal%20%2B%20west.zip"
+        },
+        {
+          "@id": "north%20%232.zip"
+        },
+        {
+          "@id": "tiles.jsonl"
+        }
+      ],
+      "mainEntity": {
+        "@id": "#scan-view"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "coastal%20%2B%20west.zip",
+      "@type": "File",
+      "name": "coastal + west.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "778",
+      "hdm:roles": [
+        "source-package"
+      ],
+      "sha256": "2807fba6bd2bfa4903b6b44b0a12c57361fc21a53d10657022d2755d57a3fdff",
+      "hdm:inventory": "complete",
+      "hasPart": [
+        {
+          "@id": "#member-7dcc33e58f08d8ecfdcbcf6b5efbd00522bc2081cdd297a2d3db68db1c194196"
+        },
+        {
+          "@id": "#member-a4bce74733a5971d712e63c2de881990f6f6abda9b8698ea53f92b5bafd62509"
+        }
+      ]
+    },
+    {
+      "@id": "#member-7dcc33e58f08d8ecfdcbcf6b5efbd00522bc2081cdd297a2d3db68db1c194196",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "0,1.png",
+      "encodingFormat": "image/png",
+      "contentSize": "268",
+      "hdm:roles": [
+        "other"
+      ],
+      "sha256": "50e2f70b2ecd238df8b27c28c8d5e1c3125b16cac1ccd09dbd40eaee588ed391",
+      "hdm:memberPath": "tiles/L02/0,1.png",
+      "isPartOf": {
+        "@id": "coastal%20%2B%20west.zip"
+      }
+    },
+    {
+      "@id": "#member-a4bce74733a5971d712e63c2de881990f6f6abda9b8698ea53f92b5bafd62509",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "1,0.png",
+      "encodingFormat": "image/png",
+      "contentSize": "268",
+      "hdm:roles": [
+        "other"
+      ],
+      "sha256": "7adee0c2bd3e4d394a8bf945a692bc45c0a3e4236d5db13a4314e056b045854d",
+      "hdm:memberPath": "tiles/L02/1,0.png",
+      "isPartOf": {
+        "@id": "coastal%20%2B%20west.zip"
+      }
+    },
+    {
+      "@id": "north%20%232.zip",
+      "@type": "File",
+      "name": "north #2.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "1156",
+      "hdm:roles": [
+        "source-package"
+      ],
+      "sha256": "2feab293d3c55ce6adb69621c1f31befc3d93bfe1558b0bd4e20f0591c5d49d1",
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "tiles.jsonl",
+      "@type": "File",
+      "name": "Calibration tile series",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "1094",
+      "hdm:roles": [
+        "metadata",
+        "collection-index"
+      ],
+      "sha256": "88afcb9c6d70918150db776ca67889e02f3fa6b1e07f5fd3c55b4cf78baeb4b2",
+      "about": [
+        {
+          "@id": "coastal%20%2B%20west.zip"
+        },
+        {
+          "@id": "north%20%232.zip"
+        }
+      ],
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/"
+      }
+    },
+    {
+      "@id": "#collection",
+      "@type": "CreativeWork",
+      "name": "Shared survey calibration tiles"
+    },
+    {
+      "@id": "#scan-view",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Calibration tile series",
+      "about": {
+        "@id": "#collection"
+      },
+      "mainEntity": {
+        "@id": "tiles.jsonl"
+      },
+      "hdm:representationType": "indexed-collection",
+      "hasPart": [
+        {
+          "@id": "tiles.jsonl"
+        },
+        {
+          "@id": "coastal%20%2B%20west.zip"
+        },
+        {
+          "@id": "north%20%232.zip"
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://example.org/museum/scan-series/en"
+      }
+    },
+    {
+      "@id": "#terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "Original synthetic demonstration material. No reuse licence has been selected."
+    },
+    {
+      "@id": "https://example.org/museum/scan-series/ar",
+      "@type": "WebPage",
+      "name": "بلاطات المعايرة",
+      "inLanguage": "ar",
+      "mainEntity": {
+        "@id": "#scan-view"
+      }
+    },
+    {
+      "@id": "https://example.org/museum/scan-series/de",
+      "@type": "WebPage",
+      "name": "Kalibrierungskacheln",
+      "inLanguage": "de",
+      "mainEntity": {
+        "@id": "#scan-view"
+      }
+    },
+    {
+      "@id": "https://example.org/museum/scan-series/en",
+      "@type": "WebPage",
+      "name": "Calibration tiles",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "#scan-view"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Collection Index"
+    }
+  ]
+}

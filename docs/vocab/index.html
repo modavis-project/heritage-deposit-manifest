@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDM vocabulary</title><link rel="alternate" type="text/turtle" href="vocab.ttl">
+<style>body{font:1.05rem/1.55 system-ui;max-width:48rem;margin:3rem auto;padding:0 1rem}section{border-top:1px solid #bbb}h2{font-size:1.12rem}</style>
+<h1>Heritage Deposit Manifest vocabulary</h1>
+<p>Heritage Deposit Manifest 1.0.0. The release includes the RDF vocabulary for offline use. <a href="../1.0/">Read the application profile</a> or <a href="vocab.ttl">download the RDF vocabulary in Turtle</a>.</p><section id="ArchiveMember"><h2><code>ArchiveMember</code></h2><p>A regular file stored inside a deposited transport archive. Its identity in the inventory is distinct from the archive and from a rendition that uses it.</p></section>
+<section id="Representation"><h2><code>Representation</code></h2><p>A rendition of an identified heritage subject with an entry file and the deposited assets used for that rendition.</p></section>
+<section id="RightsStatement"><h2><code>RightsStatement</code></h2><p>Documented conditions or observations concerning rights, access, consent or attribution for a specified resource.</p></section>
+<section id="SignatureObservation"><h2><code>SignatureObservation</code></h2><p>A dated report concerning a signature or attestation, kept separate from independent cryptographic verification.</p></section>
+<section id="roles"><h2><code>roles</code></h2><p>One or more role codes for how an asset is used in this deposit. A role is distinct from its content format.</p></section>
+<section id="memberPath"><h2><code>memberPath</code></h2><p>The exact decoded, relative, slash-separated path of a regular member as recorded in its parent archive.</p></section>
+<section id="inventory"><h2><code>inventory</code></h2><p>Whether all regular members of this carrier are enumerated, or the carrier is opaque at this inventory boundary.</p></section>
+<section id="representationType"><h2><code>representationType</code></h2><p>A code identifying the intended purpose or kind of a rendition.</p></section>
+<section id="hashes"><h2><code>hashes</code></h2><p>Algorithm and digest pairs over the same byte stream covered by the required SHA-256.</p></section>
+<section id="algorithm"><h2><code>algorithm</code></h2><p>Lowercase algorithm name identifying how a supplementary digest was computed.</p></section>
+<section id="value"><h2><code>value</code></h2><p>The digest using the encoding specified by the named checksum algorithm.</p></section>
+<section id="manifestRevision"><h2><code>manifestRevision</code></h2><p>A positive integer assigned by the publisher to distinguish revisions of a manifest for the same record version.</p></section>
+<section id="versionSequence"><h2><code>versionSequence</code></h2><p>The publisher&#x27;s positive ordinal of a record snapshot in its version family.</p></section>
+<section id="versionStatus"><h2><code>versionStatus</code></h2><p>The publisher&#x27;s recorded lifecycle status of a specific record version.</p></section>
+<section id="isLatestVersion"><h2><code>isLatestVersion</code></h2><p>Whether this version was the latest in its family at the time declared by observedAt.</p></section>
+<section id="observedAt"><h2><code>observedAt</code></h2><p>The time, including UTC offset, at which a state or verification observation was made.</p></section>
+<section id="changeType"><h2><code>changeType</code></h2><p>A code classifying the change from an identified prior snapshot.</p></section>
+<section id="changeSummary"><h2><code>changeSummary</code></h2><p>A human-readable description of a change to the record, inventory or a rendition.</p></section>
+<section id="humanReviewStatus"><h2><code>humanReviewStatus</code></h2><p>The reported disposition of human review of the described activity or its result.</p></section>
+<section id="confidence"><h2><code>confidence</code></h2><p>A producer-reported number between zero and one; its interpretation requires the method and provenance of the assessment.</p></section>
+<section id="reviewer"><h2><code>reviewer</code></h2><p>The identified human or organization responsible for a documented review.</p></section>
+<section id="rightsStatement"><h2><code>rightsStatement</code></h2><p>A reference to a stated policy, consent, attribution or access description for the subject resource.</p></section>
+<section id="signatureType"><h2><code>signatureType</code></h2><p>The signature mechanism or attestation scheme cited by an observation.</p></section>
+<section id="verificationStatus"><h2><code>verificationStatus</code></h2><p>The outcome asserted by the identified verifier at the observed time.</p></section>
+<section id="appliesTo"><h2><code>appliesTo</code></h2><p>Identifies the particular resource to which a rights or verification statement applies.</p></section>
+</html>

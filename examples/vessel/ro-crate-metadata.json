@@ -1,0 +1,249 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Terracotta vessel",
+      "description": "A synthetic training vessel with a textured mesh, a preservation ZIP and a loose preview image.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#example-terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "terracotta-vessel.png"
+        },
+        {
+          "@id": "terracotta-vessel.zip"
+        }
+      ],
+      "mainEntity": [
+        {
+          "@id": "#source-view"
+        }
+      ],
+      "creator": {
+        "@id": "#dh-jena"
+      },
+      "creditText": "Geometry, texture and preview by Digital Humanities Jena. WebHDP v0.1.0-alpha.5 teaching collection."
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "terracotta-vessel.png",
+      "@type": "File",
+      "name": "Vessel preview",
+      "encodingFormat": "image/png",
+      "contentSize": "22507",
+      "hdm:roles": [
+        "thumbnail",
+        "delivery",
+        "derivative"
+      ],
+      "sha256": "53c3fdb75ea82f10867d1f52b502bc977fbe85ddd43aa7ba985b9700697f9333",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "@id": "terracotta-vessel.zip",
+      "@type": "File",
+      "name": "terracotta-vessel.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "47000",
+      "hdm:roles": [
+        "source-package",
+        "preservation-master"
+      ],
+      "sha256": "1a6f2b7e3d2397c28a727aad58b8ef73f459d04f746a67137457f7eb5daa2f12",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "hdm:inventory": "complete",
+      "hasPart": [
+        {
+          "@id": "#catalogue"
+        },
+        {
+          "@id": "#clay"
+        },
+        {
+          "@id": "#material"
+        },
+        {
+          "@id": "#mesh"
+        }
+      ]
+    },
+    {
+      "@id": "#catalogue",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "metadata.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "277",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "fcfb58626ed8abe6dc81920abdb0bac5343c58c09169b6b2463e1e0820d6d38b",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "hdm:memberPath": "metadata.csv",
+      "isPartOf": {
+        "@id": "terracotta-vessel.zip"
+      }
+    },
+    {
+      "@id": "#clay",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Painted clay texture",
+      "encodingFormat": "image/png",
+      "contentSize": "24022",
+      "hdm:roles": [
+        "texture"
+      ],
+      "sha256": "483d88fa03d6a4ea0a042c0e132d559ce9f84f383c50688ac2b522c125b2b6ad",
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "hdm:memberPath": "vessel/export/geometry/images/clay.png",
+      "isPartOf": {
+        "@id": "terracotta-vessel.zip"
+      }
+    },
+    {
+      "@id": "#material",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Material library",
+      "encodingFormat": "model/mtl",
+      "contentSize": "56",
+      "hdm:roles": [
+        "material"
+      ],
+      "sha256": "2695e90837197d92d0a916ea3d2f16ea76a98eb372530aadc56ffcc5777b4b2f",
+      "dct:requires": [
+        {
+          "@id": "#clay"
+        }
+      ],
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "hdm:memberPath": "vessel/export/geometry/vessel.mtl",
+      "isPartOf": {
+        "@id": "terracotta-vessel.zip"
+      }
+    },
+    {
+      "@id": "#mesh",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Vessel mesh",
+      "encodingFormat": "model/obj",
+      "contentSize": "118288",
+      "hdm:roles": [
+        "geometry"
+      ],
+      "sha256": "dbb65fbe9d1e96461b024a74abe35c52b40122e8ca02c917b402e8f7e20ccf0f",
+      "dct:requires": [
+        {
+          "@id": "#material"
+        }
+      ],
+      "license": {
+        "@id": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "hdm:memberPath": "vessel/export/geometry/vessel.obj",
+      "isPartOf": {
+        "@id": "terracotta-vessel.zip"
+      }
+    },
+    {
+      "@id": "#dh-jena",
+      "@type": "Organization",
+      "name": "Digital Humanities Jena"
+    },
+    {
+      "@id": "#example-terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "No license has been selected for the original teaching materials in this candidate."
+    },
+    {
+      "@id": "#source-view",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Textured OBJ",
+      "about": {
+        "@id": "#vessel"
+      },
+      "mainEntity": {
+        "@id": "#mesh"
+      },
+      "hasPart": [
+        {
+          "@id": "#mesh"
+        },
+        {
+          "@id": "#material"
+        },
+        {
+          "@id": "#clay"
+        },
+        {
+          "@id": "terracotta-vessel.png"
+        }
+      ],
+      "hdm:representationType": "3d-master",
+      "thumbnail": {
+        "@id": "terracotta-vessel.png"
+      }
+    },
+    {
+      "@id": "#vessel",
+      "@type": "Thing",
+      "name": "Terracotta vessel (training object)"
+    },
+    {
+      "@id": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "@type": "CreativeWork",
+      "name": "CC0 1.0 Universal"
+    }
+  ]
+}

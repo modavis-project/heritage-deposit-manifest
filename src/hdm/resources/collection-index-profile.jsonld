@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "role": "http://www.w3.org/ns/dx/prof/role/",
+    "schema": "http://schema.org/"
+  },
+  "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/",
+  "@type": ["dct:Standard", "prof:Profile"],
+  "dct:title": {"@value": "HDM Collection Index", "@language": "en"},
+  "dct:description": {"@value": "Optional NDJSON file convention for selecting exact bytes in a Heritage Deposit Manifest deposit.", "@language": "en"},
+  "schema:version": "1.0.0",
+  "dct:requires": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"},
+  "prof:hasResource": [
+    {
+      "@type": "prof:ResourceDescriptor",
+      "prof:hasRole": {"@id": "role:specification"},
+      "prof:hasArtifact": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/SPECIFICATION.md"},
+      "dct:format": "text/markdown"
+    },
+    {
+      "@type": "prof:ResourceDescriptor",
+      "prof:hasRole": {"@id": "role:validation"},
+      "prof:hasArtifact": {"@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/collection-index.schema.json"},
+      "dct:format": "application/schema+json"
+    }
+  ]
+}

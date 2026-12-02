@@ -1,0 +1,115 @@
+{
+  "name": "Two architectural folios",
+  "description": "A single catalogue record with two separately identified teaching subjects and transcriptions credited to one editorial activity.",
+  "datePublished": "2026-12-02",
+  "license": "#example-terms",
+  "files": {
+    "north.txt": {
+      "name": "North elevation transcription",
+      "mediaType": "text/plain",
+      "roles": [
+        "transcript",
+        "delivery"
+      ]
+    },
+    "south.txt": {
+      "name": "South elevation transcription",
+      "mediaType": "text/plain",
+      "roles": [
+        "transcript",
+        "delivery"
+      ]
+    }
+  },
+  "metadata": {
+    "root": {
+      "mainEntity": [
+        {
+          "@id": "#north-reading"
+        },
+        {
+          "@id": "#south-reading"
+        }
+      ]
+    },
+    "entities": [
+      {
+        "@id": "#editor",
+        "@type": "Organization",
+        "name": "Teaching collection editorial group"
+      },
+      {
+        "@id": "#north",
+        "@type": "Thing",
+        "name": "North elevation (invented folio)"
+      },
+      {
+        "@id": "#north-reading",
+        "@type": [
+          "CreativeWork",
+          "hdm:Representation"
+        ],
+        "name": "North elevation transcription",
+        "about": {
+          "@id": "#north"
+        },
+        "mainEntity": {
+          "@id": "north.txt"
+        },
+        "hasPart": [
+          {
+            "@id": "north.txt"
+          }
+        ],
+        "hdm:representationType": "transcription"
+      },
+      {
+        "@id": "#south",
+        "@type": "Thing",
+        "name": "South elevation (invented folio)"
+      },
+      {
+        "@id": "#south-reading",
+        "@type": [
+          "CreativeWork",
+          "hdm:Representation"
+        ],
+        "name": "South elevation transcription",
+        "about": {
+          "@id": "#south"
+        },
+        "mainEntity": {
+          "@id": "south.txt"
+        },
+        "hasPart": [
+          {
+            "@id": "south.txt"
+          }
+        ],
+        "hdm:representationType": "transcription"
+      },
+      {
+        "@id": "#transcription",
+        "@type": "prov:Activity",
+        "name": "Transcription of two teaching folios",
+        "prov:wasAssociatedWith": {
+          "@id": "#editor"
+        },
+        "prov:generated": [
+          {
+            "@id": "north.txt"
+          },
+          {
+            "@id": "south.txt"
+          }
+        ]
+      },
+      {
+        "@id": "#example-terms",
+        "@type": "CreativeWork",
+        "name": "Reuse terms pending",
+        "description": "No license has been selected for the original teaching materials in this candidate."
+      }
+    ]
+  }
+}

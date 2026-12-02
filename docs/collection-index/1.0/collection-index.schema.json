@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/collection-index.schema.json",
+  "title": "HDM Collection Index 1.0.0 entry",
+  "description": "Applies to each decoded NDJSON line. The convention also specifies stream order, graph binding, paths, byte scope and retrieval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["namespace", "id", "carrier", "member", "memberBytes", "memberSha256"],
+  "properties": {
+    "namespace": {"type": "string", "pattern": "^(https://[^\\s]+|urn:[a-zA-Z0-9][a-zA-Z0-9-]{0,30}[a-zA-Z0-9]:[^\\s]+)(?![\\s\\S])"},
+    "id": {"type": "string", "minLength": 1},
+    "carrier": {"type": "string", "minLength": 1, "description": "Exact raw root ZIP key, a single package-safe filename."},
+    "member": {"type": "string", "minLength": 1, "description": "Exact, validated path of a regular member inside this carrier."},
+    "memberBytes": {"$ref": "#/$defs/count"},
+    "memberSha256": {"$ref": "#/$defs/digest"},
+    "selector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "pointer", "bytes", "sha256"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "pointer": {"type": "string", "pattern": "^/(?:[^~]|~[01])*$"},
+        "bytes": {"$ref": "#/$defs/count", "not": {"const": "0"}},
+        "sha256": {"$ref": "#/$defs/digest"}
+      }
+    }
+  },
+  "$defs": {
+    "count": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
+  }
+}

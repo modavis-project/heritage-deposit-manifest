@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author an HDM deposit · Heritage Deposit Manifest</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="author-an-hdm-deposit">Author an HDM deposit</h1>
+<p>Start with a staging directory for <strong>one deposit version</strong>. Copy in the files approved for delivery to the repository. Keep the authoring plan, validation logs, draft receipts and credentials outside this directory. The reference writer compares the actual top-level files with the plan. A blank plan is valid for a metadata-only package.</p>
+<h2 id="build-the-terracotta-vessel-example">Build the Terracotta Vessel example</h2>
+<p>The complete authoring plan describes the vessel, credits its creator, and identifies the OBJ, material library and clay texture. The top-level files and their bytes come from the WebHDP training collection. <a href="examples/plans/vessel.json">Vessel plan</a> · <a href="examples/vessel/index.html">Example files</a></p>
+<p>From the repository root, copy the example to a new staging directory and apply the plan with the installed Python library.</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+
+from hdm.package import build_package, verify_package, write_manifest
+
+plan = json.loads(Path('examples/plans/vessel.json').read_text(encoding='utf-8'))
+with TemporaryDirectory() as work:
+    stage = Path(work)
+    for key in plan['files']:
+        shutil.copyfile(Path('examples/vessel') / key, stage / key)
+    manifest = build_package(
+        stage, plan['files'], name=plan['name'], description=plan['description'],
+        date_published=plan['datePublished'], license_id=plan['license'], metadata=plan['metadata'],
+    )
+    write_manifest(stage, manifest)
+    print(verify_package(stage))
+</code></pre>
+<p>The result contains two physical files and four ZIP members. Every file and member receives its byte size, media type and SHA-256 digest. The writer emits the descriptor as UTF-8 JSON with a final newline and keeps its checksum outside the graph. Use the same input bytes, plan and writer version to reproduce the descriptor. Editing a ZIP timestamp can change the archive digest while preserving the member digests.</p>
+<h2 id="declare-names-roles-and-dependencies">Declare names, roles and dependencies</h2>
+<p>In the plan's <code>files</code> object, use the literal repository file key, including any spaces, percent signs or Unicode characters. Under <code>memberMetadata</code>, use the exact member name from the ZIP. Names are case-sensitive. The writer escapes top-level keys into single URI segments and keeps member paths as original names. Do not pre-encode the input names.</p>
+<p>Each entry accepts a human-readable <code>name</code>, <code>mediaType</code>, an array of <code>roles</code> and a list of file IDs in <code>requires</code>. The writer uses a fixed suffix table for familiar types and <code>application/octet-stream</code> for unknown types. Inspect the source format before overriding a media type. For example, an OBJ and its material library use <code>model/obj</code> and <code>model/mtl</code>. The material file declares the texture in its own <code>requires</code> list. A role such as <code>thumbnail</code> describes how the image is used. It says nothing about whether a particular browser can decode it.</p>
+<p>Choose a short fragment ID such as <code>#mesh</code> for an archive member that another node references. Without an explicit ID, the writer derives one from the exact outer key and member path. A relocation or rename therefore changes the default ID. Use <code>hdm.package.member_id(outer_key, member_path)</code> when constructing a plan programmatically. Physical file IDs are always the canonical encoded root keys. A file with an additional expected checksum can carry <code>hashes</code> with an entry such as <code>{"hdm:algorithm":"md5","hdm:value":"…"}</code>. Supply the actual lowercase hexadecimal digest. The writer recalculates it and always calculates SHA-256 separately.</p>
+<h2 id="describe-the-heritage-record">Describe the heritage record</h2>
+<ol>
+<li>Under <code>metadata.entities</code>, describe each cultural subject with its own <code>@id</code>, type and name. A subject can be an object, a site or an event. Identify uncertain attributions and avoid exposing restricted locations or personal details through descriptive text and filenames.</li>
+<li>Add a representation node with types <code>CreativeWork</code> and <code>hdm:Representation</code>. Link <code>about</code> to the subject, <code>mainEntity</code> to its entry asset, and <code>hasPart</code> to its component assets, including the entry. A textured master, a lighter access copy and an interview can have separate entry assets. Use <code>dct:requires</code> on file nodes for resources needed to interpret or render them. The writer can verify that the declared endpoints exist. Check the original media or a format-specific validator for agreement with internal references, units and coordinate systems.</li>
+<li>Link the root <code>mainEntity</code> to the representations the reader should discover. Set <code>creator</code>, <code>creditText</code> and other supported descriptive terms under <code>metadata.root</code>. An explicit contextual entity with the selected license IRI can provide its title and description. Use <code>metadata.entities</code> for provenance, rights, version-family and predecessor entities when the evidence supports them. Describe only the files in this record as physical assets.</li>
+<li>Review the project-specific roles and relationships before writing the descriptor. <code>validate_graph(manifest)</code> checks graph structure and typed references. <code>verify_package(stage, manifest)</code> independently hashes payloads and checks the physical inventory. Optional RDF checks are documented in the <a href="tutorial.html">command guide</a>.</li>
+</ol>
+<h2 id="choose-how-a-container-is-delivered">Choose how a container is delivered</h2>
+<table>
+<thead>
+<tr>
+<th>Delivery choice</th>
+<th>Authoring plan</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport ZIP</td>
+<td><code>inventory</code> set to <code>complete</code> on a file typed <code>application/zip</code></td>
+<td>All regular members are inventoried and hashed. The reader can select an individual member.</td>
+</tr>
+<tr>
+<td>Preserved ZIP delivered as one file</td>
+<td><code>inventory</code> set to <code>opaque</code></td>
+<td>The archive itself is hashed. Its contents are outside the declared inventory.</td>
+</tr>
+<tr>
+<td>Format-native compound such as USDZ</td>
+<td>Use the format's media type and leave out <code>inventory</code></td>
+<td>Applications receive the native file intact.</td>
+</tr>
+<tr>
+<td>Nested or unsupported archive</td>
+<td>Keep it as an opaque file or repackage approved assets in a top-level transport ZIP</td>
+<td>The reference profile exposes one member level.</td>
+</tr>
+</tbody>
+</table>
+<p>A complete ZIP includes stored or deflate-compressed regular files with distinct portable paths. Empty directory entries are omitted from <code>hasPart</code>. Archives with ambiguous names, links, unsupported storage methods or encryption need an explicit packaging decision. The writer never silently changes a complete inventory to an opaque one. For a restricted deposit, review whether even the filenames can be disclosed and give the descriptor the required repository access policy.</p>
+<h2 id="verify-and-extract">Verify and extract</h2>
+<p><code>verify_package(directory)</code> reads the installed descriptor, checks that the directory contains exactly the declared top-level files, then checks byte counts and digests. For every complete archive it compares the declared paths with the actual directory and verifies decompressed member bytes and CRC. <code>locate(manifest, asset_id)</code> returns a raw top-level key and an optional member path. A repository resolver can use those values with a separately verified edition and access state. <code>extract_asset(directory, asset_id, destination)</code> verifies the package and writes the selected bytes to a new file outside it. Use a fresh destination. The writer and extractor install completed files atomically. Stage a stable copy or hold your deployment's project-level lock while building, verifying and uploading.</p>
+<p>The reference implementation streams long files in 1 MiB blocks. Its default ceilings are 100,000 combined physical files and ZIP directory entries, 64 GiB of physical payloads, 32 GiB per expanded member, 128 GiB of expanded members across the package, 64 MiB per ZIP central directory, a maximum expansion ratio of 2,000 per member and a 64 MiB descriptor. An application can pass a <code>hdm.package.Limits</code> instance to set its own local bounds. The ceilings govern the reference tools. They do not describe repository quotas.</p>
+<p>A successful verification of an installed package returns an external receipt with a UTC <code>verifiedAt</code> time, the descriptor's key, length and SHA-256, the algorithms actually checked, the counts of complete archives and explicitly opaque files, and separate physical and expanded-member byte totals. The descriptor digest covers the exact installed UTF-8 bytes, including whitespace. Verification of a proposed graph before the descriptor is written returns <code>payload-verified</code> and <code>descriptor: null</code>. Keep receipts outside the deposit when the aim is to reproduce its original file inventory.</p>
+<h2 id="annotate-an-individual-file-or-member">Annotate an individual file or member</h2>
+<p>Use <code>annotations</code> on a physical file's plan entry or on one exact <code>memberMetadata</code> entry when a fact applies to that asset. For example, a museum may supply an open mesh while a photographer sets separate terms for a texture. Attach the photographer's credit and terms to the texture. Keep the root license accurate for the package and add any referenced local rights, agent and activity nodes under <code>metadata.entities</code>.</p>
+<pre><code class="language-json">{
+  &quot;vessel/export/geometry/images/clay.png&quot;: {
+    &quot;id&quot;: &quot;#clay&quot;,
+    &quot;roles&quot;: [&quot;texture&quot;],
+    &quot;annotations&quot;: {
+      &quot;creator&quot;: {&quot;@id&quot;: &quot;#photographer&quot;},
+      &quot;license&quot;: {&quot;@id&quot;: &quot;#texture-terms&quot;},
+      &quot;creditText&quot;: &quot;Digital Humanities Jena&quot;,
+      &quot;prov:wasGeneratedBy&quot;: {&quot;@id&quot;: &quot;#texture-capture&quot;}
+    }
+  }
+}
+</code></pre>
+<p>A standards export can identify its target with <code>conformsTo</code>. A derivative can link to its source with <code>prov:wasDerivedFrom</code> or <code>isBasedOn</code>. Use canonical descriptive properties in the plan's annotation object. The Python API exposes the supported names in <code>hdm.package.ASSET_ANNOTATIONS</code>. Location, entry relationships, roles, format, size, hashes and identifiers used for graph identity come from dedicated plan fields or verified bytes. A plan containing a structural annotation or alternate property spelling fails before the descriptor is written.</p>
+<h2 id="describe-a-selectable-media-rendition">Describe a selectable media rendition</h2>
+<p>Declare the file's serialization or media type separately from its rendition's purpose. A producer can attach <code>additionalType</code> and <code>additionalProperty</code> through the asset plan's <code>annotations</code>. The portable form points to separate described entities using <code>{"@id": "…"}</code>. For a property, supply a <code>PropertyValue</code> with a stable <code>propertyID</code>, a typed <code>value</code>, and units or a scheme where appropriate. Put asserted profiles on the exact rendition or File they cover. A claim on one ZIP member does not extend to its siblings. <a href="media-evaluation.html">Authoring patterns, selection commands and verification limits</a></p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="governance.html">Governance</a> <a href="credits.html">Licenses and credits</a></div></div></footer></body></html>

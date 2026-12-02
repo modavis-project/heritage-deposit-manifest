@@ -1,0 +1,133 @@
+{
+  "name": "Two recorded takes",
+  "description": "Two synthetic tones illustrate time alignment, captions and repeated filenames across carriers.",
+  "datePublished": "2026-12-02",
+  "license": "#example-terms",
+  "files": {
+    "take-A.zip": {
+      "roles": [
+        "source-package"
+      ],
+      "inventory": "complete",
+      "memberMetadata": {
+        "audio/Ton + 01 #é.wav": {
+          "id": "#take-A-audio",
+          "name": "Reference tone A",
+          "roles": [
+            "audio",
+            "delivery"
+          ],
+          "mediaType": "audio/vnd.wave"
+        }
+      }
+    },
+    "take-B.zip": {
+      "roles": [
+        "source-package"
+      ],
+      "inventory": "complete",
+      "memberMetadata": {
+        "audio/Ton + 01 #é.wav": {
+          "id": "#take-B-audio",
+          "name": "Reference tone B",
+          "roles": [
+            "audio",
+            "delivery"
+          ],
+          "mediaType": "audio/vnd.wave"
+        }
+      }
+    },
+    "alignment.json": {
+      "roles": [
+        "metadata",
+        "documentation"
+      ],
+      "mediaType": "application/json"
+    },
+    "captions.vtt": {
+      "roles": [
+        "transcript",
+        "accessibility"
+      ],
+      "mediaType": "text/vtt"
+    }
+  },
+  "metadata": {
+    "root": {
+      "mainEntity": [
+        {
+          "@id": "#take-A"
+        },
+        {
+          "@id": "#take-B"
+        }
+      ]
+    },
+    "entities": [
+      {
+        "@id": "#session",
+        "@type": "Event",
+        "name": "Demonstration recording session"
+      },
+      {
+        "@id": "#take-A",
+        "@type": [
+          "CreativeWork",
+          "hdm:Representation"
+        ],
+        "name": "Take A · 220 Hz",
+        "about": {
+          "@id": "#session"
+        },
+        "mainEntity": {
+          "@id": "#take-A-audio"
+        },
+        "hasPart": [
+          {
+            "@id": "#take-A-audio"
+          },
+          {
+            "@id": "alignment.json"
+          },
+          {
+            "@id": "captions.vtt"
+          }
+        ],
+        "hdm:representationType": "audio-access"
+      },
+      {
+        "@id": "#take-B",
+        "@type": [
+          "CreativeWork",
+          "hdm:Representation"
+        ],
+        "name": "Take B · 330 Hz",
+        "about": {
+          "@id": "#session"
+        },
+        "mainEntity": {
+          "@id": "#take-B-audio"
+        },
+        "hasPart": [
+          {
+            "@id": "#take-B-audio"
+          },
+          {
+            "@id": "alignment.json"
+          },
+          {
+            "@id": "captions.vtt"
+          }
+        ],
+        "hdm:representationType": "audio-access"
+      },
+      {
+        "@id": "#example-terms",
+        "@type": "CreativeWork",
+        "name": "Reuse terms pending",
+        "description": "No license has been selected for the original teaching materials in this candidate."
+      }
+    ]
+  }
+}

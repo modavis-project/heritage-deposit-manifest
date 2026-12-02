@@ -1,0 +1,19 @@
+{
+  "timeBase": "seconds",
+  "origin": "start of each take",
+  "synthetic": true,
+  "tracks": {
+    "A": [
+      0,
+      0.5
+    ],
+    "B": [
+      0,
+      0.5
+    ]
+  },
+  "captionInterval": [
+    0.1,
+    0.4
+  ]
+}

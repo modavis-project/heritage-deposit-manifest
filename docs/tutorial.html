@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read a record, then build one · Heritage Deposit Manifest</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="read-a-record-then-build-one">Read a record, then build one</h1>
+<p>Start in the root of a local HDM checkout. Use Python 3.11 or newer. The first install downloads dependencies. The following example operations work offline.</p>
+<pre><code class="language-sh">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install '.[rdf]'
+hdm verify examples/vessel --shacl
+hdm show examples/vessel '#source-view'
+hdm locate examples/vessel '#clay'
+</code></pre>
+<p>The verifier reports two deposited files (69,507 bytes), four archived members (142,643 uncompressed bytes), and a passing SHACL result. The descriptor has a separate checksum in the receipt. Open the <a href="examples/vessel/index.html">worked vessel record</a> to follow the same relationships visually.</p>
+<h2 id="retrieve-the-file-you-actually-need">Retrieve the file you actually need</h2>
+<p>The vessel's entry file is an OBJ. Its material library requires a clay texture. The top-level PNG is a convenient preview. The returned locator for the texture is:</p>
+<pre><code class="language-json">{
+  &quot;key&quot;: &quot;terracotta-vessel.zip&quot;,
+  &quot;memberPath&quot;: &quot;vessel/export/geometry/images/clay.png&quot;
+}
+</code></pre>
+<p>Use a new directory for the output and extract the member after verifying the package. An independent Go program reads the representation without invoking the Python implementation.</p>
+<pre><code class="language-sh">work=$(mktemp -d)
+hdm extract examples/vessel '#clay' &quot;$work/clay.png&quot;
+go run ./readers/go examples/vessel '#source-view'
+</code></pre>
+<p>The Go reader prints the digest, label and size for the mesh, material and texture. It checks the uncompressed member bytes. The preview and catalogue CSV serve other purposes and fall outside this selection.</p>
+<h2 id="produce-and-display-a-deposit">Produce and display a deposit</h2>
+<p>A packager supplies a separate plan containing the record metadata, object references, entry files, dependency edges and actual raw file keys. Copy the two original files into a clean staging directory, then run:</p>
+<pre><code class="language-sh">mkdir &quot;$work/staging&quot;
+cp examples/vessel/terracotta-vessel.zip examples/vessel/terracotta-vessel.png &quot;$work/staging/&quot;
+hdm build &quot;$work/staging&quot; --plan examples/plans/vessel.json
+hdm verify &quot;$work/staging&quot; --shacl &gt; &quot;$work/receipt.json&quot;
+hdm diff examples/vessel &quot;$work/staging&quot;
+hdm render &quot;$work/staging&quot; &quot;$work/site&quot;
+python -m http.server 8000 --bind 127.0.0.1 --directory &quot;$work/site&quot;
+</code></pre>
+<p>Open <code>http://127.0.0.1:8000/#source-view</code>. The diff has empty change lists. The standalone HTML page links to a <code>files/</code> directory containing the exact deposit, including its descriptor. An institution can host the page at its own record URL and link it to a repository DOI. GitHub Pages serves the same kind of page for the five teaching records. The Zenodo record landing page remains under Zenodo's control.</p>
+<p>A rendered site contains copies of the input bytes and the complete inventory. Choose hosting with the same authorized audience. For an embargoed performance or sensitive excavation, use separately approved public catalogue metadata on the public landing page and keep the full export within the protected repository or access-controlled service. <code>render --snapshot</code> additionally requires successful reconciliation to an explicitly identified public edition.</p>
+<h2 id="choose-a-verification-level">Choose a verification level</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate MANIFEST [--shacl]</code></td>
+<td>Does the serialized graph identify a supported profile, unique assets and consistent relationships?</td>
+</tr>
+<tr>
+<td><code>verify DIRECTORY [--shacl]</code></td>
+<td>Does the complete flat package match the declared files and bytes, including every indexed member?</td>
+</tr>
+<tr>
+<td><code>show DIRECTORY [REPRESENTATION]</code></td>
+<td>Which subject, entry, parts and transitive dependencies describe this rendition?</td>
+</tr>
+<tr>
+<td><code>locate DIRECTORY ASSET</code> / <code>extract DIRECTORY ASSET DESTINATION</code></td>
+<td>Where are the bytes, and can a verified copy be written outside the package?</td>
+</tr>
+<tr>
+<td><code>diff BEFORE AFTER</code></td>
+<td>Which declared locations, bytes and descriptions changed between two valid graphs? Verify each package to establish actual byte changes.</td>
+</tr>
+<tr>
+<td><code>snapshot</code> / <code>reconcile</code></td>
+<td>Does the complete observed repository inventory agree with this package, including the actual descriptor bytes?</td>
+</tr>
+<tr>
+<td><code>intake</code> / <code>migrate</code></td>
+<td>What did a previous HDM document declare, and which of its claims can be carried into a verified deposit?</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>validate --base-iri https://museum.example/record/ro-crate-metadata.json</code> when testing relative and absolute identifiers at a specific document location. Supply the package document IRI representing its directory. A Zenodo download endpoint ending in <code>/content</code> does not provide that base.</p>
+<p>Run <code>hdm COMMAND --help</code> for arguments. Successful commands write JSON to standard output. Failed commands return a nonzero exit code. Deposit manifests are created exclusively unless replacement is explicitly requested. Extraction, rendering and private intake each require a fresh destination. Store receipts and observations outside the deposit. <a href="authoring.html">Authoring guide</a> · <a href="zenodo.html">Zenodo workflow</a> · <a href="migration.html">Legacy migration</a></p>
+<h2 id="try-repository-resolution-offline">Try repository resolution offline</h2>
+<p>The repository simulation includes a separate, edition-bound copy of the folios record and synthetic API responses. Its public inventory reconciles all three top-level keys, including the descriptor. Switching to its restricted observation suppresses direct downloads. The fictitious repository ID is only for local testing. <a href="repository-simulation.html">Run the offline simulation</a></p>
+<p>Read the exact record version from its inventory and root descriptor alone. This offline command reads no scientific payload:</p>
+<pre><code class="language-sh">hdm discover --snapshot examples/repository/snapshot.json \
+  --descriptor examples/repository/package/ro-crate-metadata.json \
+  --representation '#north-reading'
+</code></pre>
+<p>The result identifies the north folio, its entry <code>north.txt</code>, and the repository route for the simulated edition. Without <code>--representation</code>, it lists the available renditions. For a future public record that actually carries this profile, use <code>hdm discover --record-id VERSION_RECORD_ID</code>. Discovery reads at most 8 MiB of descriptor data in the CLI. This limit is independent of the total scientific payload size. It checks the returned descriptor bytes against the repository inventory before interpreting its graph. Reading a representation's payload and verifying its own SHA-256 is a subsequent operation.</p>
+<h2 id="select-a-catalogue-entry-or-survey-tile">Select a catalogue entry or survey tile</h2>
+<p>List the declared indexes before choosing one. The final space in the catalogue query below is part of the source identifier. The survey query selects the northern custodian's version of the tile. The same tile key in the coastal namespace selects a different PNG.</p>
+<pre><code class="language-sh">hdm collection list examples/collections/catalogue
+hdm collection lookup examples/collections/catalogue records.jsonl.gz urn:example:catalogue:records 'A '
+hdm collection verify examples/collections/catalogue records.jsonl.gz
+hdm collection lookup examples/collections/scan-series tiles.jsonl urn:example:survey:north 'L02/東:0,1'
+hdm show examples/collections/scan-series '#scan-view'
+</code></pre>
+<p>Add <code>--output PATH</code> to a lookup to save the verified bytes to a fresh file outside the deposit. The catalogue example returns a 48-byte JSONL line including its LF. The survey example returns a 268-byte PNG. Inspect <code>presentationPages</code> for the supplied Arabic, German and English viewer labels and the source's preferred page. The example.org presentation URLs illustrate the declaration. <a href="collection-index.html">Collection Index specification</a> · <a href="partner-adoption.html">Partner pilot</a></p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="governance.html">Governance</a> <a href="credits.html">Licenses and credits</a></div></div></footer></body></html>

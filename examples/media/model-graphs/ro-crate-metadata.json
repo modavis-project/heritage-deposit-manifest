@@ -1,0 +1,533 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Relief tile geometry and catalogue graphs",
+      "description": "Two levels of mesh detail for a synthetic tile and three RDF descriptions of the same subject.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "relief%20study.zip"
+        }
+      ],
+      "mainEntity": {
+        "@id": "#fine-surface"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "relief%20study.zip",
+      "@type": "File",
+      "name": "relief study.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "4896",
+      "hdm:roles": [
+        "source-package"
+      ],
+      "sha256": "2078d0852c64c7bd80b17825de8f7afe31882e36c135e8a8a609df664ea97cbd",
+      "hdm:inventory": "complete",
+      "hasPart": [
+        {
+          "@id": "#coarse-surface-file"
+        },
+        {
+          "@id": "#fine-surface-file"
+        },
+        {
+          "@id": "#frame"
+        },
+        {
+          "@id": "#crm-jsonld-file"
+        },
+        {
+          "@id": "#crm-turtle-file"
+        },
+        {
+          "@id": "#edm-turtle-file"
+        },
+        {
+          "@id": "#crm-constraints"
+        },
+        {
+          "@id": "#edm-constraints"
+        }
+      ]
+    },
+    {
+      "@id": "#coarse-surface-file",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Coarse relief mesh",
+      "encodingFormat": "model/obj",
+      "contentSize": "96",
+      "hdm:roles": [
+        "geometry",
+        "derivative"
+      ],
+      "sha256": "97ebd8c471c936f3fafd16d82ac3599387e47d446fcc7df122b532b21143d43a",
+      "dct:requires": [
+        {
+          "@id": "#frame"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "#fine-surface-file"
+      },
+      "hdm:memberPath": "geometry/coarse/model.obj",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#fine-surface-file",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Fine relief mesh",
+      "encodingFormat": "model/obj",
+      "contentSize": "195",
+      "hdm:roles": [
+        "geometry",
+        "source"
+      ],
+      "sha256": "d8a009f89f89285c76d569cd2d724880ada471c4af1b5a504900cfbe1a98cab4",
+      "dct:requires": [
+        {
+          "@id": "#frame"
+        }
+      ],
+      "hdm:memberPath": "geometry/fine/model.obj",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#frame",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "frame.json",
+      "encodingFormat": "application/json",
+      "contentSize": "224",
+      "hdm:roles": [
+        "documentation"
+      ],
+      "sha256": "883c136cec36121d9c110b7d50f2091933f7d6ca5f28dc1c2f5e77457f4eafe0",
+      "hdm:memberPath": "geometry/frame.json",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#crm-jsonld-file",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "record.jsonld",
+      "encodingFormat": "application/ld+json",
+      "contentSize": "698",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "4674f57d58b21d07d58a7518bda493da51573ea82ecc01ba8e687633a9734020",
+      "conformsTo": {
+        "@id": "https://example.org/profiles/relief-crm/1"
+      },
+      "hdm:memberPath": "graphs/crm/record.jsonld",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#crm-turtle-file",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "record.ttl",
+      "encodingFormat": "text/turtle",
+      "contentSize": "613",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "6129d347ad8ace07a5ba92130e0d64a3688441f6774de9ee72ac0c1034750ff8",
+      "conformsTo": {
+        "@id": "https://example.org/profiles/relief-crm/1"
+      },
+      "hdm:memberPath": "graphs/crm/record.ttl",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#edm-turtle-file",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "record.ttl",
+      "encodingFormat": "text/turtle",
+      "contentSize": "593",
+      "hdm:roles": [
+        "metadata"
+      ],
+      "sha256": "84ee1ac57e6074dca1821405d5cf330817db913ef090d2c3c5c756709aa6b6a4",
+      "conformsTo": {
+        "@id": "https://example.org/profiles/relief-edm/1"
+      },
+      "hdm:memberPath": "graphs/edm/record.ttl",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#crm-constraints",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "CRM study constraints",
+      "encodingFormat": "text/turtle",
+      "contentSize": "735",
+      "hdm:roles": [
+        "documentation",
+        "validation-shapes"
+      ],
+      "sha256": "9ed7adca28711425bae7e4bb80081f71894f709b6ab106aca0e6892058c1befb",
+      "hdm:memberPath": "profiles/crm/check.ttl",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#edm-constraints",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "EDM study constraints",
+      "encodingFormat": "text/turtle",
+      "contentSize": "758",
+      "hdm:roles": [
+        "documentation",
+        "validation-shapes"
+      ],
+      "sha256": "7a61a98d38069c1492d6ba70afef795d0514888dff3f394bef4225b590c566c3",
+      "hdm:memberPath": "profiles/edm/check.ttl",
+      "isPartOf": {
+        "@id": "relief%20study.zip"
+      }
+    },
+    {
+      "@id": "#coarse-surface",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Coarse relief surface",
+      "hdm:representationType": "3d-surface",
+      "about": {
+        "@id": "https://example.org/study/relief"
+      },
+      "mainEntity": {
+        "@id": "#coarse-surface-file"
+      },
+      "hasPart": [
+        {
+          "@id": "#coarse-surface-file"
+        },
+        {
+          "@id": "#frame"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@id": "#coarse-surface-level"
+        },
+        {
+          "@id": "#coarse-surface-triangles"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "#fine-surface"
+      }
+    },
+    {
+      "@id": "#coarse-surface-level",
+      "@type": "PropertyValue",
+      "name": "Relief survey mesh level",
+      "propertyID": "https://example.org/survey/properties/mesh-level",
+      "value": "coarse"
+    },
+    {
+      "@id": "#coarse-surface-triangles",
+      "@type": "PropertyValue",
+      "name": "Triangle count",
+      "propertyID": "https://example.org/survey/properties/triangle-count",
+      "value": 2,
+      "unitText": "triangles"
+    },
+    {
+      "@id": "#crm-jsonld",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "CRM record in jsonld",
+      "hdm:representationType": "rdf-description",
+      "about": {
+        "@id": "https://example.org/study/relief"
+      },
+      "mainEntity": {
+        "@id": "#crm-jsonld-file"
+      },
+      "hasPart": [
+        {
+          "@id": "#crm-jsonld-file"
+        },
+        {
+          "@id": "#crm-constraints"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@id": "#vocabulary-crm"
+        },
+        {
+          "@id": "#vocabulary-rdfs"
+        }
+      ]
+    },
+    {
+      "@id": "#crm-turtle",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "CRM record in turtle",
+      "hdm:representationType": "rdf-description",
+      "about": {
+        "@id": "https://example.org/study/relief"
+      },
+      "mainEntity": {
+        "@id": "#crm-turtle-file"
+      },
+      "hasPart": [
+        {
+          "@id": "#crm-turtle-file"
+        },
+        {
+          "@id": "#crm-constraints"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@id": "#vocabulary-crm"
+        },
+        {
+          "@id": "#vocabulary-rdfs"
+        }
+      ]
+    },
+    {
+      "@id": "#edm-turtle",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "EDM record in turtle",
+      "hdm:representationType": "rdf-description",
+      "about": {
+        "@id": "https://example.org/study/relief"
+      },
+      "mainEntity": {
+        "@id": "#edm-turtle-file"
+      },
+      "hasPart": [
+        {
+          "@id": "#edm-turtle-file"
+        },
+        {
+          "@id": "#edm-constraints"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@id": "#vocabulary-edm"
+        },
+        {
+          "@id": "#vocabulary-ore"
+        },
+        {
+          "@id": "#vocabulary-dc"
+        }
+      ]
+    },
+    {
+      "@id": "#fine-surface",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Fine relief surface",
+      "hdm:representationType": "3d-surface",
+      "about": {
+        "@id": "https://example.org/study/relief"
+      },
+      "mainEntity": {
+        "@id": "#fine-surface-file"
+      },
+      "hasPart": [
+        {
+          "@id": "#fine-surface-file"
+        },
+        {
+          "@id": "#frame"
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@id": "#fine-surface-level"
+        },
+        {
+          "@id": "#fine-surface-triangles"
+        }
+      ],
+      "identifier": "https://example.org/study/mesh"
+    },
+    {
+      "@id": "#fine-surface-level",
+      "@type": "PropertyValue",
+      "name": "Relief survey mesh level",
+      "propertyID": "https://example.org/survey/properties/mesh-level",
+      "value": "fine"
+    },
+    {
+      "@id": "#fine-surface-triangles",
+      "@type": "PropertyValue",
+      "name": "Triangle count",
+      "propertyID": "https://example.org/survey/properties/triangle-count",
+      "value": 8,
+      "unitText": "triangles"
+    },
+    {
+      "@id": "#terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "Original synthetic demonstration material. No reuse licence has been selected."
+    },
+    {
+      "@id": "#vocabulary-crm",
+      "@type": "PropertyValue",
+      "name": "CRM vocabulary",
+      "propertyID": "http://rdfs.org/ns/void#vocabulary",
+      "value": {
+        "@id": "http://www.cidoc-crm.org/cidoc-crm/"
+      }
+    },
+    {
+      "@id": "#vocabulary-dc",
+      "@type": "PropertyValue",
+      "name": "DC vocabulary",
+      "propertyID": "http://rdfs.org/ns/void#vocabulary",
+      "value": {
+        "@id": "http://purl.org/dc/elements/1.1/"
+      }
+    },
+    {
+      "@id": "#vocabulary-edm",
+      "@type": "PropertyValue",
+      "name": "EDM vocabulary",
+      "propertyID": "http://rdfs.org/ns/void#vocabulary",
+      "value": {
+        "@id": "http://www.europeana.eu/schemas/edm/"
+      }
+    },
+    {
+      "@id": "#vocabulary-ore",
+      "@type": "PropertyValue",
+      "name": "ORE vocabulary",
+      "propertyID": "http://rdfs.org/ns/void#vocabulary",
+      "value": {
+        "@id": "http://www.openarchives.org/ore/terms/"
+      }
+    },
+    {
+      "@id": "#vocabulary-rdfs",
+      "@type": "PropertyValue",
+      "name": "RDFS vocabulary",
+      "propertyID": "http://rdfs.org/ns/void#vocabulary",
+      "value": {
+        "@id": "http://www.w3.org/2000/01/rdf-schema"
+      }
+    },
+    {
+      "@id": "https://example.org/profiles/relief-crm/1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Relief study CRM application profile, edition 1",
+      "version": "1",
+      "hasPart": [
+        {
+          "@id": "#crm-constraints"
+        }
+      ],
+      "description": "The deposited SHACL graph defines this fixture's application constraints."
+    },
+    {
+      "@id": "https://example.org/profiles/relief-edm/1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Relief study EDM application profile, edition 1",
+      "version": "1",
+      "hasPart": [
+        {
+          "@id": "#edm-constraints"
+        }
+      ],
+      "description": "The deposited SHACL graph defines this fixture's application constraints."
+    },
+    {
+      "@id": "https://example.org/study/relief",
+      "@type": "Thing",
+      "name": "Synthetic relief tile"
+    }
+  ]
+}

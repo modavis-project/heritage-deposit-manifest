@@ -1,0 +1,14 @@
+{
+  "id": "90000000000000000011",
+  "conceptrecid": "90000000000000000010",
+  "access": {
+    "record": "public",
+    "files": "restricted"
+  },
+  "metadata": {
+    "title": "Offline fixture. No record exists."
+  },
+  "links": {
+    "self": "https://sandbox.zenodo.org/api/records/90000000000000000011"
+  }
+}

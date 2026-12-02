@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection Index 1.0.0 · Heritage Deposit Manifest</title><link rel="stylesheet" href="../../assets/site.css"><link rel="describedby" type="application/ld+json" href="profile.jsonld"></head>
+<body><header><div class="row"><a class="mast" href="../../index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="../../1.0/index.html">Specification</a><a href="../../tutorial.html">Implement</a><a href="../../index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="collection-index-100">Collection Index 1.0.0</h1>
+<p>A collection can deposit millions of item descriptions, tile images or sound segments under a single edition identifier. This optional HDM convention lets a reader start at the edition's root descriptor, discover a secondary index, supply an exact local identifier and recover the corresponding bytes. It supports a regular file in a top-level ZIP and a particular JSONL record inside such a file. Existing applications can keep their scholarly catalogue, retrieval formats and subject identifiers.</p>
+<p>The file convention identifier is <code>https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/</code>. The private release bundles the schema and documentation for offline conformance. The project rights notice covers original material. The convention extends the <strong>file</strong> that serves as an index. The deposit root declares its base HDM profile as usual. The requirement words MUST, SHOULD and MAY have their BCP 14 meanings. <a href="collection-index.schema.json">Row schema</a> · <a href="https://www.rfc-editor.org/rfc/rfc8174">Requirements language</a></p>
+<h2 id="discover-the-index">Discover the index</h2>
+<p>The index MUST be a top-level HDM <code>File</code> with its exact stored byte count, SHA-256, canonical encoded file ID and root <code>hasPart</code> membership. It MUST meet all of these conditions.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conformsTo</code></td>
+<td>One JSON-LD reference object with the exact convention identifier.</td>
+</tr>
+<tr>
+<td><code>hdm:roles</code></td>
+<td>The array contains <code>collection-index</code>. Other evidenced roles may be included.</td>
+</tr>
+<tr>
+<td><code>encodingFormat</code></td>
+<td><code>application/x-ndjson</code> for plain UTF-8 NDJSON, or <code>application/gzip</code> for a gzip stream whose decoded content is this NDJSON. These are the wire spellings accepted by this convention.</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>An array of unique <code>{"@id":"…"}</code> references to permitted top-level ZIP carriers in the same graph. Each carrier has <code>encodingFormat</code> equal to <code>application/zip</code> and a HDM <code>complete</code> or <code>opaque</code> inventory. An empty array permits an empty index.</td>
+</tr>
+</tbody>
+</table>
+<p>A consumer discovers every file declaring the supported convention IRI. The publisher SHOULD also give the collection a normal representation with this index as its <code>mainEntity</code>. This lets a core reader display the representation even without lookup support. A client verifies or offers a download of the index and its named carrier files when the index format or carrier codec is unsupported. In that case it makes no individual-item verification claim.</p>
+<p>For example, the index stored as <code>tiles.jsonl</code> can carry the following fields in addition to its ordinary physical file metadata. The graph encodes the carrier filenames in URI segments. Rows carry the original filenames.</p>
+<pre><code class="language-json">{
+  &quot;conformsTo&quot;: {&quot;@id&quot;: &quot;https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/&quot;},
+  &quot;hdm:roles&quot;: [&quot;collection-index&quot;],
+  &quot;encodingFormat&quot;: &quot;application/x-ndjson&quot;,
+  &quot;about&quot;: [{&quot;@id&quot;: &quot;coastal%20%2B%20west.zip&quot;}, {&quot;@id&quot;: &quot;north%20%232.zip&quot;}]
+}
+</code></pre>
+<p>A reader MUST bind a lookup to a specific descriptor or trusted descriptor receipt, the selected index file and its stored SHA-256, and the declared SHA-256 of each carrier it uses. These hashes cover the original stored bytes, including ZIP packing and gzip headers. A mirror is interchangeable for a given asset only when it supplies the same bytes. An index is scoped to its descriptor. An original ID used across successive editions does not prove that the edition, representation, archive layout or record bytes stayed the same.</p>
+<h2 id="write-the-row-stream">Write the row stream</h2>
+<p>One JSON object occupies each physical line. A writer MUST use UTF-8 without a BOM and a final LF after every object, with no raw carriage returns or blank lines. An empty stream is valid. A gzip file MUST consist entirely of one or more complete RFC 1952 members. Their outputs concatenate in order, and any extra padding or trailing data is invalid. Readers MUST reject duplicate JSON object keys, malformed UTF-8, unpaired surrogate escapes in strings, invalid JSON and nonfinite numeric literals. Every row and selector has exactly the fields defined below. The per-row JSON Schema checks structural details. Ordering, uniqueness, unsigned sizes, graph binding, pointer evaluation and fixity also require procedural checks. <a href="https://www.rfc-editor.org/rfc/rfc8259">JSON</a> · <a href="https://www.rfc-editor.org/rfc/rfc1952">gzip</a></p>
+<table>
+<thead>
+<tr>
+<th>Required row field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>namespace</code></td>
+<td>A namespace beginning with lowercase <code>https://</code> or <code>urn:</code> under the syntax below. It identifies a naming authority or scheme and does not require network access.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>A nonempty string of Unicode scalar values. Preserve leading zeros, leading and trailing spaces, case and character composition.</td>
+</tr>
+<tr>
+<td><code>carrier</code></td>
+<td>Raw, single-segment, case-sensitive deposited ZIP key. It MUST exactly match a file authorized through this index's <code>about</code> array. Percent signs, spaces and Unicode are literal.</td>
+</tr>
+<tr>
+<td><code>member</code></td>
+<td>Exact raw slash-separated path of a regular member. Apply the HDM path, uniqueness and portability requirements within each carrier, including for previously opaque carriers. Never derive paths from the item ID.</td>
+</tr>
+<tr>
+<td><code>memberBytes</code></td>
+<td>Uncompressed member length as a canonical unsigned decimal string, zero through 18446744073709551615, without extra leading zeros.</td>
+</tr>
+<tr>
+<td><code>memberSha256</code></td>
+<td>SHA-256 of the entire uncompressed member, using 64 lowercase hexadecimal digits. Without a selector, these are the returned bytes.</td>
+</tr>
+</tbody>
+</table>
+<p>An HTTPS namespace MUST have a host, optionally followed by a decimal port from 1 through 65535. Use a domain name, IPv4 address or bracketed IPv6 address. User information, percent escapes in the host and interface-local IPv6 zone identifiers are prohibited. A URN namespace MUST have a 2–32 character RFC 8141 namespace identifier, with ASCII letters or digits at both ends and only ASCII letters, digits or hyphens inside, followed by a colon and a nonempty namespace-specific string. Projects SHOULD use an HTTPS namespace under their control or a URN assigned under a suitable registered namespace; syntax validation alone cannot establish naming authority. Both forms exclude whitespace, control characters, malformed percent escapes and the characters <code>&lt;</code>, <code>&gt;</code>, <code>"</code>, <code>{</code>, <code>}</code>, <code>|</code>, backslash, caret and backtick. <a href="https://www.rfc-editor.org/rfc/rfc8141">URN syntax</a></p>
+<p>Rows MUST be strictly ascending by the pair <code>(namespace, id)</code>, comparing each UTF-8 byte sequence lexicographically as unsigned bytes. A repeated pair in the same index is invalid. Equal IDs in different namespaces, separate editions or separate indexes remain independent. Two locators may refer to the same member. They MUST agree on the member's size and digest. A publisher MAY cover a selected subset of the carrier's members. Each indexed member in a carrier with a complete root inventory MUST agree with the corresponding root graph entry. For an opaque carrier, optional locator checks verify the indicated bytes and keep the base inventory policy intact.</p>
+<p>The caller supplies the index ID as well as both parts of the lookup key. Comparing translated labels or constructing an ID from a filename changes the query. A whole-member digest checks the bytes bound by the publisher. An application that needs an embedded catalogue identity can additionally run its domain validator.</p>
+<h2 id="select-one-jsonl-record">Select one JSONL record</h2>
+<p>The only optional row field in this edition is <code>selector</code>. Its presence declares that the member itself is LF-terminated, UTF-8 NDJSON and that every line is a valid JSON object under the same framing and duplicate-key rules as the index. The selector has exactly four fields.</p>
+<table>
+<thead>
+<tr>
+<th>Selector field</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>A one-based line number written as a positive JSON integer without fractional or exponent syntax. The largest value is 9007199254740991.</td>
+</tr>
+<tr>
+<td><code>pointer</code></td>
+<td>A nonempty JSON Pointer in the RFC 6901 string form, starting with <code>/</code>. Evaluate escaped tokens on the object from that line. Decimal array indexes follow the RFC's canonical grammar. The final value MUST be a string exactly equal to the row's <code>id</code>.</td>
+</tr>
+<tr>
+<td><code>bytes</code></td>
+<td>Positive canonical decimal string. This is the length of the exact selected line <strong>including its LF</strong>, and MUST be at most <code>memberBytes</code>.</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>Lowercase SHA-256 of those same line bytes, including LF.</td>
+</tr>
+</tbody>
+</table>
+<p>The line number and pointer provide a deterministic selection without executing code, following URLs or defining a project-specific expression language. The identifier need only match at the specified line and pointer. A separate evidence namespace can use a different pointer in the same package. A partner requiring a different record syntax can continue using its existing format through a distinct file convention. <a href="https://www.rfc-editor.org/rfc/rfc6901">JSON Pointer</a></p>
+<p>For instance, a record ID stored under <code>profile.id</code> uses <code>/profile/id</code>. A key literally named <code>source/id</code> uses <code>/source~1id</code>. To produce a digest, hash the deposited UTF-8 line directly. Re-encoding the parsed object, removing its final LF or normalizing its text can yield different bytes. For a PNG asset, omit the selector and hash its entire uncompressed file.</p>
+<h2 id="verification-and-coverage">Verification and coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Evidence a reader can report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td>A graph-valid base manifest identifies a supported index, its storage encoding and permitted carriers.</td>
+</tr>
+<tr>
+<td>Index scan</td>
+<td>The exact stored index bytes match the descriptor; the complete decoded row stream has valid shape, order and unique keys. All referenced carriers are allowed. A verified scan establishes whether a key occurs in this index.</td>
+</tr>
+<tr>
+<td>Selected lookup</td>
+<td>In addition to a verified scan, the selected carrier matches its declared bytes and digest. The reader validates the ZIP directory and checks its member names and sizes against any complete root inventory. It verifies the selected regular member and its whole uncompressed digest, plus the designated JSONL line and embedded ID when present. It releases bytes only after all checks succeed.</td>
+</tr>
+<tr>
+<td>Full collection-index verification</td>
+<td>Every row passes the preceding checks. Each referenced carrier and distinct indexed member is inspected. Conflicting claims for the same member are rejected. This establishes coverage of the rows the publisher declared.</td>
+</tr>
+<tr>
+<td>Full deposit verification</td>
+<td>The base package verifier covers every deposited file and every member of each base-declared complete archive. Running both verifiers establishes both coverage scopes.</td>
+</tr>
+</tbody>
+</table>
+<p>A verifier MUST fail its claimed scope on any malformed input, unsupported requirement, digest mismatch, missing carrier or missing selected member. It MUST enforce maximum sizes and bounded decompression before and during archive access. Readers MAY cache verification only against the exact descriptor/index/carrier fingerprints and the same access context. Expiring URLs, ranges, CORS or public download availability need separate observations. Provider-specific acceleration may offer options such as requesting a ZIP byte range; a range or sampled direct-member result alone does not establish a whole-carrier verification receipt. Verify the complete carrier or use separately trusted evidence covering that exact carrier and explicitly report the source and scope of such evidence.</p>
+<p>The reference verifier scans the index once after checking its stored bytes. For a full verification it stages work in a temporary SQLite database, processes each carrier and distinct member once and discards the database after use. This supports a logical key order different from the physical archive order. A selected cold lookup scans the index and verifies only its chosen carrier and member. Configure quotas for temporary disk, total bytes and expanded data in the deployment. Default reference ceilings include two million rows, one GiB of stored index, two GiB decoded, 64 KiB per index line and 64 MiB per line in a JSONL record member. Core ZIP path/format and per-carrier directory ceilings apply to each touched carrier. These operating limits can vary between implementations; a reader that reaches a limit must surface an incomplete verification.</p>
+<p>The root index and locator may disclose names, locations or personal identifiers even if the media are restricted. Apply the audience and rights of each component to the index and receipts themselves. Keep edition-level public metadata and restricted inventories in their respective authorized scopes. Hash comparison alone establishes byte integrity relative to a trusted declaration.</p>
+<h2 id="run-the-reference-implementation">Run the reference implementation</h2>
+<p>From a repository checkout with the HDM reader installed, run the following commands.</p>
+<pre><code class="language-sh">hdm collection list examples/collections/catalogue
+hdm collection verify examples/collections/catalogue records.jsonl.gz
+hdm collection verify examples/collections/scan-series tiles.jsonl
+</code></pre>
+<p>A producer can validate and encode an ordered plain NDJSON stream with <code>hdm collection write input.ndjson records.jsonl.gz --gzip</code>. Include the stored output in the frozen file plan with its file-scoped declaration and carrier references, then run the ordinary package writer and both verifiers. Create the descriptor after the locator and ZIPs are final to avoid circular hashes.</p>
+<p>The Python API offers <code>discover_indexes</code>, <code>read_rows</code>, <code>write_index</code>, <code>verify_collection</code> and <code>lookup_collection</code> in <code>hdm.collection</code>. Passing <code>destination=</code> to lookup writes the exact selected bytes atomically to a fresh path outside the package. Its receipt includes the descriptor and index digests, carrier digests, scanned row count, number of members and selectors verified, selected size/digest and verification time. An absent key in a valid index means that this edition's index does not identify it. It makes no claim about other editions or collections.</p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="../../governance.html">Governance</a> <a href="../../credits.html">Licenses and credits</a></div></div></footer></body></html>

@@ -1,0 +1,35 @@
+{
+  "kind": "simulated impulse response",
+  "sampleRateHz": 8000,
+  "frames": 128,
+  "timeOrigin": "frame 0 is excitation",
+  "samples": "signed 16-bit PCM divided by 32768",
+  "amplitudeUnit": "dimensionless linear gain",
+  "absolutePressureCalibration": null,
+  "referenceFrame": "local right-handed Cartesian coordinates; x forward, y left, z up",
+  "positionUnit": "metre",
+  "sourceXYZ": [
+    0,
+    0,
+    1
+  ],
+  "receivers": [
+    {
+      "channel": 1,
+      "xyz": [
+        1.6,
+        0,
+        1
+      ]
+    },
+    {
+      "channel": 2,
+      "xyz": [
+        1.92,
+        0,
+        1
+      ]
+    }
+  ],
+  "model": "Two paths per channel, constant sound speed 320 metres per second."
+}

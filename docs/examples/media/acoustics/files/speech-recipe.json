@@ -1,0 +1,33 @@
+{
+  "engine": "fixture-harmonic-vowels",
+  "version": "1",
+  "sampleRateHz": 8000,
+  "fundamentalHz": 125,
+  "vowelSamples": 1600,
+  "rampSamples": 80,
+  "formantHarmonics": {
+    "a": [
+      6,
+      10,
+      20
+    ],
+    "i": [
+      2,
+      18,
+      24
+    ],
+    "u": [
+      2,
+      6,
+      18
+    ]
+  },
+  "weights": [
+    5,
+    3,
+    1
+  ],
+  "input": "vowels.ssml",
+  "output": "vowels.wav",
+  "voice": "mathematical additive vowel model"
+}

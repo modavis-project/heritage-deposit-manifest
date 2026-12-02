@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the manifest distinguish a physical carrier, a signal and its interpretation? · Heritage Deposit Manifest</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="can-the-manifest-distinguish-a-physical-carrier-a-signal-and-its-interpretation">Can the manifest distinguish a physical carrier, a signal and its interpretation?</h1>
+<p><strong>Yes, when the producer describes what each rendition represents.</strong> Three offline deposits exercise fourteen renditions. They include mechanical music carriers, a sound-disc transfer, a filesystem image, acoustic measurements, transcriptions, synthesized speech, multiple RDF graphs and two mesh resolutions. The original deposit profile already had distinct entities for a subject, a rendition, its entry file and its dependencies. The release-candidate reader now exposes and searches the declarations needed to choose between files with identical media types.</p>
+<h2 id="what-was-recovered-and-checked">What was recovered and checked</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Test and observed outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can a piano roll and a mechanical disc retain their domain-specific evidence?</td>
+<td>Three authorized HMSM Studio deposits retained all 100 original files and 1,809,741,127 bytes. The recovered native deposits passed Studio validation. Both roll bootstraps passed native MMIC decoding checks. The disc passed documentation checks. Studio rejected replacement of its own root descriptor in each disposable test copy. Use an outer ZIP when adopting an existing deposit with its own root and checksum rules. <a href="mechanical-media.html">Mechanical-media evaluation and public reproduction</a></td>
+</tr>
+<tr>
+<td>Can a reader distinguish three meanings of “disc”?</td>
+<td>The mechanical disc exposes its observed surface and missing sector. The grooved sound-disc example exposes a WAVE transfer and its transfer log. The storage-disk example preserves a FAT12 image as one byte stream and separately describes a file recovered from it. Its bytes agreed with an independent filesystem read. Each case has a different subject or rendition type and a different method of interpretation. <a href="mechanical-media.html">Mechanical carriers</a> · <a href="acoustic-media.html">Sound and storage disks</a></td>
+</tr>
+<tr>
+<td>Can an acoustic measurement survive an archive transfer?</td>
+<td>A real 1,171,764-byte MIT KEMAR SOFA file was extracted byte-for-byte. An independent netCDF reader confirmed 710 source positions, two receivers and 512 samples per response at 44,100 Hz. In the teaching deposit the same WAVE MIME type also occurs on a sound-disc transfer and on synthetic vowels. Only the measurement qualifies for the impulse-response query. <a href="acoustic-media.html">Acoustic measurements</a></td>
+</tr>
+<tr>
+<td>Can a transcript point to a particular signal?</td>
+<td>The phonetic fixture associates WebVTT cues with the exact synthetic waveform. In a separate connected-speech test, a script-based reference and an automatic transcript were each linked to the same rendered sentence at sentence-level timing. The recognizer produced three word errors across five reference words. Both outputs retained their provenance and exact bytes. <a href="acoustic-media.html">Transcripts and speech synthesis</a></td>
+</tr>
+<tr>
+<td>Can one ZIP contain different linked-data models and serializations?</td>
+<td>Two files called <code>record.ttl</code> resolved to different members. One contained a seven-triple CRM graph and the other an eight-triple EDM graph. A JSON-LD alternative was isomorphic to the CRM Turtle. All three passed their own deposited application constraints; applying the wrong model’s shapes failed in both directions. <a href="model-graphs.html">Semantic models and serializations</a></td>
+</tr>
+<tr>
+<td>Can one subject have different 3D levels of detail?</td>
+<td>Two OBJ files with the same MIME type and coordinate frame had two and eight triangles. Only the finer mesh preserved a 20 mm rise. A separate 1,208-byte GLB bundled both levels. The manifest verified that one file, and a native glTF loader selected the two internal levels from the same bytes. <a href="model-graphs.html">Geometry and embedded levels</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-producer-should-declare">What a producer should declare</h2>
+<table>
+<thead>
+<tr>
+<th>Meaning</th>
+<th>Where it belongs</th>
+<th>Example or consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical thing, event or utterance</td>
+<td>A separately identified subject linked from <code>about</code></td>
+<td>A paper roll, a recording session and the speech generated from a script can be different subjects.</td>
+</tr>
+<tr>
+<td>Purpose of the rendition</td>
+<td><code>hdm:representationType</code> on a representation</td>
+<td>A waveform can be an <code>audio-transfer</code>, an <code>acoustic-impulse-response</code> or <code>synthesized-speech</code>. Publish the definitions of shared type codes when exchanging packages.</td>
+</tr>
+<tr>
+<td>Format and location of the bytes</td>
+<td><code>encodingFormat</code>, the entry File ID, carrier and case-sensitive member path</td>
+<td>Two archives may contain a member with the same name. An ambiguous extension such as <code>.img</code> needs source evidence or a generic media type.</td>
+</tr>
+<tr>
+<td>Application profile and RDF vocabulary</td>
+<td><code>conformsTo</code> on the pertinent entry or rendition; a linked <code>PropertyValue</code> for each RDF vocabulary used</td>
+<td>Give the vocabulary property the ID <code>http://rdfs.org/ns/void#vocabulary</code> and an IRI-valued <code>value</code>. A declared profile is a publisher assertion. A separate parser and applicable constraints can test it. <a href="https://www.w3.org/TR/void/#vocabularies">VoID</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution">DCAT distribution properties</a></td>
+</tr>
+<tr>
+<td>Level, physical measurement or other discriminator</td>
+<td><code>additionalProperty</code> referencing a described <code>PropertyValue</code> with <code>propertyID</code>, <code>value</code> and applicable units</td>
+<td>Publish the level scheme or metric definition. An OBJ triangle count, point-cloud spacing, geometric error and texture resolution are different properties. An instrument's amplitude samples also need units, timebase and channel definitions. <a href="https://schema.org/PropertyValue">PropertyValue</a></td>
+</tr>
+<tr>
+<td>Interpretation, derivation and reuse</td>
+<td><code>prov:wasDerivedFrom</code>, <code>prov:wasGeneratedBy</code>, activity descriptions, rights statements and supporting evidence</td>
+<td>Cite the source capture, transcript or synthesis script at its actual scope. Use <code>dct:requires</code> for data needed to use an entry. Model provenance separately from playback dependencies and document human review and access where evidenced. <a href="https://www.w3.org/TR/prov-o/">Provenance vocabulary</a></td>
+</tr>
+</tbody>
+</table>
+<p>The writer recognizes Standard MIDI and uncompressed or compressed MusicXML by their usual extensions. A symbolic performance or score remains distinguishable from its synthesized audio realization through its rendition type and production activity. Producers can override the MIME declaration when the actual bytes require it. <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000119.shtml">Standard MIDI File format</a> · <a href="https://www.w3.org/2021/06/musicxml40/tutorial/compressed-mxl-files/">MusicXML media types and packaging</a></p>
+<h2 id="choose-a-rendition">Choose a rendition</h2>
+<p>Use the same filters on local <code>show</code> and edition-bound <code>discover</code>. Criteria combine with AND. Subject and rendition type refer to the rendition. MIME refers to its entry file. Profile, vocabulary, language and property filters inspect only the rendition and its entry. An unrelated archive member or a dependency cannot qualify the selection. Discovery results retain the declaration on the entity that supplied it. Base discovery reads the descriptor; a separate byte check covers the selected material.</p>
+<pre><code class="language-sh">hdm show examples/media/model-graphs --media-type text/turtle --vocabulary http://www.europeana.eu/schemas/edm/
+hdm show examples/media/model-graphs --type 3d-surface --property https://example.org/survey/properties/mesh-level fine
+hdm show examples/media/acoustics --media-type audio/vnd.wave --type acoustic-impulse-response
+hdm show examples/media/roll-disc --subject '#roll' --type symbolic-transcription
+</code></pre>
+<p>Selectors match declared identifiers exactly. The property filter accepts JSON numbers and booleans or text and can be repeated. Quote a numeric-looking JSON string explicitly to distinguish it from a number, for example <code>--property accession '"007"'</code>. Unit conversion, comparison of geometric accuracy and cross-institution mapping of level schemes require explicit domain conventions. Language tags compare case-insensitively; language entity IRIs preserve their spelling. Entry media types use the producer's declared value. Existing deposits may use several historical WAVE media-type spellings. <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml">Library of Congress WAVE format description</a></p>
+<h2 id="verification-boundaries">Verification boundaries</h2>
+<p>Byte verification checks the bytes and their locations. A changed triangle-count annotation still passed package verification; parsing the mesh exposed the false count. A transcript can hash correctly and contain recognition errors. A complete inventory of an incomplete roll scan can pass every byte check. Preserve acquisition gaps, methods, units, domain validations and review decisions alongside the material.</p>
+<p>The round trips ran locally. Each downloadable example uses synthetic data. Authorized historical MMIC inputs, the public measured SOFA file and runtime-generated speech have separate reproduction instructions in their respective reports. The source projects and public deposits retain their existing formats. Repository-specific member routes, rights to redistribute source media and public hosting require their own evidence.</p>
+<h2 id="release-checks">Release checks</h2>
+<p>All ten example deposits and the specification's Profile Crate passed the 63 applicable required CRS4 RO-Crate 1.3 checks per package. Three upstream checks were skipped per package during the offline run. The three media deposits had 22, 27 and 41 recommended-level findings for mechanical media, acoustics and model/graph data respectively. The Python suite passed 225 tests. The independent Go suite verified the entry bytes and dependencies of every shipped rendition, including all fourteen introduced in this evaluation. <a href="upstream-validation.html">Upstream results and reproduction</a></p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="governance.html">Governance</a> <a href="credits.html">Licenses and credits</a></div></div></footer></body></html>

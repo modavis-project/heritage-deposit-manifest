@@ -1,0 +1,130 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Survey reference grid",
+      "description": "A teaching point cloud with local coordinates. Its capture package is preserved as an opaque original.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#example-terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "acquisition.zip"
+        },
+        {
+          "@id": "frame.json"
+        },
+        {
+          "@id": "sample.ply"
+        }
+      ],
+      "mainEntity": [
+        {
+          "@id": "#points"
+        }
+      ]
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "acquisition.zip",
+      "@type": "File",
+      "name": "acquisition.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "175",
+      "hdm:roles": [
+        "capture"
+      ],
+      "sha256": "9c7181c175936b7dd1dda17d69b72292b88f82de2b8d9c95879c01ae95250d1a",
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "frame.json",
+      "@type": "File",
+      "name": "frame.json",
+      "encodingFormat": "application/json",
+      "contentSize": "161",
+      "hdm:roles": [
+        "calibration",
+        "documentation"
+      ],
+      "sha256": "6eb93258c2fe0f5181d934aef297ffa0cdbdbeded53b1b66b6abdec90f242ba6"
+    },
+    {
+      "@id": "sample.ply",
+      "@type": "File",
+      "name": "Three survey points",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": "157",
+      "hdm:roles": [
+        "geometry",
+        "derivative"
+      ],
+      "sha256": "5c76736cd149f8e164b48c1c59fe4a2be2e87edad1c693cf30224a825a830fef",
+      "dct:requires": [
+        {
+          "@id": "frame.json"
+        }
+      ]
+    },
+    {
+      "@id": "#example-terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "No license has been selected for the original teaching materials in this candidate."
+    },
+    {
+      "@id": "#grid",
+      "@type": "Thing",
+      "name": "Local survey grid"
+    },
+    {
+      "@id": "#points",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Documented point cloud",
+      "about": {
+        "@id": "#grid"
+      },
+      "mainEntity": {
+        "@id": "sample.ply"
+      },
+      "hasPart": [
+        {
+          "@id": "sample.ply"
+        },
+        {
+          "@id": "frame.json"
+        }
+      ],
+      "hdm:representationType": "survey"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Two architectural folios",
+      "description": "A single catalogue record with two separately identified teaching subjects and transcriptions credited to one editorial activity.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#example-terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "north.txt"
+        },
+        {
+          "@id": "south.txt"
+        }
+      ],
+      "mainEntity": [
+        {
+          "@id": "#north-reading"
+        },
+        {
+          "@id": "#south-reading"
+        }
+      ]
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "north.txt",
+      "@type": "File",
+      "name": "North elevation transcription",
+      "encodingFormat": "text/plain",
+      "contentSize": "31",
+      "hdm:roles": [
+        "transcript",
+        "delivery"
+      ],
+      "sha256": "ec954f33576d2b9b4998bcec2f1876e496948178e9076bbfc69056e8dd73ee0c"
+    },
+    {
+      "@id": "south.txt",
+      "@type": "File",
+      "name": "South elevation transcription",
+      "encodingFormat": "text/plain",
+      "contentSize": "38",
+      "hdm:roles": [
+        "transcript",
+        "delivery"
+      ],
+      "sha256": "5077b2c89abb328b0fa4c4ae6ca85f8690d633fa6c9a1d9684d6f9b99787cfa2"
+    },
+    {
+      "@id": "#editor",
+      "@type": "Organization",
+      "name": "Teaching collection editorial group"
+    },
+    {
+      "@id": "#example-terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "No license has been selected for the original teaching materials in this candidate."
+    },
+    {
+      "@id": "#north",
+      "@type": "Thing",
+      "name": "North elevation (invented folio)"
+    },
+    {
+      "@id": "#north-reading",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "North elevation transcription",
+      "about": {
+        "@id": "#north"
+      },
+      "mainEntity": {
+        "@id": "north.txt"
+      },
+      "hasPart": [
+        {
+          "@id": "north.txt"
+        }
+      ],
+      "hdm:representationType": "transcription"
+    },
+    {
+      "@id": "#south",
+      "@type": "Thing",
+      "name": "South elevation (invented folio)"
+    },
+    {
+      "@id": "#south-reading",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "South elevation transcription",
+      "about": {
+        "@id": "#south"
+      },
+      "mainEntity": {
+        "@id": "south.txt"
+      },
+      "hasPart": [
+        {
+          "@id": "south.txt"
+        }
+      ],
+      "hdm:representationType": "transcription"
+    },
+    {
+      "@id": "#transcription",
+      "@type": "prov:Activity",
+      "name": "Transcription of two teaching folios",
+      "prov:wasAssociatedWith": {
+        "@id": "#editor"
+      },
+      "prov:generated": [
+        {
+          "@id": "north.txt"
+        },
+        {
+          "@id": "south.txt"
+        }
+      ]
+    }
+  ]
+}

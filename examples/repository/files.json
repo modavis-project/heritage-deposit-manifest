@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "links": {
+    "self": "https://sandbox.zenodo.org/api/records/90000000000000000011/files"
+  },
+  "entries": [
+    {
+      "key": "north.txt",
+      "size": 31,
+      "checksum": "md5:3a4db9dcfc9728b3e62ed252ae2c6054",
+      "status": "completed",
+      "access": {
+        "hidden": false
+      }
+    },
+    {
+      "key": "ro-crate-metadata.json",
+      "size": 3749,
+      "checksum": "md5:44e0d7e4406bb8dd3cdad8a205df870f",
+      "status": "completed",
+      "access": {
+        "hidden": false
+      }
+    },
+    {
+      "key": "south.txt",
+      "size": 38,
+      "checksum": "md5:9be398463cdda9448973a24ef3cf621c",
+      "status": "completed",
+      "access": {
+        "hidden": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "format": "hdm-collection-lookup-vectors/1",
+  "profile": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/",
+  "cases": [
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:evidence",
+      "id": "A",
+      "expected": {
+        "selectedSha256": "8eeae6263baad16b85b80fe9f1325663074dee7dae2d6530545c390d5e56dfed",
+        "selectedBytes": 69
+      }
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:records",
+      "id": "A",
+      "expected": {
+        "selectedSha256": "80ab9c5065db6155d89038ad70f12518f6eecbd31d39645af1a3c37ef236c129",
+        "selectedBytes": 42
+      }
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:records",
+      "id": "A ",
+      "expected": {
+        "selectedSha256": "414f17129c38d248d0c39a9cd08f68e5c942f427bde86d37318c7c9414944f95",
+        "selectedBytes": 48
+      }
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:records",
+      "id": "a",
+      "expected": {
+        "selectedSha256": "c48cc7855a8e475bc62c09ef3ad16620174ed8256ec3ec163c743c27bb0798e6",
+        "selectedBytes": 50
+      }
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:records",
+      "id": "العود",
+      "expected": {
+        "selectedSha256": "616744c3d0a59a0a59d6b41c523891f5f78422ca4b0fd2f49b6c9c6c1887b102",
+        "selectedBytes": 47
+      }
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:records",
+      "id": "笙",
+      "expected": {
+        "selectedSha256": "4d455c0b73bc7e5b87bf7004a66353bde0eac88616ddd2e2cb3bc59e15ea0043",
+        "selectedBytes": 47
+      }
+    },
+    {
+      "deposit": "examples/collections/scan-series",
+      "index": "tiles.jsonl",
+      "namespace": "urn:example:survey:coast",
+      "id": "L02/غرب:1,0",
+      "expected": {
+        "selectedSha256": "7adee0c2bd3e4d394a8bf945a692bc45c0a3e4236d5db13a4314e056b045854d",
+        "selectedBytes": 268
+      }
+    },
+    {
+      "deposit": "examples/collections/scan-series",
+      "index": "tiles.jsonl",
+      "namespace": "urn:example:survey:coast",
+      "id": "L02/東:0,1",
+      "expected": {
+        "selectedSha256": "50e2f70b2ecd238df8b27c28c8d5e1c3125b16cac1ccd09dbd40eaee588ed391",
+        "selectedBytes": 268
+      }
+    },
+    {
+      "deposit": "examples/collections/scan-series",
+      "index": "tiles.jsonl",
+      "namespace": "urn:example:survey:north",
+      "id": "L02/É:0,0",
+      "expected": {
+        "selectedSha256": "2516755664f7d36bd3fd34eff0d3ff792b8fc48bd8bd6d8616b6672949616045",
+        "selectedBytes": 268
+      }
+    },
+    {
+      "deposit": "examples/collections/scan-series",
+      "index": "tiles.jsonl",
+      "namespace": "urn:example:survey:north",
+      "id": "L02/É:0,0",
+      "expected": {
+        "selectedSha256": "2cd271f6dd33c7a979cd90d414bfae1e33da7c5cc40dce6377d5192513b5bbda",
+        "selectedBytes": 268
+      }
+    },
+    {
+      "deposit": "examples/collections/scan-series",
+      "index": "tiles.jsonl",
+      "namespace": "urn:example:survey:north",
+      "id": "L02/東:0,1",
+      "expected": {
+        "selectedSha256": "e5947ac18f99a6fdcd200ee62d88c56fb12be5eff4c0fa16f3873cdc0e6ab281",
+        "selectedBytes": 268
+      }
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:evidence",
+      "id": "A ",
+      "expected": null
+    },
+    {
+      "deposit": "examples/collections/catalogue",
+      "index": "records.jsonl.gz",
+      "namespace": "urn:example:catalogue:records",
+      "id": " a",
+      "expected": null
+    },
+    {
+      "deposit": "examples/collections/scan-series",
+      "index": "tiles.jsonl",
+      "namespace": "urn:example:survey:coast",
+      "id": "L02/É:0,0",
+      "expected": null
+    }
+  ]
+}

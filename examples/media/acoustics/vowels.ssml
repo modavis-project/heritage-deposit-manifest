@@ -1,0 +1,5 @@
+<speak xmlns="http://www.w3.org/2001/10/synthesis" version="1.1" xml:lang="en-US">
+  <phoneme alphabet="ipa" ph="a">ah</phoneme><break time="100ms"/>
+  <phoneme alphabet="ipa" ph="i">ee</phoneme><break time="100ms"/>
+  <phoneme alphabet="ipa" ph="u">oo</phoneme>
+</speak>

@@ -1,0 +1,220 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Two recorded takes",
+      "description": "Two synthetic tones illustrate time alignment, captions and repeated filenames across carriers.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#example-terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "alignment.json"
+        },
+        {
+          "@id": "captions.vtt"
+        },
+        {
+          "@id": "take-A.zip"
+        },
+        {
+          "@id": "take-B.zip"
+        }
+      ],
+      "mainEntity": [
+        {
+          "@id": "#take-A"
+        },
+        {
+          "@id": "#take-B"
+        }
+      ]
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "alignment.json",
+      "@type": "File",
+      "name": "alignment.json",
+      "encodingFormat": "application/json",
+      "contentSize": "220",
+      "hdm:roles": [
+        "metadata",
+        "documentation"
+      ],
+      "sha256": "6bf5a149b1f5b93aa66ca58a2ff4a436df42c1a35256676851a5814d58332e64"
+    },
+    {
+      "@id": "captions.vtt",
+      "@type": "File",
+      "name": "captions.vtt",
+      "encodingFormat": "text/vtt",
+      "contentSize": "61",
+      "hdm:roles": [
+        "transcript",
+        "accessibility"
+      ],
+      "sha256": "85d481108a96fde2e1111db76d90357dc848356ad3f63d76f3e4b82878c7aa65"
+    },
+    {
+      "@id": "take-A.zip",
+      "@type": "File",
+      "name": "take-A.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8186",
+      "hdm:roles": [
+        "source-package"
+      ],
+      "sha256": "b8535159d007f011466c425eebdd5c3423d78132da716dbe158a32a13f756c3e",
+      "hdm:inventory": "complete",
+      "hasPart": [
+        {
+          "@id": "#take-A-audio"
+        }
+      ]
+    },
+    {
+      "@id": "#take-A-audio",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Reference tone A",
+      "encodingFormat": "audio/vnd.wave",
+      "contentSize": "8044",
+      "hdm:roles": [
+        "audio",
+        "delivery"
+      ],
+      "sha256": "8b94ec0c24aaa9b176103aa6eb6de5736f8418297af8b50d03c303f25608a236",
+      "hdm:memberPath": "audio/Ton + 01 #é.wav",
+      "isPartOf": {
+        "@id": "take-A.zip"
+      }
+    },
+    {
+      "@id": "take-B.zip",
+      "@type": "File",
+      "name": "take-B.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "8186",
+      "hdm:roles": [
+        "source-package"
+      ],
+      "sha256": "d4110a76430ea613a44e5964201f2cad4e3449c6e23a6b54240d6fba7c8e4fa4",
+      "hdm:inventory": "complete",
+      "hasPart": [
+        {
+          "@id": "#take-B-audio"
+        }
+      ]
+    },
+    {
+      "@id": "#take-B-audio",
+      "@type": [
+        "File",
+        "hdm:ArchiveMember"
+      ],
+      "name": "Reference tone B",
+      "encodingFormat": "audio/vnd.wave",
+      "contentSize": "8044",
+      "hdm:roles": [
+        "audio",
+        "delivery"
+      ],
+      "sha256": "33e57a1fc67e117ae38d6b569c100dfb7d1399412f4ef01bf7c638fcc9b586d9",
+      "hdm:memberPath": "audio/Ton + 01 #é.wav",
+      "isPartOf": {
+        "@id": "take-B.zip"
+      }
+    },
+    {
+      "@id": "#example-terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "No license has been selected for the original teaching materials in this candidate."
+    },
+    {
+      "@id": "#session",
+      "@type": "Event",
+      "name": "Demonstration recording session"
+    },
+    {
+      "@id": "#take-A",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Take A · 220 Hz",
+      "about": {
+        "@id": "#session"
+      },
+      "mainEntity": {
+        "@id": "#take-A-audio"
+      },
+      "hasPart": [
+        {
+          "@id": "#take-A-audio"
+        },
+        {
+          "@id": "alignment.json"
+        },
+        {
+          "@id": "captions.vtt"
+        }
+      ],
+      "hdm:representationType": "audio-access"
+    },
+    {
+      "@id": "#take-B",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Take B · 330 Hz",
+      "about": {
+        "@id": "#session"
+      },
+      "mainEntity": {
+        "@id": "#take-B-audio"
+      },
+      "hasPart": [
+        {
+          "@id": "#take-B-audio"
+        },
+        {
+          "@id": "alignment.json"
+        },
+        {
+          "@id": "captions.vtt"
+        }
+      ],
+      "hdm:representationType": "audio-access"
+    }
+  ]
+}

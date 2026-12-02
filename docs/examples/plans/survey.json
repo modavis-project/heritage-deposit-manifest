@@ -1,0 +1,76 @@
+{
+  "name": "Survey reference grid",
+  "description": "A teaching point cloud with local coordinates. Its capture package is preserved as an opaque original.",
+  "datePublished": "2026-12-02",
+  "license": "#example-terms",
+  "files": {
+    "sample.ply": {
+      "name": "Three survey points",
+      "roles": [
+        "geometry",
+        "derivative"
+      ],
+      "mediaType": "application/octet-stream",
+      "requires": [
+        "frame.json"
+      ]
+    },
+    "frame.json": {
+      "roles": [
+        "calibration",
+        "documentation"
+      ]
+    },
+    "acquisition.zip": {
+      "roles": [
+        "capture"
+      ],
+      "inventory": "opaque"
+    }
+  },
+  "metadata": {
+    "root": {
+      "mainEntity": [
+        {
+          "@id": "#points"
+        }
+      ]
+    },
+    "entities": [
+      {
+        "@id": "#grid",
+        "@type": "Thing",
+        "name": "Local survey grid"
+      },
+      {
+        "@id": "#points",
+        "@type": [
+          "CreativeWork",
+          "hdm:Representation"
+        ],
+        "name": "Documented point cloud",
+        "about": {
+          "@id": "#grid"
+        },
+        "mainEntity": {
+          "@id": "sample.ply"
+        },
+        "hasPart": [
+          {
+            "@id": "sample.ply"
+          },
+          {
+            "@id": "frame.json"
+          }
+        ],
+        "hdm:representationType": "survey"
+      },
+      {
+        "@id": "#example-terms",
+        "@type": "CreativeWork",
+        "name": "Reuse terms pending",
+        "description": "No license has been selected for the original teaching materials in this candidate."
+      }
+    ]
+  }
+}

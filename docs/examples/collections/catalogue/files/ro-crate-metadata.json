@@ -1,0 +1,124 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Teaching collection of music catalogue entries",
+      "description": "Five synthetic catalogue records and one evidence row in two shared JSONL blocks.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "catalogue%20blocks.zip"
+        },
+        {
+          "@id": "records.jsonl.gz"
+        }
+      ],
+      "mainEntity": {
+        "@id": "#catalogue-view"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "catalogue%20blocks.zip",
+      "@type": "File",
+      "name": "catalogue blocks.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "567",
+      "hdm:roles": [
+        "source-package"
+      ],
+      "sha256": "cb778dfbc2540df28f3298690e8035cc6d0cf61ab0b87eac2a5dffcfb43ca7fe",
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "records.jsonl.gz",
+      "@type": "File",
+      "name": "Catalogue records and evidence",
+      "encodingFormat": "application/gzip",
+      "contentSize": "2192",
+      "hdm:roles": [
+        "metadata",
+        "collection-index"
+      ],
+      "sha256": "13cc5b0cdbdd3d19e0328354375eef091b6d8f03ea0ec52d02622ccc63bba76a",
+      "about": [
+        {
+          "@id": "catalogue%20blocks.zip"
+        }
+      ],
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/"
+      }
+    },
+    {
+      "@id": "#catalogue-view",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Catalogue records and evidence",
+      "about": {
+        "@id": "#collection"
+      },
+      "mainEntity": {
+        "@id": "records.jsonl.gz"
+      },
+      "hdm:representationType": "indexed-collection",
+      "hasPart": [
+        {
+          "@id": "records.jsonl.gz"
+        },
+        {
+          "@id": "catalogue%20blocks.zip"
+        }
+      ]
+    },
+    {
+      "@id": "#collection",
+      "@type": "CreativeWork",
+      "name": "Teaching collection of music catalogue entries"
+    },
+    {
+      "@id": "#terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending",
+      "description": "Original synthetic demonstration material. No reuse licence has been selected."
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/collection-index/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Collection Index"
+    }
+  ]
+}

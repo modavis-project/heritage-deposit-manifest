@@ -1,0 +1,40 @@
+{
+  "host": "sandbox.zenodo.org",
+  "observedAt": null,
+  "observationSource": "unknown",
+  "recordId": "90000000000000000011",
+  "versionDoi": null,
+  "conceptId": "90000000000000000010",
+  "conceptDoi": null,
+  "access": "public",
+  "files": {
+    "north.txt": {
+      "size": 31,
+      "checksums": {
+        "md5": "3a4db9dcfc9728b3e62ed252ae2c6054"
+      },
+      "access": "public",
+      "status": "completed",
+      "mediaType": null
+    },
+    "ro-crate-metadata.json": {
+      "size": 3749,
+      "checksums": {
+        "md5": "44e0d7e4406bb8dd3cdad8a205df870f"
+      },
+      "access": "public",
+      "status": "completed",
+      "mediaType": null
+    },
+    "south.txt": {
+      "size": 38,
+      "checksums": {
+        "md5": "9be398463cdda9448973a24ef3cf621c"
+      },
+      "access": "public",
+      "status": "completed",
+      "mediaType": null
+    }
+  },
+  "complete": true
+}

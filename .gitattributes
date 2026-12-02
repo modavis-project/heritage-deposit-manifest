@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.zip binary
+/examples/** -text
+/docs/examples/**/files/** -text
+/src/chrfm/resources/ro-crate-1.3-context.jsonld -text
+# The final TSV column may be empty; retain upstream license text verbatim.
+/readers/go/ucd/path-equivalence.tsv whitespace=-blank-at-eol
+/LICENSES/*-OFL.txt -text whitespace=-trailing-space
+/docs/licenses/*-OFL.txt -text whitespace=-trailing-space
+# The FAT12 sector data and its extracted text file retain the original DOS line ending.
+/examples/media/acoustics/label.txt whitespace=cr-at-eol
+/docs/examples/media/acoustics/files/label.txt whitespace=cr-at-eol

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit profile · Heritage Deposit Manifest</title><link rel="stylesheet" href="../assets/site.css"><link rel="describedby" type="application/ld+json" href="ro-crate-metadata.json"></head>
+<body><header><div class="row"><a class="mast" href="../index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="../1.0/index.html">Specification</a><a href="../tutorial.html">Implement</a><a href="../index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="heritage-deposit-manifest">Heritage Deposit Manifest</h1>
+<p><strong>Version 1.0.0 · 2 December 2026</strong></p>
+<p>HDM describes the files deposited with a particular cultural heritage record, the heritage subjects and renditions those files represent, and where each file can be obtained. It covers both loose files and regular members inside a transport ZIP. For example, a museum can identify the OBJ for a particular object, its material library and the relevant texture in a deposit containing models of several objects.</p>
+<p>Heritage Deposit Manifest 1.0.0 is an application profile of RO-Crate 1.3. Its profile IRI is <code>https://modavis-project.github.io/heritage-deposit-manifest/1.0/</code>. The <code>hdm</code> prefix identifies terms in <code>https://modavis-project.github.io/heritage-deposit-manifest/vocab/#</code>. During the private release, use the bundled context, schema and vocabulary to resolve these identifiers locally. <a href="ro-crate-metadata.json">Machine-readable Profile Crate</a> · <a href="../vocab/">Vocabulary</a> · <a href="schema.json">JSON Schema</a> · <a href="context.jsonld">JSON-LD context</a> · <a href="shapes.ttl">SHACL</a></p>
+<p>The <a href="../index.html#examples">example catalogue</a> provides ten complete deposits as downloadable ZIPs, rendered landing pages and individual root descriptors. The <a href="../examples/vessel/deposit.zip">vessel deposit</a> includes the entry mesh, its material dependency and the texture bytes at their declared locations.</p>
+<h2 id="1-conformance-and-scope">1. Conformance and scope</h2>
+<p>Uppercase MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have their BCP 14 meanings. This document defines the canonical writer form, its graph semantics and the contract with the deposited bytes. The JSON Schema describes the writer form. The context assigns RDF meanings. SHACL supplies executable checks on a subset of the graph rules. Coverage, filesystem safety and byte verification require access to the package. Report a conflict between these materials against the affected version. <a href="https://www.rfc-editor.org/rfc/rfc8174.html">BCP 14</a> · <a href="https://w3id.org/ro/crate/1.3">RO-Crate 1.3</a> · <a href="https://json-schema.org/draft/2020-12">JSON Schema 2020-12</a> · <a href="https://www.w3.org/TR/shacl/">SHACL</a></p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure valid</td>
+<td>Valid UTF-8 JSON with unique object keys, the pinned contexts, the supported profile identity, the prescribed writer fields and valid calendar dates. Validators MUST enable date and date-time format assertions.</td>
+</tr>
+<tr>
+<td>Graph valid</td>
+<td>Structure valid, plus unique entity and asset locations, resolved and correctly typed local relationships, reciprocal archive membership, and valid representation entry points. A SHACL pass alone does not establish this claim.</td>
+</tr>
+<tr>
+<td>Package verified</td>
+<td>Graph valid, plus reconciliation of every deposited file and declared complete ZIP with the inventory. Sizes and digests MUST match bytes read from the package. Report the scope of any supplementary checksum verification.</td>
+</tr>
+<tr>
+<td>Remote access observed</td>
+<td>An observation records the repository, exact version, locator, time, access scope and tested capability. It does not establish package verification, authorization for other users or future availability.</td>
+</tr>
+</tbody>
+</table>
+<p>A publisher claiming conformance for a deposit MUST produce a graph-valid manifest and verify the corresponding bytes before release. A reader with only the document MAY report structure or graph validity and MUST qualify its result accordingly. The repository adapter MAY record a trusted inventory or upload receipt as separate evidence. Hashes establish fixity relative to a trusted manifest; source authenticity requires an independent trust decision.</p>
+<p>A loose file and a complete transport ZIP are supported by the required writer. A publisher MAY preserve an application-native compound file, an encrypted original, a nested archive or an unsupported container as one bitstream. This gives no claim about that bitstream's internal membership. Where independent member discovery is required, use a supported, verifiable carrier and retain any separately required original. Do not silently downgrade an explicitly requested complete inventory to an opaque one.</p>
+<h2 id="2-envelope-and-record-identity">2. Envelope and record identity</h2>
+<p>The deposit MUST contain exactly one UTF-8 file named <code>ro-crate-metadata.json</code> in its top level. Its JSON object has exactly two keys: <code>@context</code> and <code>@graph</code>. Arrays of references are unordered unless an extension explicitly encodes ordered information. Writers SHOULD use a deterministic order for reproducible output. Readers MUST use identifiers rather than graph positions. JSON strings carry byte counts so large numbers survive interoperation with systems using IEEE 754 numbers.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: [
+    &quot;https://w3id.org/ro/crate/1.3/context&quot;,
+    &quot;https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld&quot;
+  ],
+  &quot;@graph&quot;: [
+    {
+      &quot;@id&quot;: &quot;ro-crate-metadata.json&quot;,
+      &quot;@type&quot;: &quot;CreativeWork&quot;,
+      &quot;about&quot;: {&quot;@id&quot;: &quot;./&quot;},
+      &quot;conformsTo&quot;: {&quot;@id&quot;: &quot;https://w3id.org/ro/crate/1.3&quot;}
+    }
+  ]
+}
+</code></pre>
+<p>This excerpt shows the <strong>descriptor only</strong>. A complete graph also contains exactly one root Dataset, one profile declaration and the record's license/terms entity. The following rules apply.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Mandatory writer form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descriptor</td>
+<td>The node in the excerpt above. Its <code>conformsTo</code> identifies the base RO-Crate specification. It MUST NOT list or hash its own bytes. An implementation MAY retain its SHA-256 outside the package in a verification receipt.</td>
+</tr>
+<tr>
+<td>Root</td>
+<td><code>@id: "./"</code>, <code>@type: "Dataset"</code>, <code>name</code>, <code>description</code>, <code>datePublished</code>, a single <code>license</code> reference, <code>hasPart</code> and a single <code>conformsTo</code> reference to the HDM profile. Its <code>hasPart</code> is an array listing every other physical top-level file exactly once. It MAY be empty.</td>
+</tr>
+<tr>
+<td>Profile declaration</td>
+<td><code>@id</code> equal to the exact versioned profile IRI, <code>@type: ["CreativeWork","Profile"]</code>, and <code>name</code>.</td>
+</tr>
+<tr>
+<td>License or terms</td>
+<td>The root points to a described legal instrument or a described resource giving applicable terms, including a deposited license file. When the rights holder specifies contact terms, represent those terms. Writers MUST NOT manufacture an open license or grant.</td>
+</tr>
+</tbody>
+</table>
+<p>A date MUST be <code>YYYY-MM-DD</code> or an RFC 3339 timestamp with uppercase <code>T</code>, seconds and an explicit <code>Z</code> or numeric offset. Preserve the precision supplied by the source. A date without a time MUST NOT acquire an invented midnight timestamp. <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC 3339</a></p>
+<p>The root identifies this package snapshot. A publisher SHOULD include the record-version PID and landing URL when known. A concept DOI or version family belongs in a separate contextual reference, e.g. <code>dct:isVersionOf</code>. A package can be prepared offline, before a DOI or repository ID exists. Local graph identifiers beginning with <code>#</code> resolve relative to the document base. A processor MUST check unique entity identities after resolving each ID against one logical document base. Compare the resolved IRIs of references as well as definitions. A consumer that knows the logical location MUST supply its absolute document IRI ending in <code>/ro-crate-metadata.json</code>, with no query or fragment. Resolve a repository API content URL to that logical location before validation. With no deployment binding, the reference tools use the fixed offline base <code>https://package.invalid/ro-crate-metadata.json</code>; this establishes no public hosting claim. Bind and recheck when a real base becomes known. Entity IDs MUST use their canonical deposited file ID, a fragment or an absolute IRI. Compact IRIs in <code>@id</code> and absolute aliases of local entities are forbidden. For example, <code>#take</code> and the absolute document URL followed by <code>#take</code> cannot define or refer to the same node under different spellings. A file locator contains the actual deposited name and, where applicable, the archive member path. Neither a fragment, a bare checksum nor a concept DOI supplies that locator.</p>
+<p>The two <code>@context</code> entries above, in that order, are the only permitted context declarations. Readers SHOULD pin trusted copies. A graph MUST NOT supply nested contexts or redefine base IRIs. Extensions MAY use terms mapped by the pinned contexts, or properties and types expressed as absolute IRIs. Writers MUST use the prescribed spellings for profile fields, and MUST NOT provide aliases, even as the only spelling of a prescribed property, or multiple property names that expand to the same IRI on a node. Use <code>dct:requires</code> in the canonical JSON for its Dublin Core property. Full predicate IRIs remain equivalent in an independently expanded RDF graph. Use only <code>@id</code> and <code>@type</code> as JSON-LD keywords inside this compacted graph. Node references use objects of the form <code>{"@id":"…"}</code>. Each locally referenced fragment MUST resolve to one described entity. <a href="https://www.researchobject.org/ro-crate/specification/1.3/profiles.html">RO-Crate profile declarations</a></p>
+<h2 id="3-files-names-and-fixity">3. Files, names and fixity</h2>
+<p>Every physical payload file MUST have <code>@type: "File"</code>. For a raw deposit key, its <code>@id</code> MUST be the canonical URI encoding of that <strong>single segment</strong>. Encode the UTF-8 bytes with uppercase hexadecimal escapes and leave only ASCII letters, digits, hyphen, period, underscore and tilde unescaped. The <code>name</code> field is a human label and need not equal the original filename. A key literally named <code>A%2B.zip</code> has the ID <code>A%252B.zip</code>; the key <code>A+.zip</code> has the ID <code>A%2B.zip</code>. Percent-decode a physical ID once when looking up a raw key.</p>
+<p>Both physical files and archive members require all of the following.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Nonempty human-readable label.</td>
+</tr>
+<tr>
+<td><code>encodingFormat</code></td>
+<td>Lowercase media type in <code>type/subtype</code> form, without parameters. Prefer a registered and evidenced type, e.g. <code>model/gltf-binary</code>; use <code>application/octet-stream</code> for unidentified bytes. Track format-specific versions and evidence separately when available.</td>
+</tr>
+<tr>
+<td><code>contentSize</code></td>
+<td>Nonnegative decimal integer in a string. Zero is <code>"0"</code>. Leading zeros are forbidden. This is the size of the actual deposited file or the uncompressed regular member.</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>SHA-256 of those same bytes, in 64 lowercase hexadecimal characters. For a carrier hash the <strong>whole archive</strong>, including archive metadata. For a member hash only its uncompressed payload.</td>
+</tr>
+<tr>
+<td><code>hdm:roles</code></td>
+<td>A nonempty array of distinct role codes. A file can be both a derivative and a delivery copy. Preserve meaningful multiple roles. <code>other</code> is appropriate when a more specific role is unknown.</td>
+</tr>
+</tbody>
+</table>
+<p>Supplementary <code>hdm:hashes</code> is an array of objects containing <code>hdm:algorithm</code> and <code>hdm:value</code>, computed over the same byte stream. Lowercase hexadecimal is used for MD5 and SHA families. Each supplementary algorithm may appear once. An additional SHA-256 MUST equal <code>sha256</code>. A conflict is an error. MD5 alone does not satisfy this profile. A verifier MUST disclose or reject unsupported supplementary algorithms if a caller requests their verification. <a href="https://www.iana.org/assignments/media-types/">IANA media types</a></p>
+<p>Role and representation-type codes are strings. An unprefixed code uses lowercase ASCII letters, digits and internal hyphen separators, e.g. <code>3d-access</code>. A qualified code uses a prefix declared in the pinned contexts, or an absolute HTTPS IRI. Qualified codes in these fields are literal identifiers; no term lookup or fetch is implied. Authors SHOULD publish definitions for exchanged institutional codes.</p>
+<table>
+<thead>
+<tr>
+<th>Recommended file roles</th>
+<th>Intended use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code>, <code>source-package</code>, <code>capture</code></td>
+<td>Supplied input, packaged source, or sensor/field acquisition.</td>
+</tr>
+<tr>
+<td><code>master</code>, <code>preservation</code>, <code>preservation-master</code></td>
+<td>Master or designated preservation copy.</td>
+</tr>
+<tr>
+<td><code>derivative</code>, <code>delivery</code>, <code>access-copy</code>, <code>thumbnail</code></td>
+<td>Transformed version, distributed rendition, access copy, or representative image. A thumbnail MUST be an image.</td>
+</tr>
+<tr>
+<td><code>geometry</code>, <code>material</code>, <code>texture</code>, <code>calibration</code></td>
+<td>Geometric data, material assignment, surface imagery, or acquisition/calibration evidence.</td>
+</tr>
+<tr>
+<td><code>transcript</code>, <code>metadata</code>, <code>paradata</code>, <code>documentation</code>, <code>other</code></td>
+<td>Transcript, descriptive data, processing/interpretation rationale, supporting documentation, or unspecified function.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="transport-archives">Transport archives</h3>
+<p>A physical file with <code>encodingFormat: "application/zip"</code> MUST carry <code>hdm:inventory</code>. Use <code>"complete"</code> with an array <code>hasPart</code> naming <strong>every regular member exactly once</strong>, including when there are zero members. Use <code>"opaque"</code> without <code>hasPart</code> to describe only the carrier. An opaque annotation is also available for other carrier formats. Complete inventories require a top-level ZIP. Format-native compounds such as DOCX, USDZ, GLB and GeoPackage MAY be treated as single files with their own media types. A representation dependency still needs recording when, for example, a GLB references an external texture.</p>
+<p>A member MUST use a document-unique fragment and <code>@type: ["File","hdm:ArchiveMember"]</code>. It has exactly one <code>isPartOf</code> reference to its physical carrier and a string <code>hdm:memberPath</code> with the exact decoded name in that carrier. The carrier MUST list it. Per RO-Crate, the fragment identifies a contextual File. It does not assert that a sibling file exists when the package is unpacked. <a href="https://www.researchobject.org/ro-crate/specification/1.3/data-entities.html">RO-Crate file entities</a></p>
+<p>A decoded member path is relative, slash-separated and case-sensitive. Spaces, Unicode characters, percent signs, plus signs and number signs are literal. A reader MUST NOT interpret encoded-looking text in a raw archive name as a URL. Directory entries belong to the carrier structure and MUST NOT appear as payload members. Reject duplicates, dot segments, empty segments, absolute paths, drive prefixes, backslashes, controls, symlinks, special files, file/directory conflicts and collisions after NFC/case folding that prevent safe portable resolution. Preserve original spelling for successful lookups. A reader MUST reject an unsafe or ambiguously encoded name before any extraction. Restrict resource consumption when inspecting compressed content. Keep an unsupported or uninspectable carrier opaque if the deposit policy permits it.</p>
+<h2 id="4-objects-representations-and-dependencies">4. Objects, representations and dependencies</h2>
+<p>A local object, place, event or performance has a contextual identifier and an evidenced type, e.g. <code>Thing</code>, <code>Place</code> or <code>Event</code>. The physical subject and its digital representations have separate identities. A package MAY contain multiple subjects and any number of renditions. Each representation MUST have the following form.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@type</code>, <code>name</code></td>
+<td>Exactly <code>["CreativeWork","hdm:Representation"]</code> and a readable name.</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>One reference to a described subject.</td>
+</tr>
+<tr>
+<td><code>hdm:representationType</code></td>
+<td>Purpose or kind of rendition, for example <code>3d-master</code>, <code>3d-access</code>, <code>iiif-presentation</code>, <code>mets-mods</code>, <code>audio-master</code> or <code>oral-history-transcript</code>.</td>
+</tr>
+<tr>
+<td><code>mainEntity</code></td>
+<td>One reference to a physical file or archive member serving as entry point.</td>
+</tr>
+<tr>
+<td><code>hasPart</code></td>
+<td>Nonempty array of distinct deposited assets in this rendition, including its entry asset.</td>
+</tr>
+<tr>
+<td><code>thumbnail</code></td>
+<td>Optional single reference to a deposited image.</td>
+</tr>
+<tr>
+<td><code>mainEntityOfPage</code></td>
+<td>Optional single reference to a described contextual <code>WebPage</code> at an absolute HTTP(S) URL. The referenced page presents this particular rendition as its main entity.</td>
+</tr>
+</tbody>
+</table>
+<p>A root <code>mainEntity</code> can reference one or more primary representations. Consumers can discover the rest by their type and <code>about</code>. A file MAY list mandatory supporting assets as an array of distinct <code>dct:requires</code> references to other deposited assets. A node MUST NOT require itself. Traverse dependencies with a visited set. Archive membership, representation membership, derivation and a rendering dependency express different facts.</p>
+<p>A consumer can select a particular rendition by its graph <code>@id</code> or by matching its subject and representation type. A rendered index SHOULD offer a link or stable HTML anchor for each rendition. Follow <code>mainEntityOfPage</code> for its human-facing page and <code>mainEntity</code> for its deposited entry asset. For example, an access model may point to a museum viewer as <code>mainEntityOfPage: {"@id":"https://museum.example/objects/24/model"}</code> and to its own GLB as <code>mainEntity</code>. Include a <code>WebPage</code> node for the viewer. A general record landing page can use <code>url</code> on the root. A representation may have a general <code>url</code>, but only <code>mainEntityOfPage</code> makes the more specific presentation assertion. An IIIF service endpoint belongs in a contextual service node or the deposited IIIF sidecar; its URL never establishes the existence of a deposited entry file. Readers should display the publisher’s external URL as a link and should verify viewer capabilities separately. <a href="https://schema.org/mainEntityOfPage">schema.org mainEntityOfPage</a></p>
+<p>For a textured scan, a representation can name the OBJ as its entry point and include its MTL and PNG. The OBJ requires the MTL; the MTL requires the PNG. For a recorded performance the preservation master and an access video can share a subject, while each rendition retains its own entry file and rights. A transcript, motion stream and calibration sidecar can record the time base and offset. For a measured monument and a hypothetical reconstruction, preserve acquisition evidence, spatial reference system, units, transformations and interpretation rationale as appropriate to the represented assets. An external tiling or IIIF service can be linked contextually; its external resources MUST NOT be counted as deposited files. A classic schema.org <code>Dataset</code> at an absolute IRI would be an RO-Crate data entity: use a <code>CreativeWork</code> or <code>WebPage</code> for the external landing page, or a contextual <code>Dataset</code> with a fragment ID and an external <code>identifier</code>. <a href="https://3dhm.openpreservation.org/">E-ARK 3D Heritage Model Data</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">glTF 2.0</a></p>
+<h2 id="5-rights-provenance-and-changes-across-versions">5. Rights, provenance and changes across versions</h2>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access, rights and consent</td>
+<td>Set legal reuse terms with <code>license</code>. Use <code>dct:accessRights</code>, <code>usageInfo</code>, <code>copyrightNotice</code>, <code>creditText</code> and <code>hdm:rightsStatement</code> when needed. A <code>hdm:RightsStatement</code> MUST give at least a license, access description, usage condition, credit, copyright notice or description. Keep an institution's use policies and participant consent at their applicable scopes. Current repository permissions govern retrieval.</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>A <code>prov:Activity</code> may reference <code>prov:used</code>, <code>prov:generated</code> and <code>prov:wasAssociatedWith</code>. <code>isBasedOn</code> expresses broad derivation. A production tool, source capture and responsible organization may be described separately. <code>hdm:humanReviewStatus</code>, <code>hdm:reviewer</code> and <code>hdm:confidence</code> can describe a review. All are optional. A confidence value in [0,1] needs an interpreted measure and does not establish independent verification.</td>
+</tr>
+<tr>
+<td>Versioning</td>
+<td>A single package snapshot MAY carry <code>version</code>, <code>hdm:versionSequence</code>, <code>hdm:versionStatus</code>, <code>hdm:manifestRevision</code>, <code>hdm:changeType</code> and <code>hdm:changeSummary</code>. Use <code>prov:wasRevisionOf</code> for a predecessor, <code>prov:specializationOf</code> for continuity of a logical entity, and <code>dct:replaces</code> or <code>dct:isReplacedBy</code> for supersession. <code>hdm:isLatestVersion</code> MUST be accompanied by <code>hdm:observedAt</code> and describes only that observation. Changes affecting fixity require a rebuilt inventory and renewed verification even if a repository retained its version identifier.</td>
+</tr>
+<tr>
+<td>Signatures</td>
+<td>An optional <code>hdm:SignatureObservation</code> describes a reported verification outcome with target <code>hdm:appliesTo</code>, <code>hdm:signatureType</code>, <code>hdm:verificationStatus</code>, <code>hdm:observedAt</code> and verifier <code>creator</code>. A consumer MUST NOT treat the source's status as its own cryptographic result. A detached receipt needs to identify the serialization and bytes signed. Avoid signing an inventory that contains its own signature's digest.</td>
+</tr>
+</tbody>
+</table>
+<p>Legacy manifests can express useful facts across all four areas. Migration SHOULD preserve corroborated roles, legal notices, versions, human review and sidecars without implying new evidence. A public URL, a reported checksum, a synthetic subject or a missing resource cannot be silently promoted to an independently verified asset. Private intake can retain unmatched legacy content without publishing it. <a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">DCMI terms</a> · <a href="https://www.w3.org/TR/prov-o/">PROV-O</a></p>
+<h2 id="6-repository-delivery">6. Repository delivery</h2>
+<p>Discovery starts with the exact record version and the file listing supplied by its repository, or with a local directory. Look for the exact root filename. Use the actual top-level keys; an API URL ending in <code>/content</code> is not a suitable base for deriving sibling URLs. A resolver MAY derive repository-specific routes, but canonical identities, declared checksums and offline archive paths MUST remain usable without those routes.</p>
+<p>For a public Zenodo ZIP, a supported route may expose <code>/records/{version-record-id}/files/{archive-key}/container/{member-path}</code>. The companion <code>/preview/</code> route serves a browser page. Obtain the raw archive key from the trusted listing. Percent-encode each raw URI path component once, maintaining the member path separators. Confirm download, browser preview, CORS and byte-range capabilities separately. Where authorized member access is unavailable, present the permitted archive download plus exact internal path and checksums. A redirect, a cached permission or a manifest-provided URL MUST NOT bypass the repository's current access policy. Credentials or expiring download tokens MUST NOT enter publicly distributed manifests.</p>
+<p>A producer MUST reconcile the final staged/remote file list before publication, including uploaded and inherited version files, policy-approved generated derivatives and sidecars. Place the index in the deposit's own visibility scope. Keep restricted filenames, exact sensitive locations, credentials, personal metadata or participant consent documents outside public indexes where disclosure is unauthorized. A resolver or validator MUST NOT automatically fetch arbitrary extension IRIs or submit/publish repository records. <a href="https://help.zenodo.org/docs/deposit/about-records/">Zenodo records</a></p>
+<h2 id="7-implementing-the-profile">7. Implementing the profile</h2>
+<p>The <a href="schema.json">JSON Schema</a> and <a href="shapes.ttl">SHACL shapes</a> can be used independently of WebHDP. Pin both contexts when validating RDF offline, preserve a meaningful document base, require an actual focus root and match assertions to the supported profile version. For scale, index node IDs, paths and reference targets by key. Stream payload bytes once per verification pass and bound decompression resources. Compare remote capability observations with the origin and visibility context in which they were obtained.</p>
+<p>The <a href="ro-crate-metadata.json">machine-readable Profile Crate</a> describes this <strong>specification</strong> using the base RO-Crate profile conventions. Deposit examples instead declare HDM conformance on their root Dataset. Before registration, the versioned profile IRI must resolve publicly to this specification, its Profile Crate and its validation artifacts. The maintainers should publish a cited, licensed version, run independent producer/consumer tests and document the review outcome. A published spec, persistent identifier, catalog entry and external endorsement are distinct events. <a href="https://www.researchobject.org/ro-crate/profiles">RO-Crate profile registration</a></p>
+<p>Licensing for the original HDM specification, vocabulary and implementation remains undetermined. This review package grants no reuse license for those materials. External standards, contexts and other third-party components retain their applicable notices and licenses.</p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="../governance.html">Governance</a> <a href="../credits.html">Licenses and credits</a></div></div></footer></body></html>

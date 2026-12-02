@@ -1,0 +1,5 @@
+{"namespace":"urn:example:survey:coast","id":"L02/غرب:1,0","carrier":"coastal + west.zip","member":"tiles/L02/1,0.png","memberBytes":"268","memberSha256":"7adee0c2bd3e4d394a8bf945a692bc45c0a3e4236d5db13a4314e056b045854d"}
+{"namespace":"urn:example:survey:coast","id":"L02/東:0,1","carrier":"coastal + west.zip","member":"tiles/L02/0,1.png","memberBytes":"268","memberSha256":"50e2f70b2ecd238df8b27c28c8d5e1c3125b16cac1ccd09dbd40eaee588ed391"}
+{"namespace":"urn:example:survey:north","id":"L02/É:0,0","carrier":"north #2.zip","member":"tiles/L02/2,0.png","memberBytes":"268","memberSha256":"2516755664f7d36bd3fd34eff0d3ff792b8fc48bd8bd6d8616b6672949616045"}
+{"namespace":"urn:example:survey:north","id":"L02/É:0,0","carrier":"north #2.zip","member":"tiles/L02/0,0.png","memberBytes":"268","memberSha256":"2cd271f6dd33c7a979cd90d414bfae1e33da7c5cc40dce6377d5192513b5bbda"}
+{"namespace":"urn:example:survey:north","id":"L02/東:0,1","carrier":"north #2.zip","member":"tiles/L02/0,1.png","memberBytes":"268","memberSha256":"e5947ac18f99a6fdcd200ee62d88c56fb12be5eff4c0fa16f3873cdc0e6ab281"}

@@ -1,0 +1,486 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Acoustic and carrier study",
+      "description": "Synthetic examples of disc transfer, acoustic response, phonetic transcription, speech synthesis and digital storage media.",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#terms"
+      },
+      "conformsTo": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "hasPart": [
+        {
+          "@id": "carrier.img"
+        },
+        {
+          "@id": "label.txt"
+        },
+        {
+          "@id": "response-axes.json"
+        },
+        {
+          "@id": "response.wav"
+        },
+        {
+          "@id": "side-a-transfer.json"
+        },
+        {
+          "@id": "side-a.wav"
+        },
+        {
+          "@id": "speech-recipe.json"
+        },
+        {
+          "@id": "vowel_renderer.py"
+        },
+        {
+          "@id": "vowels.ssml"
+        },
+        {
+          "@id": "vowels.vtt"
+        },
+        {
+          "@id": "vowels.wav"
+        }
+      ],
+      "mainEntity": {
+        "@id": "#side"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Heritage Deposit Manifest 2.0 RC1"
+    },
+    {
+      "@id": "carrier.img",
+      "@type": "File",
+      "name": "carrier.img",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": "65536",
+      "hdm:roles": [
+        "disk-image"
+      ],
+      "sha256": "4126f9b5c35575c8cea1498e77e0df6983d5eb8ea8b60033ad12699a4679b93f",
+      "description": "Sector image of the synthetic 128-sector FAT12 volume.",
+      "hdm:inventory": "opaque"
+    },
+    {
+      "@id": "label.txt",
+      "@type": "File",
+      "name": "label.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": "45",
+      "hdm:roles": [
+        "logical-extraction"
+      ],
+      "sha256": "df2d8561182251c9d9b03e21f828cc6e96908cf37367a0419c0203da812d7c53",
+      "prov:wasDerivedFrom": {
+        "@id": "carrier.img"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "#extract"
+      }
+    },
+    {
+      "@id": "response-axes.json",
+      "@type": "File",
+      "name": "response-axes.json",
+      "encodingFormat": "application/json",
+      "contentSize": "704",
+      "hdm:roles": [
+        "calibration",
+        "metadata"
+      ],
+      "sha256": "f6ba145a769a8354861a6c8fb6d5df4fe9293fe0785c036ca941eae5f4020f8a"
+    },
+    {
+      "@id": "response.wav",
+      "@type": "File",
+      "name": "response.wav",
+      "encodingFormat": "audio/vnd.wave",
+      "contentSize": "556",
+      "hdm:roles": [
+        "impulse-response"
+      ],
+      "sha256": "7f6471d593e2e4ea29ae5f3b0470bed98a31e5887001b766cd9045fa25b1ea24",
+      "dct:requires": [
+        {
+          "@id": "response-axes.json"
+        }
+      ]
+    },
+    {
+      "@id": "side-a-transfer.json",
+      "@type": "File",
+      "name": "side-a-transfer.json",
+      "encodingFormat": "application/json",
+      "contentSize": "398",
+      "hdm:roles": [
+        "documentation"
+      ],
+      "sha256": "eba6ddceb49d33482dcc2798c61b25ff1a97d8e17f34a707e7b6336e5b6207ff"
+    },
+    {
+      "@id": "side-a.wav",
+      "@type": "File",
+      "name": "side-a.wav",
+      "encodingFormat": "audio/vnd.wave",
+      "contentSize": "6444",
+      "hdm:roles": [
+        "audio",
+        "transfer"
+      ],
+      "sha256": "7c676c384dd1b35e9c0f6f5249196da0b059f1640a4816bf10aa5ff25faa396d",
+      "prov:wasGeneratedBy": {
+        "@id": "#transfer"
+      },
+      "duration": "PT0.4S"
+    },
+    {
+      "@id": "speech-recipe.json",
+      "@type": "File",
+      "name": "speech-recipe.json",
+      "encodingFormat": "application/json",
+      "contentSize": "458",
+      "hdm:roles": [
+        "documentation",
+        "settings"
+      ],
+      "sha256": "d2bf77353bda68807300b42a33c5eb7d73da50174c797722f21a1ec309c30bb7"
+    },
+    {
+      "@id": "vowel_renderer.py",
+      "@type": "File",
+      "name": "vowel_renderer.py",
+      "encodingFormat": "text/plain",
+      "contentSize": "2027",
+      "hdm:roles": [
+        "software-source"
+      ],
+      "sha256": "ffaf4f6637479055ec6dad368ea284b783bd4a9cec747ce6fa5c5740a191c494"
+    },
+    {
+      "@id": "vowels.ssml",
+      "@type": "File",
+      "name": "vowels.ssml",
+      "encodingFormat": "application/ssml+xml",
+      "contentSize": "272",
+      "hdm:roles": [
+        "synthesis-input"
+      ],
+      "sha256": "12df6d2beead17e410fc259718207995638f5ece9d520401ff76dcea10959828",
+      "inLanguage": "en-US",
+      "conformsTo": {
+        "@id": "https://www.w3.org/TR/speech-synthesis11/"
+      }
+    },
+    {
+      "@id": "vowels.vtt",
+      "@type": "File",
+      "name": "vowels.vtt",
+      "encodingFormat": "text/vtt",
+      "contentSize": "106",
+      "hdm:roles": [
+        "phonetic-transcription"
+      ],
+      "sha256": "d891a4c4f3af1671fdca06733446795f39e37b2a77b197855d8410399695107b",
+      "prov:wasDerivedFrom": {
+        "@id": "vowels.wav"
+      },
+      "conformsTo": {
+        "@id": "https://www.w3.org/TR/webvtt1/"
+      }
+    },
+    {
+      "@id": "vowels.wav",
+      "@type": "File",
+      "name": "vowels.wav",
+      "encodingFormat": "audio/vnd.wave",
+      "contentSize": "12844",
+      "hdm:roles": [
+        "audio",
+        "synthesized-speech"
+      ],
+      "sha256": "9dfd25d554cf86cc8927067e141560f8eb2339d2e5f6da8bc75ad5a37bd5fcf3",
+      "prov:wasGeneratedBy": {
+        "@id": "#synthesis"
+      },
+      "duration": "PT0.8S",
+      "hdm:rightsStatement": {
+        "@id": "#voice-terms"
+      }
+    },
+    {
+      "@id": "#disc",
+      "@type": "IndividualProduct",
+      "name": "Teaching grooved disc, side A"
+    },
+    {
+      "@id": "#disk",
+      "@type": "IndividualProduct",
+      "name": "Teaching digital storage disk"
+    },
+    {
+      "@id": "#extract",
+      "@type": "prov:Activity",
+      "name": "Extract label from the FAT12 root directory",
+      "description": "LABEL.TXT, first cluster 2, data begins at sector 4 of 128, 512 bytes per sector.",
+      "prov:used": {
+        "@id": "carrier.img"
+      },
+      "prov:generated": {
+        "@id": "label.txt"
+      }
+    },
+    {
+      "@id": "#image",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Complete raw disk image",
+      "hdm:representationType": "disk-image",
+      "about": {
+        "@id": "#disk"
+      },
+      "mainEntity": {
+        "@id": "carrier.img"
+      },
+      "hasPart": [
+        {
+          "@id": "carrier.img"
+        }
+      ]
+    },
+    {
+      "@id": "#label",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Extracted disk label file",
+      "hdm:representationType": "logical-extraction",
+      "about": {
+        "@id": "#disk"
+      },
+      "mainEntity": {
+        "@id": "label.txt"
+      },
+      "hasPart": [
+        {
+          "@id": "label.txt"
+        }
+      ]
+    },
+    {
+      "@id": "#rate",
+      "@type": "PropertyValue",
+      "name": "Sample rate",
+      "propertyID": "sample-rate",
+      "value": 8000,
+      "unitText": "hertz"
+    },
+    {
+      "@id": "#response",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Two-channel room impulse response (simulation)",
+      "hdm:representationType": "acoustic-impulse-response",
+      "about": {
+        "@id": "#room"
+      },
+      "mainEntity": {
+        "@id": "response.wav"
+      },
+      "hasPart": [
+        {
+          "@id": "response.wav"
+        },
+        {
+          "@id": "response-axes.json"
+        }
+      ],
+      "additionalProperty": {
+        "@id": "#rate"
+      }
+    },
+    {
+      "@id": "#room",
+      "@type": "Place",
+      "name": "Simulated room for a two-receiver experiment"
+    },
+    {
+      "@id": "#side",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Sound disc, side A (simulated transfer)",
+      "hdm:representationType": "audio-transfer",
+      "about": {
+        "@id": "#disc"
+      },
+      "mainEntity": {
+        "@id": "side-a.wav"
+      },
+      "hasPart": [
+        {
+          "@id": "side-a.wav"
+        },
+        {
+          "@id": "side-a-transfer.json"
+        }
+      ]
+    },
+    {
+      "@id": "#speech",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Synthesized vowels",
+      "hdm:representationType": "synthesized-speech",
+      "about": {
+        "@id": "#utterance"
+      },
+      "mainEntity": {
+        "@id": "vowels.wav"
+      },
+      "hasPart": [
+        {
+          "@id": "vowels.wav"
+        },
+        {
+          "@id": "vowels.ssml"
+        },
+        {
+          "@id": "speech-recipe.json"
+        },
+        {
+          "@id": "vowel_renderer.py"
+        }
+      ],
+      "hdm:rightsStatement": {
+        "@id": "#voice-terms"
+      }
+    },
+    {
+      "@id": "#synthesis",
+      "@type": "prov:Activity",
+      "name": "Render three synthetic vowels",
+      "prov:used": [
+        {
+          "@id": "vowels.ssml"
+        },
+        {
+          "@id": "speech-recipe.json"
+        },
+        {
+          "@id": "#synthesizer"
+        }
+      ],
+      "prov:generated": {
+        "@id": "vowels.wav"
+      }
+    },
+    {
+      "@id": "#synthesizer",
+      "@type": "SoftwareApplication",
+      "name": "Fixture harmonic vowel renderer",
+      "version": "1",
+      "url": {
+        "@id": "vowel_renderer.py"
+      }
+    },
+    {
+      "@id": "#terms",
+      "@type": "CreativeWork",
+      "name": "Reuse terms pending"
+    },
+    {
+      "@id": "#transcription",
+      "@type": [
+        "CreativeWork",
+        "hdm:Representation"
+      ],
+      "name": "Timed phonetic transcription of the synthetic speech",
+      "hdm:representationType": "phonetic-transcription",
+      "about": {
+        "@id": "#utterance"
+      },
+      "mainEntity": {
+        "@id": "vowels.vtt"
+      },
+      "hasPart": [
+        {
+          "@id": "vowels.vtt"
+        },
+        {
+          "@id": "vowels.wav"
+        }
+      ],
+      "conformsTo": {
+        "@id": "https://www.w3.org/TR/webvtt1/"
+      },
+      "description": "Cues are seconds from frame zero of vowels.wav; the cue text uses IPA."
+    },
+    {
+      "@id": "#transfer",
+      "@type": "prov:Activity",
+      "name": "Simulate sound-disc transfer",
+      "prov:generated": [
+        {
+          "@id": "side-a.wav"
+        },
+        {
+          "@id": "side-a-transfer.json"
+        }
+      ]
+    },
+    {
+      "@id": "#utterance",
+      "@type": "CreativeWork",
+      "name": "Three sustained vowel sounds"
+    },
+    {
+      "@id": "#voice-terms",
+      "@type": "hdm:RightsStatement",
+      "name": "Artificial vocal source",
+      "description": "This fixture uses three mathematically generated vowels. It contains no recording of a person."
+    },
+    {
+      "@id": "https://www.w3.org/TR/speech-synthesis11/",
+      "@type": "CreativeWork",
+      "name": "Speech Synthesis Markup Language 1.1"
+    },
+    {
+      "@id": "https://www.w3.org/TR/webvtt1/",
+      "@type": "CreativeWork",
+      "name": "WebVTT text track format"
+    }
+  ]
+}

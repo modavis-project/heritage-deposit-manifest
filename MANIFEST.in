@@ -1,0 +1,9 @@
+include CITATION.cff GOVERNANCE.md CONTRIBUTING.md go.mod uv.lock .gitattributes
+graft .github
+graft conformance
+graft docs
+graft examples
+graft readers
+graft tests
+graft tools
+global-exclude __pycache__ *.py[cod] .DS_Store

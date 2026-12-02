@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conformance evidence · Heritage Deposit Manifest</title><link rel="stylesheet" href="assets/site.css"></head>
+<body><header><div class="row"><a class="mast" href="index.html" aria-label="Heritage Deposit Manifest overview">Heritage Deposit Manifest</a>
+<nav aria-label="Main"><a href="1.0/index.html">Specification</a><a href="tutorial.html">Implement</a><a href="index.html#examples">Examples</a></nav></div></header>
+<main class="article"><h1 id="conformance-evidence">Conformance evidence</h1>
+<p>The 1.0.0 release includes executable writer, graph, RDF, byte-validation, resolver and reader checks. The archived and loose files in the ten teaching deposits are actual fixture bytes. Use this evidence to reproduce a result and distinguish the scope of each claim.</p>
+<h2 id="reproduce-the-checks">Reproduce the checks</h2>
+<pre><code class="language-sh">uv sync --frozen --extra dev
+uv run pytest -q
+go test ./...
+uv run python tools/build_pages.py --check
+uv run hdm verify examples/vessel --shacl
+go run ./readers/go examples/vessel '#source-view'
+</code></pre>
+<p>The pinned environment includes the RDF verifier. To use pip and a virtual environment, install <code>.[dev]</code> instead. The Python and Go tests require no Zenodo account, network access or WebHDP services. The Pages check regenerates each HTML landing page and compares every delivered file with the checked-in site. The Python package bundles both the HDM resources and the exact offline RO-Crate 1.3 context.</p>
+<h2 id="fixture-results">Fixture results</h2>
+<table>
+<thead>
+<tr>
+<th>Deposit</th>
+<th style="text-align: right;">Physical files</th>
+<th style="text-align: right;">Indexed ZIP members</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terracotta vessel</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td>The mesh, material and texture resolve across two dependency steps. All four members, the original ZIP and the optional preview match their digests.</td>
+</tr>
+<tr>
+<td>Two recorded takes</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td>A repeated Unicode member name resolves to distinct WAV bytes in each archive. The document records which take and which timing sidecars apply.</td>
+</tr>
+<tr>
+<td>Survey reference grid</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td>The PLY and frame accompany an opaque capture ZIP. Only the ZIP bitstream has a checksum claim.</td>
+</tr>
+<tr>
+<td>Architectural folios</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>Distinct subjects have their own transcriptions and entry points. Both link to the same described editorial process through its outputs.</td>
+</tr>
+<tr>
+<td>Catalogue record</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>The graph is valid and an empty local payload is verified.</td>
+</tr>
+<tr>
+<td>Music catalogue and evidence</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td>Optional index selects six exact JSONL lines from two members of one opaque ZIP.</td>
+</tr>
+<tr>
+<td>Shared survey calibration tiles</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>Optional index verifies five PNG tiles across complete and opaque ZIPs, including visually similar keys and shared local identifiers.</td>
+</tr>
+<tr>
+<td>Piano roll and mechanical disc</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td>Surface evidence and symbolic MIDI interpretation retain separate identities.</td>
+</tr>
+<tr>
+<td>Sound, speech and disk images</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td>Six renditions distinguish playback, scientific measurement, synthesis, extraction and transcription.</td>
+</tr>
+<tr>
+<td>Relief tile and linked data</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td>Three semantic descriptions and two levels of geometry share one ZIP.</td>
+</tr>
+</tbody>
+</table>
+<p>All ten fixtures pass graph, offline RDF/SHACL and package verification. Local file counts omit the mandatory root descriptor. A reader of the vessel rendition verifies three selected files. The fourth member, a catalogue CSV, is covered by package verification.</p>
+<h2 id="dense-inventory">Dense inventory</h2>
+<p>A reproducible, offline fixture puts the same 128 member paths in each of eight ZIP carriers. The writer gave all 1,024 members distinct locations and verified the complete inventory. On one Apple Silicon macOS run with Python 3.13, the 118,080 deposited bytes produced a 638,297-byte descriptor. Build and verified installation took 0.69 seconds. A separate disk verification took 0.34 seconds. The payload is small text, so this measures inventory overhead and the cost of many entries. Multi-gigabyte scan archives need throughput measurements using their actual compression and storage.</p>
+<pre><code class="language-sh">uv run python tools/check_dense_inventory.py
+</code></pre>
+<h2 id="partner-collection-lookup">Partner collection lookup</h2>
+<p>Python and Go independently recovered the exact bytes for all 11 positive lookup vectors, and each rejected the three absent keys without leaving an output file. The two readers share the input deposits and published expectations. One selected JSONL line is 48 bytes; its containing JSONL member is 234 bytes. In the survey the northern and coastal versions of the same local tile key have different SHA-256 digests. Both are 268 bytes. The base package, full optional index and selected-item operations each produce receipts for their own scope. <a href="conformance/collection-vectors.json">Portable vectors</a> · <a href="conformance/partner-kit.zip">Partner exchange kit</a></p>
+<p>The separately supplied openMusiXplora corpus exercises 221,004 native members. Its measured root, index and storage sizes, whole-collection check, independent single-item lookup and reproduction instructions are in the <a href="collection-deposits.html">collection evaluation</a>.</p>
+<h2 id="independent-base-profile-checks">Independent base-profile checks</h2>
+<p>The CRS4 RO-Crate Validator 0.14.0 passed all 63 applicable required checks on each teaching deposit and on the specification's own Profile Crate. Three upstream checks were skipped per package, including remote availability. Recommended-level runs produced advisory findings, including singleton arrays, local path recommendations for archive members, and a preference for a public rights URL on crates that carry locally described pending terms. The record-by-record table, counterexamples and exact reproduction command are available in the <a href="upstream-validation.html">independent validation report</a>.</p>
+<h2 id="adverse-cases">Adverse cases</h2>
+<p>The suite exercises disagreeing digests and sizes, missing and additional files, ambiguous members, stale version observations, duplicate or unsafe paths, conflicting identifiers, unsupported profile or context definitions, unknown access, zero-byte files, opaque packages and incomplete listings. A package verifier must reject false completeness even if the corresponding JSON document is structurally valid. Two documents can describe unchanged bytes while differing in roles, rights or provenance. The diff reports those changes separately. A remote MD5 match and a local SHA-256 fixation describe the evidence actually available at each endpoint.</p>
+<p>The record-ID reader was also exercised against the public flint record. It found the version inventory and reported the absence of the exact root descriptor. For the positive case the suite uses the edition-bound simulated record, verified descriptor bytes and mocked transport. It checks that discovery requests just the metadata, inventory and root descriptor and that a restricted snapshot yields no public download. Public routes for the new profile can be retested after an adopter deposits its first conforming record.</p>
+<p>Four historical HDM 1.1 documents were exercised through intake. Ten public files from one of them were recovered and checked against both declared algorithms and sizes. The existing public record contains the original data. It does not carry the newly constructed local descriptor, and reconciliation detects that exact omission. <a href="migration.html">Migration results</a></p>
+<p>This edition establishes reproducibility for the shipped tools and fixtures. It does not certify third-party readers, curatorial judgments, authenticity of a source, consent, permanent access to remote services, or future repository behavior. External implementations can report the edition, command, fixture digest, observed result and their own software version in a conformance submission.</p>
+<p>The media and rendition trials include domain-level negative controls, independent Go extraction, external RO-Crate checks and separately reproducible native-format tests. <a href="media-evaluation.html">Detailed media evaluation</a></p></main><footer><div class="row"><span>Heritage Deposit Manifest · 1.0.0</span>
+<div><a href="governance.html">Governance</a> <a href="credits.html">Licenses and credits</a></div></div></footer></body></html>

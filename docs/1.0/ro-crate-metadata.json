@@ -1,0 +1,252 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.3/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "@type": [
+        "Dataset",
+        "Profile"
+      ],
+      "identifier": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/",
+      "name": "Heritage Deposit Manifest",
+      "description": "Application profile for discovering, locating and verifying digital representations of cultural heritage in versioned deposits. The initial release is available to repository collaborators.",
+      "version": "1.0.0",
+      "datePublished": "2026-12-02",
+      "license": {
+        "@id": "#project-terms"
+      },
+      "isProfileOf": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "hasPart": [
+        {
+          "@id": "index.html"
+        },
+        {
+          "@id": "SPECIFICATION.md"
+        },
+        {
+          "@id": "schema.json"
+        },
+        {
+          "@id": "shapes.ttl"
+        },
+        {
+          "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+        },
+        {
+          "@id": "https://modavis-project.github.io/heritage-deposit-manifest/vocab/vocab.ttl"
+        }
+      ],
+      "hasResource": [
+        {
+          "@id": "#resource-0"
+        },
+        {
+          "@id": "#resource-1"
+        },
+        {
+          "@id": "#resource-2"
+        },
+        {
+          "@id": "#resource-3"
+        },
+        {
+          "@id": "#resource-4"
+        },
+        {
+          "@id": "#resource-5"
+        }
+      ]
+    },
+    {
+      "@id": "#project-terms",
+      "@type": "CreativeWork",
+      "name": "Terms for original project material",
+      "description": "Original project materials have pending reuse terms. Bundled third-party material retains its applicable notices and terms."
+    },
+    {
+      "@id": "https://w3id.org/ro/crate/1.3",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate Metadata Specification 1.3"
+    },
+    {
+      "@id": "index.html",
+      "@type": [
+        "File",
+        "CreativeWork"
+      ],
+      "name": "Human-readable profile specification",
+      "encodingFormat": "text/html",
+      "about": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/"
+      },
+      "description": "Normative writer, graph, delivery and verification rules, rendered as a web page."
+    },
+    {
+      "@id": "#resource-0",
+      "@type": [
+        "CreativeWork",
+        "ResourceDescriptor"
+      ],
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+      },
+      "hasArtifact": {
+        "@id": "index.html"
+      },
+      "name": "Human-readable profile specification resource descriptor"
+    },
+    {
+      "@id": "SPECIFICATION.md",
+      "@type": "File",
+      "name": "Specification source",
+      "encodingFormat": "text/markdown",
+      "description": "Markdown source for the human-readable specification."
+    },
+    {
+      "@id": "#resource-1",
+      "@type": [
+        "CreativeWork",
+        "ResourceDescriptor"
+      ],
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/guidance"
+      },
+      "hasArtifact": {
+        "@id": "SPECIFICATION.md"
+      },
+      "name": "Specification source resource descriptor"
+    },
+    {
+      "@id": "schema.json",
+      "@type": "File",
+      "name": "Canonical JSON Schema",
+      "encodingFormat": "application/schema+json",
+      "description": "Draft 2020-12 constraints for the compacted HDM writer serialization."
+    },
+    {
+      "@id": "#resource-2",
+      "@type": [
+        "CreativeWork",
+        "ResourceDescriptor"
+      ],
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/schema"
+      },
+      "hasArtifact": {
+        "@id": "schema.json"
+      },
+      "name": "Canonical JSON Schema resource descriptor"
+    },
+    {
+      "@id": "shapes.ttl",
+      "@type": "File",
+      "name": "SHACL graph constraints",
+      "encodingFormat": "text/turtle",
+      "description": "SHACL Core and SPARQL constraints for profile declaration, members and representations."
+    },
+    {
+      "@id": "#resource-3",
+      "@type": [
+        "CreativeWork",
+        "ResourceDescriptor"
+      ],
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/constraints"
+      },
+      "hasArtifact": {
+        "@id": "shapes.ttl"
+      },
+      "name": "SHACL graph constraints resource descriptor"
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld",
+      "@type": "File",
+      "name": "Profile JSON-LD context",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": {
+        "@id": "http://www.w3.org/ns/json-ld#Context"
+      },
+      "description": "Maps the hdm prefix to the versioned profile vocabulary namespace."
+    },
+    {
+      "@id": "#resource-4",
+      "@type": [
+        "CreativeWork",
+        "ResourceDescriptor"
+      ],
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/1.0/context.jsonld"
+      },
+      "name": "Profile JSON-LD context resource descriptor"
+    },
+    {
+      "@id": "https://modavis-project.github.io/heritage-deposit-manifest/vocab/vocab.ttl",
+      "@type": "File",
+      "name": "HDM RDF vocabulary",
+      "encodingFormat": "text/turtle",
+      "description": "Turtle declarations and definitions for HDM classes and properties."
+    },
+    {
+      "@id": "#resource-5",
+      "@type": [
+        "CreativeWork",
+        "ResourceDescriptor"
+      ],
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://modavis-project.github.io/heritage-deposit-manifest/vocab/vocab.ttl"
+      },
+      "name": "HDM RDF vocabulary resource descriptor"
+    },
+    {
+      "@id": "http://www.w3.org/ns/json-ld#Context",
+      "@type": "DefinedTerm",
+      "name": "JSON-LD context"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/constraints",
+      "@type": "DefinedTerm",
+      "name": "constraints"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/guidance",
+      "@type": "DefinedTerm",
+      "name": "guidance"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/schema",
+      "@type": "DefinedTerm",
+      "name": "schema"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/specification",
+      "@type": "DefinedTerm",
+      "name": "specification"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary",
+      "@type": "DefinedTerm",
+      "name": "vocabulary"
+    }
+  ]
+}

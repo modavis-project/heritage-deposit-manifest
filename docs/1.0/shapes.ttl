@@ -1,0 +1,103 @@
+@prefix hdm: <https://modavis-project.github.io/heritage-deposit-manifest/vocab/#> .
+@prefix profile: <https://modavis-project.github.io/heritage-deposit-manifest/1.0/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+
+# Start at a fixed IRI; a graph that lacks all expected target classes must fail.
+hdm:ProfileDeclarationShape a sh:NodeShape ;
+    sh:targetNode profile: ;
+    sh:class prof:Profile ;
+    sh:property [ sh:path s:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath dct:conformsTo ] ;
+        sh:qualifiedValueShape [ sh:node hdm:PackageShape ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .
+
+hdm:PackageShape a sh:NodeShape ;
+    sh:class s:Dataset ;
+    sh:property [ sh:path s:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:description ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:datePublished ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:license ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:hasPart ; sh:class s:MediaObject ; sh:not [ sh:class hdm:ArchiveMember ] ] ;
+    sh:property [ sh:path s:mainEntity ; sh:class hdm:Representation ] ;
+    sh:property [ sh:path [ sh:inversePath s:about ] ;
+        sh:qualifiedValueShape [ sh:class s:CreativeWork ;
+            sh:property [ sh:path dct:conformsTo ; sh:hasValue <https://w3id.org/ro/crate/1.3> ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .
+
+hdm:FileShape a sh:NodeShape ;
+    sh:targetClass s:MediaObject ;
+    sh:property [ sh:path s:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:encodingFormat ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path s:sha256 ; sh:datatype xsd:string ;
+                  sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path s:contentSize ; sh:datatype xsd:string ;
+                  sh:pattern "^(0|[1-9][0-9]*)$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hdm:roles ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dct:requires ; sh:class s:MediaObject ] .
+
+hdm:ArchiveShape a sh:NodeShape ;
+    sh:targetSubjectsOf hdm:inventory ;
+    sh:class s:MediaObject ;
+    sh:property [ sh:path hdm:inventory ; sh:in ("complete" "opaque") ; sh:maxCount 1 ] ;
+    sh:property [ sh:path s:hasPart ; sh:class hdm:ArchiveMember ] ;
+    sh:sparql [ sh:message "Every listed member must identify its listing carrier." ;
+        sh:select """PREFIX s: <http://schema.org/>
+        SELECT $this ?value WHERE {
+          $this s:hasPart ?value . FILTER NOT EXISTS { ?value s:isPartOf $this }
+        }""" ] .
+
+hdm:MemberShape a sh:NodeShape ;
+    sh:targetClass hdm:ArchiveMember ;
+    sh:class s:MediaObject ;
+    sh:property [ sh:path s:isPartOf ; sh:class s:MediaObject ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node [ sh:property [ sh:path hdm:inventory ; sh:hasValue "complete" ] ] ] ;
+    sh:property [ sh:path hdm:memberPath ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [ sh:message "The member must appear in its carrier's hasPart." ;
+        sh:select """PREFIX s: <http://schema.org/>
+        SELECT $this WHERE {
+          $this s:isPartOf ?carrier . FILTER NOT EXISTS { ?carrier s:hasPart $this }
+        }""" ] .
+
+hdm:RepresentationShape a sh:NodeShape ;
+    sh:targetClass hdm:Representation ;
+    sh:class s:CreativeWork ;
+    sh:property [ sh:path s:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:about ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hdm:representationType ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path s:mainEntity ; sh:class s:MediaObject ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path s:hasPart ; sh:class s:MediaObject ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:thumbnail ; sh:class s:MediaObject ] ;
+    sh:property [ sh:path s:mainEntityOfPage ; sh:nodeKind sh:IRI ; sh:class s:WebPage ; sh:maxCount 1 ] ;
+    sh:sparql [ sh:message "The entry file must be listed among this representation's members." ;
+        sh:select """PREFIX s: <http://schema.org/>
+        SELECT $this WHERE {
+          $this s:mainEntity ?entry . FILTER NOT EXISTS { $this s:hasPart ?entry }
+        }""" ] .
+
+hdm:RightsShape a sh:NodeShape ;
+    sh:targetClass hdm:RightsStatement ;
+    sh:or (
+        [ sh:property [ sh:path s:license ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path dct:accessRights ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path s:usageInfo ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path s:copyrightNotice ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path s:creditText ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path s:description ; sh:minCount 1 ] ]
+    ) .
+
+hdm:SignatureShape a sh:NodeShape ;
+    sh:targetClass hdm:SignatureObservation ;
+    sh:property [ sh:path hdm:appliesTo ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hdm:signatureType ; sh:minCount 1 ] ;
+    sh:property [ sh:path hdm:observedAt ; sh:minCount 1 ] ;
+    sh:property [ sh:path s:creator ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path hdm:verificationStatus ; sh:minCount 1 ;
+        sh:in ("verified" "unverified" "failed" "not-checked") ] .
+
+hdm:RightsLinkShape a sh:NodeShape ;
+    sh:targetSubjectsOf hdm:rightsStatement ;
+    sh:property [ sh:path hdm:rightsStatement ; sh:class hdm:RightsStatement ; sh:maxCount 1 ] .

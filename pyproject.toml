@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heritage-deposit-manifest"
+version = "1.0.0"
+description = "Heritage Deposit Manifest producer, reader and deposit verifier"
+readme = "README.md"
+requires-python = ">=3.11"
+license-files = ["LICENSE", "NOTICE.md", "LICENSES/*"]
+dependencies = ["jsonschema[format-nongpl]>=4.23,<5"]
+
+[project.urls]
+Repository = "https://github.com/modavis-project/heritage-deposit-manifest"
+Releases = "https://github.com/modavis-project/heritage-deposit-manifest/releases"
+
+[project.optional-dependencies]
+rdf = ["rdflib>=7,<8", "pyshacl>=0.30,<1"]
+dev = ["pytest>=8,<10", "Markdown>=3.7,<4", "build>=1.2,<2", "rdflib>=7,<8", "pyshacl>=0.30,<1"]
+
+[project.scripts]
+hdm = "hdm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hdm = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
